@@ -47,6 +47,7 @@ include(
     ":devview-timecapsule",
     ":devview-timecapsule-noop",
     ":devview-networkmock",
+    ":devview-networkmock-noop",
     ":devview-networkmock-core",
     ":devview-networkmock-ktor",
     ":devview-networkmock-ktor-noop",
