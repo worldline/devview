@@ -75,6 +75,7 @@
 				A77B140D8879772C2CA8773A /* Sources */,
 				FBD8CFAFC65741BB0829B229 /* Frameworks */,
 				4B484AA812467B6218D3965D /* Resources */,
+				C0DE00000000000000000001 /* Copy Debug Network Mocks */,
 			);
 			buildRules = (
 			);
@@ -153,6 +154,25 @@
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
 			shellScript = "if [ \"YES\" = \"$OVERRIDE_KOTLIN_BUILD_IDE_SUPPORTED\" ]; then\n  echo \"Skipping Gradle build task invocation due to OVERRIDE_KOTLIN_BUILD_IDE_SUPPORTED environment variable set to \\\"YES\\\"\"\n  exit 0\nfi\ncd \"$SRCROOT/..\"\n.././gradlew :sample:shared:embedAndSignAppleFrameworkForXcode\n";
+		};
+		C0DE00000000000000000001 /* Copy Debug Network Mocks */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Copy Debug Network Mocks";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "DEST=\"$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/devview-networkmock\"\nif [ \"$CONFIGURATION\" = \"Release\" ]; then\n  rm -rf \"$DEST\"\n  exit 0\nfi\nmkdir -p \"$DEST\"\nrsync -a --delete \"$SRCROOT/../mocks/devview-networkmock/\" \"$DEST/\"\n";
 		};
 /* End PBXShellScriptBuildPhase section */
 

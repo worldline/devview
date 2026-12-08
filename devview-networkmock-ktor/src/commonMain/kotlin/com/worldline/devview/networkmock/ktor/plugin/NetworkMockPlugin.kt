@@ -107,7 +107,8 @@ public data class NetworkMockPluginConfig(internal val config: NetworkMockConfig
  * ```
  *
  * ## Mock File Setup
- * Create an OpenAPI 3.x spec, e.g. `composeResources/files/networkmocks/specs/my-backend.json`:
+ * Create an OpenAPI 3.x spec, e.g. `devview-networkmock/specs/my-backend.json`, in your debug
+ * assets (Android) or app bundle (iOS):
  * ```json
  * {
  *   "info": { "title": "My Backend" },

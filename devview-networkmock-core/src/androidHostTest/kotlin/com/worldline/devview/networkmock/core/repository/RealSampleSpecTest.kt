@@ -9,7 +9,7 @@ import kotlin.test.Test
 import kotlinx.coroutines.test.runTest
 
 /**
- * Loads the real, shipped sample specs (`sample/network`'s `composeResources/files/networkmocks/`)
+ * Loads the real, shipped sample specs (`sample/mocks/devview-networkmock/`)
  * through [MockConfigRepository] itself — every other test in this module uses hand-built inline
  * JSON/YAML fixtures, so nothing previously guarded the actual sample app against silently
  * drifting out of sync with what this parser accepts (see #91).
@@ -28,7 +28,7 @@ class RealSampleSpecTest {
 
     @Test
     fun `sample-api spec parses successfully through the real repository`() = runTest {
-        val repository = repositoryFor(specPath = "files/networkmocks/specs/sample-api.json")
+        val repository = repositoryFor(specPath = "specs/sample-api.json")
 
         val config = repository.loadConfiguration().getOrThrow()
 
@@ -43,7 +43,7 @@ class RealSampleSpecTest {
 
     @Test
     fun `sample-api's declared response files all load successfully`() = runTest {
-        val repository = repositoryFor(specPath = "files/networkmocks/specs/sample-api.json")
+        val repository = repositoryFor(specPath = "specs/sample-api.json")
 
         val responses = repository.discoverResponseFiles(
             key = OperationKey(specId = "sample-api", operationId = "getUserProfile")
@@ -54,7 +54,7 @@ class RealSampleSpecTest {
 
     @Test
     fun `jsonplaceholder spec parses successfully through the real repository`() = runTest {
-        val repository = repositoryFor(specPath = "files/networkmocks/specs/jsonplaceholder.json")
+        val repository = repositoryFor(specPath = "specs/jsonplaceholder.json")
 
         val config = repository.loadConfiguration().getOrThrow()
 
@@ -90,7 +90,7 @@ class RealSampleSpecTest {
 
     @Test
     fun `jsonplaceholder's declared response files all load successfully`() = runTest {
-        val repository = repositoryFor(specPath = "files/networkmocks/specs/jsonplaceholder.json")
+        val repository = repositoryFor(specPath = "specs/jsonplaceholder.json")
 
         val responses = repository.discoverResponseFiles(
             key = OperationKey(specId = "jsonplaceholder", operationId = "getUser")

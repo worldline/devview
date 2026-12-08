@@ -15,7 +15,7 @@
             "content": {
               "application/json": {
                 "examples": {
-                  "default": { "externalValue": "/files/networkmocks/responses/sample-api/getUserProfile/getUserProfile-200.json" }
+                  "default": { "externalValue": "/responses/sample-api/getUserProfile/getUserProfile-200.json" }
                 }
               }
             }
@@ -24,7 +24,7 @@
             "content": {
               "application/json": {
                 "examples": {
-                  "default": { "externalValue": "/files/networkmocks/responses/sample-api/getUserProfile/getUserProfile-401.json" }
+                  "default": { "externalValue": "/responses/sample-api/getUserProfile/getUserProfile-401.json" }
                 }
               }
             }
@@ -33,7 +33,7 @@
             "content": {
               "application/json": {
                 "examples": {
-                  "default": { "externalValue": "/files/networkmocks/responses/sample-api/getUserProfile/getUserProfile-404.json" }
+                  "default": { "externalValue": "/responses/sample-api/getUserProfile/getUserProfile-404.json" }
                 }
               }
             }
@@ -50,7 +50,7 @@
             "content": {
               "application/json": {
                 "examples": {
-                  "default": { "externalValue": "/files/networkmocks/responses/sample-api/getUserProfileV2/getUserProfile-200.json" }
+                  "default": { "externalValue": "/responses/sample-api/getUserProfileV2/getUserProfile-200.json" }
                 }
               }
             }
@@ -59,7 +59,7 @@
             "content": {
               "application/json": {
                 "examples": {
-                  "default": { "externalValue": "/files/networkmocks/responses/sample-api/getUserProfileV2/getUserProfile-401.json" }
+                  "default": { "externalValue": "/responses/sample-api/getUserProfileV2/getUserProfile-401.json" }
                 }
               }
             }
@@ -68,7 +68,7 @@
             "content": {
               "application/json": {
                 "examples": {
-                  "default": { "externalValue": "/files/networkmocks/responses/sample-api/getUserProfileV2/getUserProfile-404.json" }
+                  "default": { "externalValue": "/responses/sample-api/getUserProfileV2/getUserProfile-404.json" }
                 }
               }
             }
@@ -85,7 +85,7 @@
             "content": {
               "application/json": {
                 "examples": {
-                  "default": { "externalValue": "/files/networkmocks/responses/sample-api/updateProfile/updateProfile-200.json" }
+                  "default": { "externalValue": "/responses/sample-api/updateProfile/updateProfile-200.json" }
                 }
               }
             }
@@ -94,7 +94,7 @@
             "content": {
               "application/json": {
                 "examples": {
-                  "default": { "externalValue": "/files/networkmocks/responses/sample-api/updateProfile/updateProfile-400.json" }
+                  "default": { "externalValue": "/responses/sample-api/updateProfile/updateProfile-400.json" }
                 }
               }
             }

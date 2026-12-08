@@ -100,11 +100,15 @@ public sealed interface NetworkMockDestination : NavKey {
  * ```kotlin
  * val modules = rememberModules {
  *     module(NetworkMock(
- *         resourceLoader = NetworkMockResourceLoader { path -> Res.readBytes(path) },
- *         specPaths = listOf("files/networkmocks/specs/my-backend.json")
+ *         resourceLoader = NetworkMockResourceLoader.bundled(),
+ *         specPaths = listOf("specs/my-backend.json")
  *     ))
  * }
  * ```
+ *
+ * `NetworkMockResourceLoader.bundled()` reads from `assets/devview-networkmock/` on Android and
+ * `devview-networkmock/` in the app bundle on iOS. Put those folders in debug builds only and the
+ * mock files never ship in release.
  *
  * The Ktor plugin requires no configuration when `NetworkMock` is registered:
  * ```kotlin
@@ -114,8 +118,8 @@ public sealed interface NetworkMockDestination : NavKey {
  * ```
  *
  * @property resourceLoader [NetworkMockResourceLoader] provided by the integrator's resource system
- * @property specPaths Paths to the OpenAPI spec files relative to composeResources, one per
- * API group (e.g. `listOf("files/networkmocks/specs/my-backend.json")`).
+ * @property specPaths Paths to the OpenAPI spec files relative to the loader's root, one per
+ * API group (e.g. `listOf("specs/my-backend.json")`).
  */
 public class NetworkMock(
     private val resourceLoader: NetworkMockResourceLoader,

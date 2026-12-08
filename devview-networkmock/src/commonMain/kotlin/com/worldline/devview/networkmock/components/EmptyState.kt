@@ -40,7 +40,7 @@ internal fun EmptyState(modifier: Modifier = Modifier) {
                 color = MaterialTheme.colorScheme.onSurface
             )
             Text(
-                text = "Add a mocks.json file to:\ncomposeResources/files/networkmocks/",
+                text = "Add an OpenAPI spec to your debug\ndevview-networkmock/specs/ folder",
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 textAlign = TextAlign.Center

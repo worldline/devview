@@ -44,6 +44,6 @@ tasks.withType<Test> {
     // drifting out of sync with what this parser actually accepts.
     systemProperty(
         "devview.sampleNetworkResourcesDir",
-        rootProject.file("sample/network/src/commonMain/composeResources").absolutePath
+        rootProject.file("sample/mocks/devview-networkmock").absolutePath
     )
 }

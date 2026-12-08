@@ -2,6 +2,10 @@
 
 This directory contains OpenAPI 3.x spec files and mock response files for the DevView Network Mock module.
 
+It is a plain platform folder, not a Compose resource, and only the **debug** build includes it:
+- **Android**: `sample/androidApp/build.gradle.kts` adds `sample/mocks` to the `debug` assets source set.
+- **iOS**: the Xcode project copies this folder into the app bundle for every configuration except `Release`.
+
 ## 📋 Important: Response Structure Best Practices
 
 All mock responses follow **REST API best practices** with consistent JSON structures across all status codes. This allows clients to use the same data models for both success and error responses.
@@ -13,7 +17,7 @@ All mock responses follow **REST API best practices** with consistent JSON struc
 ## File Structure
 
 ```
-composeResources/files/networkmocks/
+devview-networkmock/
 ├── specs/                                          # One OpenAPI 3.x document per API group
 │   ├── jsonplaceholder.json
 │   └── sample-api.json
@@ -95,10 +99,10 @@ commonMain.dependencies {
 ```kotlin
 module(
     module = NetworkMock(
-        resourceLoader = { path -> Res.readBytes(path) },
+        resourceLoader = NetworkMockResourceLoader.bundled(),
         specPaths = listOf(
-            "files/networkmocks/specs/jsonplaceholder.json",
-            "files/networkmocks/specs/sample-api.json"
+            "specs/jsonplaceholder.json",
+            "specs/sample-api.json"
         )
     )
 )
@@ -170,7 +174,7 @@ These demonstrate the plugin's ability to match requests with dynamic path segme
             "content": {
               "application/json": {
                 "examples": {
-                  "default": { "externalValue": "/files/networkmocks/responses/your-api/yourEndpoint/yourEndpoint-200.json" }
+                  "default": { "externalValue": "/responses/your-api/yourEndpoint/yourEndpoint-200.json" }
                 }
               }
             }

@@ -15,7 +15,7 @@
             "content": {
               "application/json": {
                 "examples": {
-                  "default": { "externalValue": "/files/networkmocks/responses/jsonplaceholder/getUser/getUser-200.json" }
+                  "default": { "externalValue": "/responses/jsonplaceholder/getUser/getUser-200.json" }
                 }
               }
             }
@@ -24,8 +24,8 @@
             "content": {
               "application/json": {
                 "examples": {
-                  "default": { "externalValue": "/files/networkmocks/responses/jsonplaceholder/getUser/getUser-404.json" },
-                  "detailed": { "externalValue": "/files/networkmocks/responses/jsonplaceholder/getUser/getUser-404-detailed.json" }
+                  "default": { "externalValue": "/responses/jsonplaceholder/getUser/getUser-404.json" },
+                  "detailed": { "externalValue": "/responses/jsonplaceholder/getUser/getUser-404-detailed.json" }
                 }
               }
             }
@@ -34,7 +34,7 @@
             "content": {
               "application/json": {
                 "examples": {
-                  "default": { "externalValue": "/files/networkmocks/responses/jsonplaceholder/getUser/getUser-500.json" }
+                  "default": { "externalValue": "/responses/jsonplaceholder/getUser/getUser-500.json" }
                 }
               }
             }
@@ -91,8 +91,8 @@
             "content": {
               "application/json": {
                 "examples": {
-                  "default": { "externalValue": "/files/networkmocks/responses/jsonplaceholder/listUsers/listUsers-200.json" },
-                  "empty": { "externalValue": "/files/networkmocks/responses/jsonplaceholder/listUsers/listUsers-200-empty.json" }
+                  "default": { "externalValue": "/responses/jsonplaceholder/listUsers/listUsers-200.json" },
+                  "empty": { "externalValue": "/responses/jsonplaceholder/listUsers/listUsers-200-empty.json" }
                 }
               }
             }
@@ -157,7 +157,7 @@
             "content": {
               "application/json": {
                 "examples": {
-                  "default": { "externalValue": "/files/networkmocks/responses/jsonplaceholder/createPost/createPost-201.json" }
+                  "default": { "externalValue": "/responses/jsonplaceholder/createPost/createPost-201.json" }
                 }
               }
             }
@@ -166,7 +166,7 @@
             "content": {
               "application/json": {
                 "examples": {
-                  "default": { "externalValue": "/files/networkmocks/responses/jsonplaceholder/createPost/createPost-400.json" }
+                  "default": { "externalValue": "/responses/jsonplaceholder/createPost/createPost-400.json" }
                 }
               }
             }
@@ -175,7 +175,7 @@
             "content": {
               "application/json": {
                 "examples": {
-                  "default": { "externalValue": "/files/networkmocks/responses/jsonplaceholder/createPost/createPost-401.json" }
+                  "default": { "externalValue": "/responses/jsonplaceholder/createPost/createPost-401.json" }
                 }
               }
             }
@@ -193,7 +193,7 @@
             "content": {
               "application/json": {
                 "examples": {
-                  "default": { "externalValue": "/files/networkmocks/responses/jsonplaceholder/getPost/getPost-200.json" }
+                  "default": { "externalValue": "/responses/jsonplaceholder/getPost/getPost-200.json" }
                 }
               }
             }
@@ -202,7 +202,7 @@
             "content": {
               "application/json": {
                 "examples": {
-                  "default": { "externalValue": "/files/networkmocks/responses/jsonplaceholder/getPost/getPost-404.json" }
+                  "default": { "externalValue": "/responses/jsonplaceholder/getPost/getPost-404.json" }
                 }
               }
             }

@@ -73,6 +73,40 @@ jobs:
           name: ios-build-reports
           path: '**/build/reports/**'
 
+  release-artifacts:
+    # Skip if head commit contains 'skip ci'
+    if: "!contains(github.event.head_commit.message, 'skip ci')"
+
+    runs-on: macos-26
+    needs: [ build ]
+    timeout-minutes: 60
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Setup JDK
+        uses: actions/setup-java@v6
+        with:
+          distribution: 'zulu'
+          java-version: 21
+
+      - uses: gradle/actions/setup-gradle@v6
+
+      - name: Build Android release
+        run: ./gradlew :sample:androidApp:assembleRelease -Pandroidx.baselineprofile.skipgeneration
+
+      - name: Check Android release artifact
+        run: scripts/check_release_artifacts.sh android sample/androidApp/build/outputs/apk/release/androidApp-release-unsigned.apk
+
+      - name: Build iOS release
+        run: >
+          xcodebuild -project sample/iosApp/iosApp.xcodeproj -scheme iosApp
+          -configuration Release -sdk iphonesimulator -derivedDataPath build/ios-release
+          CODE_SIGNING_ALLOWED=NO build
+
+      - name: Check iOS release artifact
+        run: scripts/check_release_artifacts.sh ios build/ios-release/Build/Products/Release-iphonesimulator/DevView.app
+
   unit-and-host-tests:
     # Skip if head commit contains 'skip ci'
     if: "!contains(github.event.head_commit.message, 'skip ci')"

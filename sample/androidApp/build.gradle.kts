@@ -14,6 +14,9 @@ android {
         versionName = "1.0.0"
     }
 
+    // Mock files are native assets of the debug build only, so release never contains them.
+    sourceSets.getByName("debug").assets.srcDir(rootProject.file("sample/mocks"))
+
     buildTypes {
         release {
             proguardFiles(

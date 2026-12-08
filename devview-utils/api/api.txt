@@ -1,6 +1,14 @@
 // Signature format: 4.0
 package com.worldline.devview.utils {
 
+  public final class BundledResources_androidKt {
+    method @com.worldline.devview.utils.InternalDevViewApi public static suspend Object? readBundledResource(String path, kotlin.coroutines.Continuation<? super byte[]>);
+  }
+
+  public final class BundledResources_iosKt {
+    method @com.worldline.devview.utils.InternalDevViewApi public static suspend Object? readBundledResource(String path, kotlin.coroutines.Continuation<? super byte[]>);
+  }
+
   public final class CreateDataStoreKt {
     method public static androidx.datastore.core.DataStore<androidx.datastore.preferences.core.Preferences> createDataStore(kotlin.jvm.functions.Function0<java.lang.String> producePath);
   }
@@ -24,6 +32,9 @@ package com.worldline.devview.utils {
     method public void override(Boolean? enabled);
     property public boolean isEnabled;
     field public static final com.worldline.devview.utils.DevViewGate INSTANCE;
+  }
+
+  @kotlin.RequiresOptIn(level=kotlin.RequiresOptIn.Level.ERROR, message="This is an internal DevView API that may change or be removed without notice.") @kotlin.annotation.Retention(kotlin.annotation.AnnotationRetention.BINARY) public @interface InternalDevViewApi {
   }
 
   public interface RequiresDataStore {
