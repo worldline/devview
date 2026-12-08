@@ -4,6 +4,7 @@ import co.touchlab.kermit.LogWriter
 import co.touchlab.kermit.Severity
 import com.worldline.devview.consolelogger.model.ConsoleLog
 import com.worldline.devview.consolelogger.model.LogLevel
+import com.worldline.devview.utils.DevViewGate
 import kotlin.time.Clock
 
 /**
@@ -28,6 +29,7 @@ import kotlin.time.Clock
  */
 public object DevViewLogWriter : LogWriter() {
     override fun log(severity: Severity, message: String, tag: String, throwable: Throwable?) {
+        if (!DevViewGate.isEnabled) return
         ConsoleLogger.log(
             log = ConsoleLog(
                 level = severity.toLogLevel(),

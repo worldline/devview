@@ -12,6 +12,7 @@ import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import com.worldline.devview.networkmock.ktor.fixtures.KtorPluginTestData
 import com.worldline.devview.test.FakePreferencesDataStore
+import com.worldline.devview.utils.DevViewGate
 import io.kotest.matchers.shouldBe
 import io.ktor.client.HttpClient
 import io.ktor.client.call.body
@@ -30,6 +31,8 @@ import io.ktor.http.content.OutgoingContent
 import io.ktor.http.headersOf
 import io.ktor.serialization.kotlinx.json.json
 import kotlin.random.Random
+import kotlin.test.AfterTest
+import kotlin.test.BeforeTest
 import kotlin.test.Test
 import kotlin.test.assertFailsWith
 import kotlinx.coroutines.runBlocking
@@ -39,6 +42,30 @@ import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 
 class NetworkMockPluginTest {
+
+    @BeforeTest
+    fun enableDevView() {
+        DevViewGate.override(enabled = true)
+    }
+
+    @AfterTest
+    fun resetDevViewGate() {
+        DevViewGate.override(enabled = null)
+    }
+
+    @Test
+    fun pluginInstallsNoInterceptor_whenDevViewIsDisabled() = runTest {
+        DevViewGate.override(enabled = false)
+        // No repositories are configured or registered: install must not resolve them.
+        val client = HttpClient(engine = networkEngine(body = """{"source":"network"}""")) {
+            install(plugin = NetworkMockPlugin)
+        }
+
+        val response: HttpResponse = client.get(urlString = "https://staging.api.example.com/api/users/42")
+
+        response.bodyAsText() shouldBe """{"source":"network"}"""
+        client.close()
+    }
 
     @Test
     fun requestPassesThrough_whenGlobalMockingDisabled() = runTest {

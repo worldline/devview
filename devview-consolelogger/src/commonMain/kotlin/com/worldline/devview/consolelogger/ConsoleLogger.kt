@@ -2,6 +2,7 @@ package com.worldline.devview.consolelogger
 
 import androidx.compose.runtime.mutableStateListOf
 import com.worldline.devview.consolelogger.model.ConsoleLog
+import com.worldline.devview.utils.DevViewGate
 import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.channels.BufferOverflow
 import kotlinx.coroutines.channels.Channel
@@ -45,6 +46,7 @@ public object ConsoleLogger {
      * @param log The console entry to record.
      */
     public fun log(log: ConsoleLog) {
+        if (!DevViewGate.isEnabled) return
         lock.withLock {
             if (!log.matchesConsoleNoise(patterns = excludedPatterns)) {
                 channel.trySend(element = QueuedLog(log = log.copy(), generation = generation))

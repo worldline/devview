@@ -10,6 +10,7 @@ import com.worldline.devview.networkmock.core.repository.MockConfigRepository
 import com.worldline.devview.networkmock.core.repository.MockStateRepository
 import com.worldline.devview.networkmock.ktor.fixtures.KtorPluginTestData
 import com.worldline.devview.test.FakePreferencesDataStore
+import com.worldline.devview.utils.DevViewGate
 import io.kotest.assertions.throwables.shouldThrow
 import io.kotest.matchers.collections.shouldContainExactlyInAnyOrder
 import io.kotest.matchers.shouldBe
@@ -22,6 +23,8 @@ import io.ktor.client.request.post
 import io.ktor.client.statement.bodyAsText
 import java.util.concurrent.atomic.AtomicInteger
 import kotlin.random.Random
+import kotlin.test.AfterTest
+import kotlin.test.BeforeTest
 import kotlin.test.Test
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CompletableDeferred
@@ -39,6 +42,16 @@ import kotlinx.io.IOException
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class NetworkMockPluginCoordinationTest {
+
+    @BeforeTest
+    fun enableDevView() {
+        DevViewGate.override(enabled = true)
+    }
+
+    @AfterTest
+    fun resetDevViewGate() {
+        DevViewGate.override(enabled = null)
+    }
 
     private val key = OperationKey(specId = "example", operationId = "getUser")
     private val sequence = OperationMockState.Sequence(

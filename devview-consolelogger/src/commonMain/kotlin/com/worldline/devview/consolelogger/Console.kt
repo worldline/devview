@@ -19,6 +19,7 @@ import com.worldline.devview.core.ModuleDestinationActionPopup
 import com.worldline.devview.core.Section
 import com.worldline.devview.core.withActions
 import com.worldline.devview.utils.DataStoreDelegate
+import com.worldline.devview.utils.DevViewGate
 import com.worldline.devview.utils.RequiresDataStore
 import kotlin.reflect.KClass
 import kotlinx.collections.immutable.PersistentMap
@@ -164,6 +165,9 @@ public class Console(
 
     @Composable
     override fun initModule() {
+        // The gate is constant for the process, so this early return never changes between recompositions.
+        if (!DevViewGate.isEnabled) return
+
         val dataStore = dataStoreDelegate.get()
         val patterns = remember(key1 = dataStore, key2 = defaultExcludedPatterns) {
             ConsoleNoiseRepository(

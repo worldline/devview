@@ -13,6 +13,9 @@ import kotlin.random.Random
  * [NetworkMockInitializer] — which is initialised by `devview-networkmock`
  * when `NetworkMock` is registered via `rememberModules { }`.
  *
+ * While [com.worldline.devview.utils.DevViewGate.isEnabled] is `false` the plugin is not
+ * installed at all, so neither the resolved nor the explicitly injected repositories are used.
+ *
  * ## Default usage — zero configuration needed
  * When `NetworkMock` is registered via `rememberModules`, [NetworkMockInitializer]
  * is populated automatically. The plugin can then be installed with no configuration:

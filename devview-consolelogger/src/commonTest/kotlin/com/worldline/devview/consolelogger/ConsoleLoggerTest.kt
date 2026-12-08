@@ -5,7 +5,9 @@ import com.worldline.devview.consolelogger.model.LogLevel
 import io.kotest.assertions.throwables.shouldThrow
 import io.kotest.matchers.collections.shouldContainExactly
 import io.kotest.matchers.shouldBe
+import com.worldline.devview.utils.DevViewGate
 import kotlin.test.AfterTest
+import kotlin.test.BeforeTest
 import kotlin.test.Test
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineStart
@@ -19,11 +21,27 @@ import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.runTest
 
 class ConsoleLoggerTest {
+    @BeforeTest
+    fun enableDevView() {
+        DevViewGate.override(enabled = true)
+    }
+
     @AfterTest
     fun tearDown() {
+        DevViewGate.override(enabled = null)
         ConsoleLogger.clear()
         ConsoleLogger.setExcludedPatterns(patterns = emptyList())
         ConsoleLogger.configure(maxEntries = ConsoleLogger.DEFAULT_MAX_ENTRIES)
+    }
+
+    @Test
+    fun `disabled gate admits nothing`() = runTest {
+        DevViewGate.override(enabled = false)
+        val job = launch { ConsoleLogger.collectInto(maxEntries = 10) }
+        ConsoleLogger.log(log = testLog(message = "ignored"))
+        advanceUntilIdle()
+        ConsoleLogger.hasLogs shouldBe false
+        job.cancelAndJoin()
     }
 
     @Test

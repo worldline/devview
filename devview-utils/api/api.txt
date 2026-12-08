@@ -19,6 +19,13 @@ package com.worldline.devview.utils {
     method @KotlinOnly @androidx.compose.runtime.Composable public void init(String dataStoreName);
   }
 
+  public final class DevViewGate {
+    method @InaccessibleFromKotlin public boolean isEnabled();
+    method public void override(Boolean? enabled);
+    property public boolean isEnabled;
+    field public static final com.worldline.devview.utils.DevViewGate INSTANCE;
+  }
+
   public interface RequiresDataStore {
     method @InaccessibleFromKotlin public com.worldline.devview.utils.DataStoreDelegate getDataStoreDelegate();
     method @InaccessibleFromKotlin public String getDataStoreName();

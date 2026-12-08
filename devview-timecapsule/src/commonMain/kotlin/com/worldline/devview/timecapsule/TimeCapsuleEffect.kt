@@ -5,6 +5,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
+import com.worldline.devview.utils.DevViewGate
 import kotlin.reflect.KProperty1
 
 /**
@@ -74,6 +75,9 @@ public fun <S : Any> TimeCapsuleEffect(
  * Recording ends when this effect leaves composition. Changing [owner] or [textFields]
  * starts a new timeline. Restore and field editing must run on the UI thread.
  *
+ * Does nothing while [DevViewGate.isEnabled][com.worldline.devview.utils.DevViewGate.isEnabled]
+ * is `false` (the default in non-debuggable builds): no history is recorded.
+ *
  * @param owner The screen's state holder, typically a `ViewModel`.
  * @param textFields Properties of the screen state to observe and restore. Names must be unique.
  * @param label A pure, read-only function producing the screen label. Captured text fields
@@ -92,6 +96,9 @@ public fun <S : Any> TimeCapsuleEffect(
     subtitle: String? = null,
     maxEntries: Int = TimeCapsule.DEFAULT_MAX_ENTRIES
 ) {
+    // The gate is constant for the process, so this early return never changes between recompositions.
+    if (!DevViewGate.isEnabled) return
+
     val fields = textFields.toList()
     val capsule = remember(key1 = owner, key2 = fields) {
         ScreenCapsule(

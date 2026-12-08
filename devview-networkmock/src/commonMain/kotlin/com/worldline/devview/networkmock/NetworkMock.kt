@@ -26,6 +26,7 @@ import com.worldline.devview.networkmock.viewmodel.NetworkMockSessionViewModel
 import com.worldline.devview.networkmock.viewmodel.NetworkMockViewModel
 import com.worldline.devview.networkmock.viewmodel.OperationDetailViewModel
 import com.worldline.devview.utils.DataStoreDelegate
+import com.worldline.devview.utils.DevViewGate
 import com.worldline.devview.utils.RequiresDataStore
 import kotlin.reflect.KClass
 import kotlinx.collections.immutable.PersistentMap
@@ -141,6 +142,9 @@ public class NetworkMock(
      */
     @Composable
     override fun initModule() {
+        // The gate is constant for the process, so this early return never changes between recompositions.
+        if (!DevViewGate.isEnabled) return
+
         NetworkMockInitializer.initialize(
             dataStore = dataStoreDelegate.get(),
             specPaths = specPaths,

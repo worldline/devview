@@ -8,9 +8,12 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.test.v2.runComposeUiTest
 import androidx.navigation3.runtime.EntryProviderScope
 import androidx.navigation3.runtime.NavKey
+import com.worldline.devview.utils.DevViewGate
+import io.kotest.matchers.collections.shouldBeEmpty
 import io.kotest.matchers.collections.shouldContainExactly
 import io.kotest.matchers.collections.shouldContainExactlyInAnyOrder
 import kotlin.reflect.KClass
+import kotlin.test.assertFalse
 import kotlinx.collections.immutable.PersistentMap
 import kotlinx.collections.immutable.persistentMapOf
 import kotlinx.serialization.modules.PolymorphicModuleBuilder
@@ -33,6 +36,31 @@ class ModuleRegistryUiTest {
         runOnIdle {
             builtModules.map { it.moduleName }.shouldContainExactly("A", "B")
             initCalls.shouldContainExactly("A", "B")
+        }
+    }
+
+    @Test
+    fun rememberModules_returns_no_modules_and_skips_the_block_while_devview_is_disabled() = runComposeUiTest {
+        DevViewGate.override(enabled = false)
+        try {
+            val initCalls = mutableListOf<String>()
+            var blockInvoked = false
+            lateinit var builtModules: List<Module>
+
+            setContent {
+                builtModules = rememberModules {
+                    blockInvoked = true
+                    module(TrackingModule(name = "A", initCalls = initCalls))
+                }
+            }
+
+            runOnIdle {
+                builtModules.shouldBeEmpty()
+                initCalls.shouldBeEmpty()
+                assertFalse(blockInvoked)
+            }
+        } finally {
+            DevViewGate.override(enabled = null)
         }
     }
 

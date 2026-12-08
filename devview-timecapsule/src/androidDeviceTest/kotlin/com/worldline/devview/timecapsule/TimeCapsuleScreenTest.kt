@@ -19,6 +19,7 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.v2.runComposeUiTest
 import androidx.compose.ui.unit.dp
+import com.worldline.devview.utils.DevViewGate
 import io.kotest.matchers.shouldBe
 import kotlinx.coroutines.flow.MutableStateFlow
 import org.junit.Test
@@ -245,6 +246,17 @@ class TimeCapsuleScreenTest {
             ).assertIsDisplayed()
         } finally {
             TimeCapsule.unregister(capsule = capsule)
+        }
+    }
+
+    @Test
+    fun effect_registers_nothing_while_devview_is_disabled() = runComposeUiTest {
+        DevViewGate.override(enabled = false)
+        try {
+            setContent { TimeCapsuleEffect(owner = FakeOwner()) }
+            runOnIdle { TimeCapsule.current shouldBe null }
+        } finally {
+            DevViewGate.override(enabled = null)
         }
     }
 

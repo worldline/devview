@@ -19,6 +19,7 @@ kotlin {
         commonMain {
             dependencies {
                 api(projects.devviewNetworkmockCore)
+                implementation(projects.devviewUtils)
             }
         }
 

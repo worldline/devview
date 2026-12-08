@@ -1,25 +1,32 @@
-@file:Suppress("DocumentationOverPrivateFunction", "DocumentationOverPrivateProperty")
-
 package com.worldline.devview.featureflip.model
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.ProvidableCompositionLocal
 import androidx.compose.runtime.State
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
-import androidx.datastore.preferences.core.booleanPreferencesKey
-import androidx.datastore.preferences.core.edit
-import androidx.datastore.preferences.core.emptyPreferences
-import androidx.datastore.preferences.core.intPreferencesKey
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.worldline.devview.featureflip.FeatureFlip
 import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.catch
-import kotlinx.coroutines.flow.distinctUntilChanged
-import kotlinx.coroutines.flow.map
-import okio.IOException
+
+/**
+ * Behaviour behind [FeatureHandler].
+ *
+ * [DataStoreFeatureEngine] persists state; [PassThroughFeatureEngine] serves the declared
+ * defaults while DevView is disabled.
+ */
+internal interface FeatureEngine {
+    fun isFeatureEnabledFlow(featureName: String): Flow<Boolean>
+
+    @Composable
+    fun isFeatureEnabled(featureName: String): State<Boolean>
+
+    suspend fun addFeatures(featuresToAdd: List<Feature>)
+
+    suspend fun setFeatureState(featureName: String, state: FeatureState)
+
+    val features: State<List<Feature>>
+        @Composable get
+}
 
 /**
  * Handler for managing feature flag state persistence and retrieval.
@@ -100,36 +107,24 @@ import okio.IOException
  * All operations are thread-safe. DataStore handles concurrent access internally,
  * and the handler's internal state is protected.
  *
- * @property dataStore The DataStore instance used for persistence.
- * @param initialFeatures The initial list of features to register and manage.
- *
  * @see Feature
  * @see FeatureState
  * @see rememberFeatureHandler
  * @see LocalFeatureHandler
  */
-public class FeatureHandler(
-    private val dataStore: DataStore<Preferences>,
-    initialFeatures: List<Feature>
-) {
+public class FeatureHandler internal constructor(internal val engine: FeatureEngine) {
     /**
-     * Internal registry mapping feature names to their [Feature] instance and
-     * corresponding DataStore preference key.
+     * Creates a handler that persists feature state in [dataStore].
      *
-     * Keyed by feature name for O(1) lookup — consistent with the approach used
-     * in `MockStateRepository` for endpoint keys. Local features use
-     * `booleanPreferencesKey` and remote features use `intPreferencesKey` to
-     * store their state ordinal values.
+     * @param dataStore The DataStore instance used for persistence.
+     * @param initialFeatures The initial list of features to register and manage.
      */
-    private val featureRegistry: MutableMap<Feature, Preferences.Key<*>> =
-        initialFeatures
-            .associate { feature ->
-                val preferenceKey = when (feature) {
-                    is Feature.LocalFeature -> booleanPreferencesKey(name = feature.name)
-                    is Feature.RemoteFeature -> intPreferencesKey(name = feature.name)
-                }
-                feature to preferenceKey
-            }.toMutableMap()
+    public constructor(
+        dataStore: DataStore<Preferences>,
+        initialFeatures: List<Feature>
+    ) : this(
+        engine = DataStoreFeatureEngine(dataStore = dataStore, initialFeatures = initialFeatures)
+    )
 
     /**
      * Checks whether a feature is currently enabled.
@@ -144,37 +139,8 @@ public class FeatureHandler(
      * @return A Flow emitting the current enabled state of the feature
      * @throws IllegalArgumentException if no feature with the given name is registered
      */
-    public fun isFeatureEnabledFlow(featureName: String): Flow<Boolean> = dataStore.data
-        .catch { exception ->
-            if (exception is IOException) {
-                emit(value = emptyPreferences())
-            } else {
-                throw exception
-            }
-        }.map { preferences ->
-            val entry = featureRegistry.entries.firstOrNull { it.key.name == featureName }
-                ?: throw IllegalArgumentException("Feature with name $featureName not found")
-
-            when (val feature = entry.key) {
-                is Feature.LocalFeature -> {
-                    @Suppress("UNCHECKED_CAST")
-                    val preferenceKey = entry.value as Preferences.Key<Boolean>
-                    preferences[preferenceKey] ?: false
-                }
-                is Feature.RemoteFeature -> {
-                    @Suppress("UNCHECKED_CAST")
-                    val preferenceKey = entry.value as Preferences.Key<Int>
-                    val state = FeatureState.fromOrdinal(
-                        ordinal = preferences[preferenceKey] ?: FeatureState.REMOTE.ordinal
-                    )
-                    when (state) {
-                        FeatureState.REMOTE -> feature.defaultRemoteValue
-                        FeatureState.LOCAL_OFF -> false
-                        FeatureState.LOCAL_ON -> true
-                    }
-                }
-            }
-        }.distinctUntilChanged()
+    public fun isFeatureEnabledFlow(featureName: String): Flow<Boolean> =
+        engine.isFeatureEnabledFlow(featureName = featureName)
 
     /**
      * Checks whether a feature is currently enabled as a Compose [State].
@@ -191,12 +157,7 @@ public class FeatureHandler(
      */
     @Composable
     public fun isFeatureEnabled(featureName: String): State<Boolean> =
-        isFeatureEnabledFlow(featureName = featureName)
-            .collectAsStateWithLifecycle(
-                initialValue = featureRegistry.keys
-                    .firstOrNull { it.name == featureName }
-                    ?.isEnabled ?: false
-            )
+        engine.isFeatureEnabled(featureName = featureName)
 
     /**
      * Updates the state of a feature flag.
@@ -214,29 +175,7 @@ public class FeatureHandler(
      *         or if trying to set REMOTE state for a local feature
      */
     internal suspend fun setFeatureState(featureName: String, state: FeatureState) {
-        dataStore.edit { preferences ->
-            val entry = featureRegistry.entries.firstOrNull { it.key.name == featureName }
-                ?: throw IllegalArgumentException("Feature with name $featureName not found")
-
-            when (entry.key) {
-                is Feature.LocalFeature -> {
-                    @Suppress("UNCHECKED_CAST")
-                    val preferenceKey = entry.value as Preferences.Key<Boolean>
-                    when (state) {
-                        FeatureState.REMOTE -> throw IllegalArgumentException(
-                            "Cannot set remote state for local feature"
-                        )
-                        FeatureState.LOCAL_OFF -> preferences[preferenceKey] = false
-                        FeatureState.LOCAL_ON -> preferences[preferenceKey] = true
-                    }
-                }
-                is Feature.RemoteFeature -> {
-                    @Suppress("UNCHECKED_CAST")
-                    val preferenceKey = entry.value as Preferences.Key<Int>
-                    preferences[preferenceKey] = state.ordinal
-                }
-            }
-        }
+        engine.setFeatureState(featureName = featureName, state = state)
     }
 
     /**
@@ -249,68 +188,8 @@ public class FeatureHandler(
      * @param featuresToAdd The list of features to register and persist
      */
     public suspend fun addFeatures(featuresToAdd: List<Feature>) {
-        featuresToAdd.forEach { feature ->
-            val preferenceKey = when (feature) {
-                is Feature.LocalFeature -> booleanPreferencesKey(name = feature.name)
-                is Feature.RemoteFeature -> intPreferencesKey(name = feature.name)
-            }
-
-            // Register if not already present — map guarantees uniqueness by Feature key
-            featureRegistry.getOrPut(key = feature) { preferenceKey }
-
-            dataStore.edit { preferences ->
-                when (feature) {
-                    is Feature.LocalFeature -> {
-                        @Suppress("UNCHECKED_CAST")
-                        val castPreferenceKey = preferenceKey as Preferences.Key<Boolean>
-                        preferences[castPreferenceKey] = feature.isEnabled
-                    }
-                    is Feature.RemoteFeature -> {
-                        @Suppress("UNCHECKED_CAST")
-                        val castPreferenceKey = preferenceKey as Preferences.Key<Int>
-                        preferences[castPreferenceKey] = feature.state.ordinal
-                    }
-                }
-            }
-        }
+        engine.addFeatures(featuresToAdd = featuresToAdd)
     }
-
-    /**
-     * Retrieves all registered features with their current persisted state.
-     *
-     * The returned features will have their state/enabled properties updated
-     * based on what's stored in DataStore.
-     *
-     * @return A Flow emitting the list of all registered features with current state
-     */
-    private fun getFeatures(): Flow<List<Feature>> = dataStore.data
-        .catch { exception ->
-            if (exception is IOException) {
-                emit(value = emptyPreferences())
-            } else {
-                throw exception
-            }
-        }.map { preferences ->
-            featureRegistry.entries.map { (feature, preferenceKey) ->
-                when (feature) {
-                    is Feature.LocalFeature -> {
-                        @Suppress("UNCHECKED_CAST")
-                        val castPreferenceKey = preferenceKey as Preferences.Key<Boolean>
-                        feature.copy(
-                            isEnabled = preferences[castPreferenceKey] ?: feature.isEnabled
-                        )
-                    }
-                    is Feature.RemoteFeature -> {
-                        @Suppress("UNCHECKED_CAST")
-                        val castPreferenceKey = preferenceKey as Preferences.Key<Int>
-                        val state = FeatureState.fromOrdinal(
-                            ordinal = preferences[castPreferenceKey] ?: feature.state.ordinal
-                        )
-                        feature.copy(state = state)
-                    }
-                }
-            }
-        }.distinctUntilChanged()
 
     /**
      * Provides access to all registered features as a Compose [State].
@@ -323,13 +202,8 @@ public class FeatureHandler(
      *
      * @return A [State] containing the list of all features with their current state
      */
-    private val featuresFlow: Flow<List<Feature>> = getFeatures()
-
     internal val features: State<List<Feature>>
-        @Composable get() = featuresFlow
-            .collectAsStateWithLifecycle(
-                initialValue = featureRegistry.keys.toList()
-            )
+        @Composable get() = engine.features
 }
 
 /**
@@ -398,6 +272,14 @@ public class FeatureHandler(
  * }
  * ```
  *
+ * ## Disabled Builds
+ * When [DevViewGate.isEnabled][com.worldline.devview.utils.DevViewGate.isEnabled] is `false`
+ * (the default in non-debuggable builds), the returned handler touches no DataStore and does
+ * not require [FeatureFlip][com.worldline.devview.featureflip.FeatureFlip] to be registered.
+ * Features resolve to their declared defaults:
+ * - [Feature.LocalFeature]: [Feature.LocalFeature.isEnabled]
+ * - [Feature.RemoteFeature]: [Feature.RemoteFeature.defaultRemoteValue]
+ *
  * @param features The list of features to initialize the handler with.
  *                 These features will be registered and their initial state persisted.
  * @return A remembered [FeatureHandler] instance bound to the composition lifecycle.
@@ -406,16 +288,8 @@ public class FeatureHandler(
  * @see LocalFeatureHandler
  */
 @Composable
-public fun rememberFeatureHandler(features: List<Feature>): FeatureHandler {
-    val dataStore = FeatureFlip.dataStoreDelegate.get()
-
-    return remember(key1 = dataStore) {
-        FeatureHandler(
-            dataStore = dataStore,
-            initialFeatures = features
-        )
-    }
-}
+public fun rememberFeatureHandler(features: List<Feature>): FeatureHandler =
+    rememberFeatureHandlerImpl(features = features)
 
 /**
  * CompositionLocal providing access to the current [FeatureHandler].

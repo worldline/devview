@@ -32,6 +32,7 @@ import com.worldline.devview.internal.DESTINATION_METADATA_KEY
 import com.worldline.devview.internal.INTERACTIONS_ENABLED_METADATA_KEY
 import com.worldline.devview.internal.LocalEntryBottomPadding
 import com.worldline.devview.internal.destinationScaffoldDecorator
+import com.worldline.devview.utils.DevViewGate
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.serialization.modules.SerializersModule
 import kotlinx.serialization.modules.polymorphic
@@ -171,6 +172,12 @@ import kotlinx.serialization.modules.polymorphic
  * - **Back Navigation**: Pops the backstack; closes DevView when at home
  * - **State Persistence**: Navigation state survives configuration changes
  *
+ * ## Disabled Builds
+ *
+ * When [DevViewGate.isEnabled][com.worldline.devview.utils.DevViewGate.isEnabled] is `false`
+ * (the default in non-debuggable builds), this function emits nothing, whatever the value of
+ * [devViewIsOpen].
+ *
  * ## Performance Notes
  *
  * - DevView uses [AnimatedVisibility], so content is composed/decomposed
@@ -198,6 +205,9 @@ public fun DevView(
     modules: ImmutableList<Module>,
     modifier: Modifier = Modifier
 ) {
+    // The gate is constant for the process, so this early return never changes between recompositions.
+    if (!DevViewGate.isEnabled) return
+
     val backstack = rememberNavBackStack(
         configuration = SavedStateConfiguration {
             serializersModule = SerializersModule {

@@ -38,6 +38,7 @@ import com.worldline.devview.core.ModuleDestinationActionPopup
 import com.worldline.devview.core.Section
 import com.worldline.devview.core.withActions
 import com.worldline.devview.core.withTitle
+import com.worldline.devview.utils.DevViewGate
 import kotlin.reflect.KClass
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -61,6 +62,24 @@ class DevViewTest {
         }
 
         onAllNodesWithTag(testTag = "module_item_${DevViewModule.moduleName}").assertCountEquals(0)
+    }
+
+    @Test
+    fun devView_open_renders_nothing_while_devview_is_disabled() = runComposeUiTest {
+        DevViewGate.override(enabled = false)
+        try {
+            setContent {
+                DevView(
+                    devViewIsOpen = true,
+                    closeDevView = {},
+                    modules = persistentListOf(DevViewModule)
+                )
+            }
+
+            onAllNodesWithTag(testTag = "module_item_${DevViewModule.moduleName}").assertCountEquals(0)
+        } finally {
+            DevViewGate.override(enabled = null)
+        }
     }
 
     @Test

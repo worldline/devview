@@ -2,6 +2,7 @@ package com.worldline.devview.analytics
 
 import androidx.compose.runtime.mutableStateListOf
 import com.worldline.devview.analytics.model.AnalyticsLog
+import com.worldline.devview.utils.DevViewGate
 import kotlinx.collections.immutable.toPersistentMap
 
 /**
@@ -21,10 +22,14 @@ public object AnalyticsLogger {
      * Records [log] with a fresh internal occurrence ID and an immutable copy of its parameters.
      * Snapshot-state storage supports calls from different threads and notifies observing UI.
      *
+     * Does nothing while [DevViewGate.isEnabled][com.worldline.devview.utils.DevViewGate.isEnabled]
+     * is `false` (the default in non-debuggable builds), so no event is retained.
+     *
      * @param log Event to record. Never include secrets or personal data in its parameters.
      * @sample com.worldline.devview.analytics.samples.AnalyticsLoggerSamples.logSample
      */
     public fun log(log: AnalyticsLog) {
+        if (!DevViewGate.isEnabled) return
         analyticsLogs.add(element = log.copy(params = log.params.toPersistentMap()))
     }
 

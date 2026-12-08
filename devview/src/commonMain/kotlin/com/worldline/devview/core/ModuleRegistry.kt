@@ -8,9 +8,11 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner
 import androidx.lifecycle.viewmodel.compose.rememberViewModelStoreOwner
 import androidx.lifecycle.viewmodel.compose.rememberViewModelStoreProvider
+import com.worldline.devview.utils.DevViewGate
 import com.worldline.devview.utils.RequiresDataStore
 import kotlin.random.Random
 import kotlinx.collections.immutable.ImmutableList
+import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
 
 /**
@@ -191,6 +193,11 @@ public fun buildModules(block: ModuleRegistry.() -> Unit): ImmutableList<Module>
  * [RequiresDataStore][com.worldline.devview.utils.RequiresDataStore], DataStore initialisation is also
  * triggered automatically before [Module.initModule] is called.
  *
+ * ## Disabled Builds
+ * When [DevViewGate.isEnabled][com.worldline.devview.utils.DevViewGate.isEnabled] is `false`
+ * (the default in non-debuggable builds) this function returns an empty list. [block] is not
+ * invoked, no module is created, and no DataStore or module initialisation runs.
+ *
  * ## Basic Usage
  * ```kotlin
  * @Composable
@@ -247,6 +254,9 @@ public fun buildModules(block: ModuleRegistry.() -> Unit): ImmutableList<Module>
  */
 @Composable
 public fun rememberModules(block: ModuleRegistry.() -> Unit): ImmutableList<Module> {
+    // The gate is constant for the process, so this early return never changes between recompositions.
+    if (!DevViewGate.isEnabled) return remember { persistentListOf() }
+
     val modules = remember { buildModules(block = block) }
     val initializedModules = remember { mutableSetOf<Module>() }
     val registryId = rememberSaveable { "devview-modules-${Random.nextLong()}" }

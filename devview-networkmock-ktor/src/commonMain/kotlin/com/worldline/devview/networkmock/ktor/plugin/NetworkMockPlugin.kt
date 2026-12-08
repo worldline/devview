@@ -5,6 +5,7 @@ import com.worldline.devview.networkmock.core.model.FailureKind
 import com.worldline.devview.networkmock.core.model.OperationKey
 import com.worldline.devview.networkmock.core.model.OperationMockState
 import com.worldline.devview.networkmock.core.repository.MockConfigRepository
+import com.worldline.devview.utils.DevViewGate
 import io.ktor.client.HttpClient
 import io.ktor.client.call.HttpClientCall
 import io.ktor.client.plugins.HttpClientPlugin
@@ -78,6 +79,12 @@ public data class NetworkMockPluginConfig(internal val config: NetworkMockConfig
  *    declare their own constraints — request body) to a configured endpoint
  * 4. If matched and mock is enabled for that endpoint, loads and returns the mock response
  * 5. Otherwise, proceeds with the actual network call
+ *
+ * ## Disabled Builds
+ * While [DevViewGate.isEnabled][com.worldline.devview.utils.DevViewGate.isEnabled] is `false`
+ * (the default in non-debuggable builds), installing the plugin does nothing: no interceptor is
+ * added and no repository is resolved, so every request goes to the real network. This also
+ * applies to repositories passed explicitly through [NetworkMockConfig].
  *
  * ## Default Installation
  * When `NetworkMock` is registered via `rememberModules`, repositories are resolved
@@ -158,6 +165,11 @@ public val NetworkMockPlugin: HttpClientPlugin<NetworkMockConfig, NetworkMockPlu
         // A rejected snapshot must restart selection without reapplying delay or probability.
         @Suppress("LongMethod", "ThrowsCount", "LoopWithTooManyJumpStatements")
         override fun install(plugin: NetworkMockPluginConfig, scope: HttpClient) {
+            if (!DevViewGate.isEnabled) {
+                logger.d { "NetworkMock plugin not installed: DevView is disabled" }
+                return
+            }
+
             val mockRepository = plugin.config.resolvedMockRepository()
             val stateRepository = plugin.config.resolvedStateRepository()
             val random = plugin.config.random
