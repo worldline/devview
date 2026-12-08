@@ -11,8 +11,8 @@ import kotlinx.coroutines.flow.Flow
 /**
  * Behaviour behind [FeatureHandler].
  *
- * [DataStoreFeatureEngine] persists state; [PassThroughFeatureEngine] serves the declared
- * defaults while DevView is disabled.
+ * The full module persists state in a DataStore; [PassThroughFeatureEngine] serves the declared
+ * defaults while DevView is disabled and in the `devview-featureflip-noop` artifact.
  */
 internal interface FeatureEngine {
     fun isFeatureEnabledFlow(featureName: String): Flow<Boolean>
@@ -107,6 +107,8 @@ internal interface FeatureEngine {
  * All operations are thread-safe. DataStore handles concurrent access internally,
  * and the handler's internal state is protected.
  *
+ * A no-op build of this declaration is published as `devview-featureflip-noop`.
+ *
  * @see Feature
  * @see FeatureState
  * @see rememberFeatureHandler
@@ -123,7 +125,7 @@ public class FeatureHandler internal constructor(internal val engine: FeatureEng
         dataStore: DataStore<Preferences>,
         initialFeatures: List<Feature>
     ) : this(
-        engine = DataStoreFeatureEngine(dataStore = dataStore, initialFeatures = initialFeatures)
+        engine = createFeatureEngine(dataStore = dataStore, initialFeatures = initialFeatures)
     )
 
     /**
@@ -279,6 +281,8 @@ public class FeatureHandler internal constructor(internal val engine: FeatureEng
  * Features resolve to their declared defaults:
  * - [Feature.LocalFeature]: [Feature.LocalFeature.isEnabled]
  * - [Feature.RemoteFeature]: [Feature.RemoteFeature.defaultRemoteValue]
+ *
+ * A no-op build of this declaration is published as `devview-featureflip-noop`.
  *
  * @param features The list of features to initialize the handler with.
  *                 These features will be registered and their initial state persisted.

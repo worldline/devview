@@ -42,6 +42,12 @@ internal fun rememberFeatureHandlerImpl(features: List<Feature>): FeatureHandler
     }
 }
 
+/** Creates the DataStore-backed engine behind the public [FeatureHandler] constructor. */
+internal fun createFeatureEngine(
+    dataStore: DataStore<Preferences>,
+    initialFeatures: List<Feature>
+): FeatureEngine = DataStoreFeatureEngine(dataStore = dataStore, initialFeatures = initialFeatures)
+
 /**
  * [FeatureEngine] that persists the state of every feature in a [DataStore].
  *

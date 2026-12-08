@@ -1,7 +1,5 @@
 package com.worldline.devview.featureflip
 
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.Dp
 import androidx.navigation3.runtime.EntryProviderScope
 import androidx.navigation3.runtime.NavKey
@@ -101,6 +99,8 @@ public sealed interface FeatureFlipDestination : NavKey {
  * }
  * ```
  *
+ * A no-op build of this declaration is published as `devview-featureflip-noop`.
+ *
  * @see Module
  * @see Section.FEATURES
  * @see com.worldline.devview.featureflip.model.Feature
@@ -172,12 +172,6 @@ public object FeatureFlip : Module, RequiresDataStore {
         onNavigate: (NavKey) -> Unit,
         bottomPadding: Dp
     ) {
-        entry<FeatureFlipDestination.Main> {
-            FeatureFlipScreen(
-                modifier = Modifier
-                    .fillMaxSize(),
-                bottomPadding = bottomPadding
-            )
-        }
+        registerFeatureFlipContent(bottomPadding = bottomPadding)
     }
 }
