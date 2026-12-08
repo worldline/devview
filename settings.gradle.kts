@@ -41,6 +41,7 @@ include(
     ":devview-analytics",
     ":devview-analytics-noop",
     ":devview-consolelogger",
+    ":devview-consolelogger-noop",
     ":devview-featureflip",
     ":devview-featureflip-noop",
     ":devview-timecapsule",
