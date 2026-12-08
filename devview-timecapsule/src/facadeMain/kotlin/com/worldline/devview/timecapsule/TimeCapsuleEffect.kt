@@ -2,10 +2,6 @@ package com.worldline.devview.timecapsule
 
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.DisposableEffect
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.remember
-import com.worldline.devview.utils.DevViewGate
 import kotlin.reflect.KProperty1
 
 /**
@@ -27,6 +23,8 @@ import kotlin.reflect.KProperty1
  *     // ...screen content
  * }
  * ```
+ *
+ * A no-op build of this declaration is published as `devview-timecapsule-noop`.
  *
  * @param owner The screen's state holder, typically a `ViewModel`.
  * @param label Produces the one-line description shown for each recorded entry. Defaults to
@@ -78,6 +76,8 @@ public fun <S : Any> TimeCapsuleEffect(
  * Does nothing while [DevViewGate.isEnabled][com.worldline.devview.utils.DevViewGate.isEnabled]
  * is `false` (the default in non-debuggable builds): no history is recorded.
  *
+ * A no-op build of this declaration is published as `devview-timecapsule-noop`.
+ *
  * @param owner The screen's state holder, typically a `ViewModel`.
  * @param textFields Properties of the screen state to observe and restore. Names must be unique.
  * @param label A pure, read-only function producing the screen label. Captured text fields
@@ -96,26 +96,11 @@ public fun <S : Any> TimeCapsuleEffect(
     subtitle: String? = null,
     maxEntries: Int = TimeCapsule.DEFAULT_MAX_ENTRIES
 ) {
-    // The gate is constant for the process, so this early return never changes between recompositions.
-    if (!DevViewGate.isEnabled) return
-
-    val fields = textFields.toList()
-    val capsule = remember(key1 = owner, key2 = fields) {
-        ScreenCapsule(
-            owner = owner,
-            label = label,
-            maxEntries = maxEntries,
-            subtitleOverride = subtitle,
-            textFields = fields
-        )
-    }
-
-    DisposableEffect(key1 = capsule) {
-        TimeCapsule.register(capsule = capsule)
-        onDispose { TimeCapsule.unregister(capsule = capsule) }
-    }
-
-    LaunchedEffect(key1 = capsule) {
-        capsule.collectStates()
-    }
+    TimeCapsuleEffectImpl(
+        owner = owner,
+        textFields = textFields,
+        label = label,
+        subtitle = subtitle,
+        maxEntries = maxEntries
+    )
 }

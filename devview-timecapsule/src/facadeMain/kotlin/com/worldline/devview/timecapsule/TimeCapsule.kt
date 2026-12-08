@@ -1,11 +1,8 @@
 package com.worldline.devview.timecapsule
 
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Delete
 import androidx.compose.material.icons.rounded.History
-import androidx.compose.runtime.mutableStateListOf
-import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.Dp
 import androidx.navigation3.runtime.EntryProviderScope
@@ -42,31 +39,14 @@ public sealed interface TimeCapsuleDestination : NavKey {
  * }
  * ```
  *
+ * A no-op build of this declaration is published as `devview-timecapsule-noop`.
+ *
  * @see TimeCapsuleEffect
  * @see TimeCapsuleOwner
  */
 public object TimeCapsule : Module {
     /** Default number of retained entries when none is specified to [TimeCapsuleEffect]. */
     public const val DEFAULT_MAX_ENTRIES: Int = 50
-
-    private val activeCapsules = mutableStateListOf<ScreenCapsule<*>>()
-
-    /**
-     * The capsule of the screen currently recording, or `null` if no screen is composed
-     * with [TimeCapsuleEffect].
-     *
-     * When multiple screens are briefly composed at once during a host-app navigation
-     * transition, this is the most recently registered one.
-     */
-    internal val current: ScreenCapsule<*>? get() = activeCapsules.lastOrNull()
-
-    internal fun register(capsule: ScreenCapsule<*>) {
-        activeCapsules += capsule
-    }
-
-    internal fun unregister(capsule: ScreenCapsule<*>) {
-        activeCapsules -= capsule
-    }
 
     /** Name displayed on the home screen and default destination toolbar. */
     override val moduleName: String = "Time Capsule"
@@ -91,7 +71,7 @@ public object TimeCapsule : Module {
                     dismissButton = "Cancel"
                 )
             ) {
-                current?.clear()
+                clearTimeCapsuleHistory()
             }
         }
     )
@@ -110,11 +90,6 @@ public object TimeCapsule : Module {
         onNavigate: (NavKey) -> Unit,
         bottomPadding: Dp
     ) {
-        entry<TimeCapsuleDestination.Main> {
-            TimeCapsuleScreen(
-                modifier = Modifier.fillMaxSize(),
-                bottomPadding = bottomPadding
-            )
-        }
+        registerTimeCapsuleContent(bottomPadding = bottomPadding)
     }
 }
