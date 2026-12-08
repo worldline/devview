@@ -537,41 +537,5 @@ package com.worldline.devview.analytics.model {
     method public java.util.Map<com.worldline.devview.analytics.model.AnalyticsLogCategory,java.util.List<com.worldline.devview.analytics.model.AnalyticsLogType>> typesByCategory();
   }
 
-  @androidx.compose.runtime.Immutable public sealed exhaustive interface HighlightedAnalyticsLog {
-    method @InaccessibleFromKotlin public int getCount();
-    method @InaccessibleFromKotlin public androidx.compose.ui.graphics.vector.ImageVector getIcon();
-    property @androidx.compose.runtime.Composable @androidx.compose.runtime.ReadOnlyComposable public abstract androidx.compose.ui.graphics.Color containerColor;
-    property @androidx.compose.runtime.Composable @androidx.compose.runtime.ReadOnlyComposable public abstract androidx.compose.ui.graphics.Color contentColor;
-    property public abstract int count;
-    property public abstract androidx.compose.ui.graphics.vector.ImageVector icon;
-  }
-
-  @androidx.compose.runtime.Immutable public static final class HighlightedAnalyticsLog.Total implements com.worldline.devview.analytics.model.HighlightedAnalyticsLog {
-    ctor public HighlightedAnalyticsLog.Total(int count);
-    method public int component1();
-    method public com.worldline.devview.analytics.model.HighlightedAnalyticsLog.Total copy(optional int count);
-    method @InaccessibleFromKotlin public int getCount();
-    method @InaccessibleFromKotlin public androidx.compose.ui.graphics.vector.ImageVector getIcon();
-    property @androidx.compose.runtime.Composable @androidx.compose.runtime.ReadOnlyComposable public androidx.compose.ui.graphics.Color containerColor;
-    property @androidx.compose.runtime.Composable @androidx.compose.runtime.ReadOnlyComposable public androidx.compose.ui.graphics.Color contentColor;
-    property public int count;
-    property public androidx.compose.ui.graphics.vector.ImageVector icon;
-  }
-
-  @androidx.compose.runtime.Immutable public static final class HighlightedAnalyticsLog.Type implements com.worldline.devview.analytics.model.HighlightedAnalyticsLog {
-    ctor public HighlightedAnalyticsLog.Type(com.worldline.devview.analytics.model.AnalyticsLogType type, int count);
-    method public com.worldline.devview.analytics.model.AnalyticsLogType component1();
-    method public int component2();
-    method public com.worldline.devview.analytics.model.HighlightedAnalyticsLog.Type copy(optional com.worldline.devview.analytics.model.AnalyticsLogType type, optional int count);
-    method @InaccessibleFromKotlin public int getCount();
-    method @InaccessibleFromKotlin public androidx.compose.ui.graphics.vector.ImageVector getIcon();
-    method @InaccessibleFromKotlin public com.worldline.devview.analytics.model.AnalyticsLogType getType();
-    property @androidx.compose.runtime.Composable @androidx.compose.runtime.ReadOnlyComposable public androidx.compose.ui.graphics.Color containerColor;
-    property @androidx.compose.runtime.Composable @androidx.compose.runtime.ReadOnlyComposable public androidx.compose.ui.graphics.Color contentColor;
-    property public int count;
-    property public androidx.compose.ui.graphics.vector.ImageVector icon;
-    property public com.worldline.devview.analytics.model.AnalyticsLogType type;
-  }
-
 }
 

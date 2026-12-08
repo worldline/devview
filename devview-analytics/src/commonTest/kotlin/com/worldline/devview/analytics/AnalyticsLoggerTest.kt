@@ -2,6 +2,7 @@ package com.worldline.devview.analytics
 
 import com.worldline.devview.analytics.model.AnalyticsLog
 import com.worldline.devview.analytics.model.AnalyticsLogCategory
+import com.worldline.devview.analytics.model.detailedTimestamp
 import com.worldline.devview.utils.DevViewGate
 import io.kotest.matchers.collections.shouldContainExactly
 import io.kotest.matchers.collections.shouldHaveSize

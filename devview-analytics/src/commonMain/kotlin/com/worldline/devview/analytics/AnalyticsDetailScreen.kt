@@ -20,6 +20,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.worldline.devview.analytics.components.CategoryChip
 import com.worldline.devview.analytics.model.AnalyticsLog
+import com.worldline.devview.analytics.model.detailedTimestamp
 import com.worldline.devview.ui.DevViewEmptyState
 import com.worldline.devview.ui.DevViewSectionHeader
 import com.worldline.devview.ui.rememberCopyToClipboard

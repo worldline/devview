@@ -23,20 +23,20 @@ import androidx.compose.ui.graphics.vector.ImageVector
  * @see AnalyticsLogType
  */
 @Immutable
-public sealed interface HighlightedAnalyticsLog {
-    public val count: Int
-    public val icon: ImageVector
+internal sealed interface HighlightedAnalyticsLog {
+    val count: Int
+    val icon: ImageVector
 
-    public val containerColor: Color
+    val containerColor: Color
         @Composable @ReadOnlyComposable
         get
 
-    public val contentColor: Color
+    val contentColor: Color
         @Composable @ReadOnlyComposable
         get
 
     @Immutable
-    public data class Total(override val count: Int) : HighlightedAnalyticsLog {
+    data class Total(override val count: Int) : HighlightedAnalyticsLog {
         override val icon: ImageVector
             get() = Icons.AutoMirrored.Rounded.List
 
@@ -50,7 +50,7 @@ public sealed interface HighlightedAnalyticsLog {
     }
 
     @Immutable
-    public data class Type(val type: AnalyticsLogType, override val count: Int) :
+    data class Type(val type: AnalyticsLogType, override val count: Int) :
         HighlightedAnalyticsLog {
         override val icon: ImageVector
             get() = type.icon

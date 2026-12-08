@@ -1,9 +1,6 @@
 package com.worldline.devview.analytics
 
-import androidx.compose.runtime.mutableStateListOf
 import com.worldline.devview.analytics.model.AnalyticsLog
-import com.worldline.devview.utils.DevViewGate
-import kotlinx.collections.immutable.toPersistentMap
 
 /**
  * In-memory analytics recorder with observable, read-only history.
@@ -12,12 +9,12 @@ import kotlinx.collections.immutable.toPersistentMap
  * to this logger; consumers cannot insert or remove records through [logs]. Read [logs] inside
  * composition to observe updates, rather than remembering a returned snapshot.
  *
+ * A no-op build of this declaration is published as `devview-analytics-noop`.
+ *
  * @see Analytics
  * @sample com.worldline.devview.analytics.samples.AnalyticsLoggerSamples.logSample
  */
 public object AnalyticsLogger {
-    private val analyticsLogs = mutableStateListOf<AnalyticsLog>()
-
     /**
      * Records [log] with a fresh internal occurrence ID and an immutable copy of its parameters.
      * Snapshot-state storage supports calls from different threads and notifies observing UI.
@@ -29,13 +26,12 @@ public object AnalyticsLogger {
      * @sample com.worldline.devview.analytics.samples.AnalyticsLoggerSamples.logSample
      */
     public fun log(log: AnalyticsLog) {
-        if (!DevViewGate.isEnabled) return
-        analyticsLogs.add(element = log.copy(params = log.params.toPersistentMap()))
+        recordAnalyticsLog(log = log)
     }
 
     /** Removes all recorded events after the developer confirms the clear-history action. */
     internal fun clear() {
-        analyticsLogs.clear()
+        clearAnalyticsLogs()
     }
 
     /**
@@ -43,9 +39,9 @@ public object AnalyticsLogger {
      * Read the property again to obtain new events; reading in composition observes changes.
      */
     public val logs: List<AnalyticsLog>
-        get() = analyticsLogs.toList()
+        get() = analyticsLogHistory()
 
     /** Whether the history currently contains at least one event. */
     public val hasLogs: Boolean
-        get() = analyticsLogs.isNotEmpty()
+        get() = hasAnalyticsLogHistory()
 }

@@ -1,10 +1,8 @@
 package com.worldline.devview.analytics
 
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Delete
 import androidx.compose.material.icons.rounded.Insights
-import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.Dp
 import androidx.navigation3.runtime.EntryProviderScope
@@ -21,7 +19,6 @@ import com.worldline.devview.core.withTitle
 import kotlin.reflect.KClass
 import kotlinx.collections.immutable.PersistentMap
 import kotlinx.collections.immutable.persistentMapOf
-import kotlinx.collections.immutable.toPersistentList
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.modules.PolymorphicModuleBuilder
 
@@ -83,6 +80,8 @@ public sealed interface AnalyticsDestination : NavKey {
  *     )
  * )
  * ```
+ *
+ * A no-op build of this declaration is published as `devview-analytics-noop`.
  *
  * @see Module
  * @see Section.LOGGING
@@ -169,24 +168,14 @@ public class Analytics(
         onNavigate: (NavKey) -> Unit,
         bottomPadding: Dp
     ) {
-        entry<AnalyticsDestination.Main> {
-            AnalyticsScreen(
-                onEventClick = { event -> onNavigate(AnalyticsDestination.Detail(id = event.id)) },
-                modifier = Modifier
-                    .fillMaxSize(),
-                highlightedAnalyticsLogTypes = listOfNotNull(
-                    highlightedLogType1,
-                    highlightedLogType2,
-                    highlightedLogType3
-                ).toPersistentList(),
-                bottomPadding = bottomPadding
-            )
-        }
-        entry<AnalyticsDestination.Detail> { destination ->
-            AnalyticsDetailScreen(
-                log = AnalyticsLogger.logs.firstOrNull { it.id == destination.id },
-                bottomPadding = bottomPadding
-            )
-        }
+        registerAnalyticsContent(
+            highlightedLogTypes = listOfNotNull(
+                highlightedLogType1,
+                highlightedLogType2,
+                highlightedLogType3
+            ),
+            onNavigate = onNavigate,
+            bottomPadding = bottomPadding
+        )
     }
 }
