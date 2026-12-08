@@ -13,7 +13,7 @@ import com.worldline.devview.networkmock.core.model.OperationMockState
  * @see OperationMockState
  */
 @Immutable
-public data class OperationUiModel(
+internal data class OperationUiModel(
     val descriptor: OperationDescriptor,
     val currentState: OperationMockState
 ) {

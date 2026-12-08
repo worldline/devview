@@ -27,9 +27,9 @@ DevView with the registered module, not a separate network screen. `NetworkMockO
 
 **Internal ViewModel**: `NetworkMockViewModel` (constructed by `NetworkMock.registerContent` via the `viewModel { }` factory, scoped to the navigation entry). Owns both the operation list (`uiState`) and the operation sheet (`sheetState`, `openOperation()`, `closeSheet()`) — there is no separate ViewModel per screen since there's no separate screen.
 
-**Public UI states**: `NetworkMockUiState` (Loading / Error / Empty / Content) for the operation list, and `OperationSheetState` (Hidden / Loading / Error / Content) for the operation sheet.
+**Internal UI states**: `NetworkMockUiState` (Loading / Error / Empty / Content) for the operation list, and `OperationSheetState` (Hidden / Loading / Error / Content) for the operation sheet.
 
-**Public UI models**: `ApiSpecUiModel` (one per spec tab) and `OperationUiModel` (pairs a static `OperationDescriptor` with a live `OperationMockState`) — the latter is reused as `OperationSheetState.Content.operationUiModel`.
+**Internal UI models**: `ApiSpecUiModel` (one per spec tab) and `OperationUiModel` (pairs a static `OperationDescriptor` with a live `OperationMockState`) — the latter is reused as `OperationSheetState.Content.operationUiModel`.
 
 **Public theming**: `MockColorScheme` / `StatusColors` (`theme/MockColorScheme.kt`) and the `LocalMockColorScheme` CompositionLocal (`theme/LocalMockColorScheme.kt`) — see "Status colour theming" below.
 
@@ -72,7 +72,7 @@ The navigation-owned `NetworkMockViewModel` keeps an internal `NetworkMockListSt
 query, mock states, version, methods, tags, and sort survive navigation and recreation.
 Tests can construct the internal ViewModel with two repositories and default saved state;
 integrators use module registration, not a standalone ViewModel. Filtering stays client-side through pure `filterOperations`; it does not
-change persisted mock settings or add fields to public `NetworkMockUiState`.
+change persisted mock settings or add fields to internal `NetworkMockUiState`.
 
 ### Shared bounded filter panel
 

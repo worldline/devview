@@ -1,15 +1,10 @@
 package com.worldline.devview.networkmock
 
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.RestartAlt
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.DisposableEffect
-import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.Dp
-import androidx.lifecycle.createSavedStateHandle
-import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation3.runtime.EntryProviderScope
 import androidx.navigation3.runtime.NavKey
 import com.worldline.devview.core.DestinationMetadata
@@ -18,22 +13,15 @@ import com.worldline.devview.core.ModuleDestinationActionPopup
 import com.worldline.devview.core.Section
 import com.worldline.devview.core.withActions
 import com.worldline.devview.networkmock.core.NETWORK_MOCK_DATASTORE_NAME
-import com.worldline.devview.networkmock.core.NetworkMockDataStoreDelegate
-import com.worldline.devview.networkmock.core.NetworkMockInitializer
 import com.worldline.devview.networkmock.core.NetworkMockResourceLoader
 import com.worldline.devview.networkmock.core.model.OperationKey
-import com.worldline.devview.networkmock.viewmodel.NetworkMockSessionViewModel
-import com.worldline.devview.networkmock.viewmodel.NetworkMockViewModel
-import com.worldline.devview.networkmock.viewmodel.OperationDetailViewModel
 import com.worldline.devview.utils.DataStoreDelegate
-import com.worldline.devview.utils.DevViewGate
 import com.worldline.devview.utils.RequiresDataStore
 import kotlin.reflect.KClass
 import kotlinx.collections.immutable.PersistentMap
 import kotlinx.collections.immutable.persistentMapOf
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.modules.PolymorphicModuleBuilder
-import org.jetbrains.compose.resources.MissingResourceException
 
 /**
  * Navigation destinations for the NetworkMock module.
@@ -117,15 +105,17 @@ public sealed interface NetworkMockDestination : NavKey {
  * }
  * ```
  *
- * @property resourceLoader [NetworkMockResourceLoader] provided by the integrator's resource system
- * @property specPaths Paths to the OpenAPI spec files relative to the loader's root, one per
+ * A no-op build of this declaration is published as `devview-networkmock-noop`.
+ *
+ * @param resourceLoader [NetworkMockResourceLoader] provided by the integrator's resource system
+ * @param specPaths Paths to the OpenAPI spec files relative to the loader's root, one per
  * API group (e.g. `listOf("specs/my-backend.json")`).
  */
-public class NetworkMock(
-    private val resourceLoader: NetworkMockResourceLoader,
-    private val specPaths: List<String>
-) : Module,
+public class NetworkMock(resourceLoader: NetworkMockResourceLoader, specPaths: List<String>) :
+    Module,
     RequiresDataStore {
+    private val runtime = NetworkMockRuntime(resourceLoader = resourceLoader, specPaths = specPaths)
+
     override val dataStoreName: String = NETWORK_MOCK_DATASTORE_NAME
 
     /**
@@ -133,7 +123,7 @@ public class NetworkMock(
      * `devview-networkmock-core`. Both this module and `devview-networkmock-ktor`
      * reference the same delegate, guaranteeing a single DataStore instance.
      */
-    override val dataStoreDelegate: DataStoreDelegate = NetworkMockDataStoreDelegate
+    override val dataStoreDelegate: DataStoreDelegate = runtime.dataStoreDelegate
 
     /**
      * Initialises the network mock repositories once the DataStore is ready.
@@ -146,31 +136,7 @@ public class NetworkMock(
      */
     @Composable
     override fun initModule() {
-        // The gate is constant for the process, so this early return never changes between recompositions.
-        if (!DevViewGate.isEnabled) return
-
-        NetworkMockInitializer.initialize(
-            dataStore = dataStoreDelegate.get(),
-            specPaths = specPaths,
-            resourceLoader = { path ->
-                try {
-                    resourceLoader.load(path = path)
-                } catch (e: MissingResourceException) {
-                    throw IllegalStateException(e.message, e)
-                }
-            }
-        )
-        val retainedSession = viewModel {
-            NetworkMockSessionViewModel(
-                stateRepository = NetworkMockInitializer.requireStateRepository()
-            )
-        }
-        session = retainedSession
-        DisposableEffect(key1 = retainedSession) {
-            onDispose {
-                if (session === retainedSession) session = null
-            }
-        }
+        runtime.Initialize()
     }
 
     /** Name displayed on the home screen and default destination toolbar. */
@@ -186,7 +152,7 @@ public class NetworkMock(
         persistentMapOf(
             NetworkMockDestination.Main.withActions {
                 action(label = "Reload specs", icon = Icons.Rounded.Refresh) {
-                    session?.requestReload()
+                    runtime.requestReload()
                 }
                 action(
                     label = "Reset all to network",
@@ -198,7 +164,7 @@ public class NetworkMock(
                         dismissButton = "Cancel"
                     )
                 ) {
-                    session?.resetAll()
+                    runtime.resetAll()
                 }
             },
             NetworkMockDestination.ResponseDetail::class to DestinationMetadata(title = "Response"),
@@ -225,106 +191,16 @@ public class NetworkMock(
             )
         }
 
-    private var session: NetworkMockSessionViewModel? = null
-
-    // Register each owned destination explicitly so its lifecycle and metadata remain visible.
-    @Suppress("LongMethod")
     override fun EntryProviderScope<NavKey>.registerContent(
         onNavigateBack: () -> Unit,
         onNavigate: (NavKey) -> Unit,
         bottomPadding: Dp
     ) {
-        entry<NetworkMockDestination.Main>(
-            metadata = mapOf(
-                pairs = arrayOf(
-                    "com.worldline.devview.internal.interactionsEnabled" to
-                        { session?.interactionsEnabled == true }
-                )
-            )
-        ) {
-            val retainedSession = checkNotNull(value = session) {
-                "Register NetworkMock with rememberModules before displaying DevView"
-            }
-            NetworkMockScreen(
-                modifier = Modifier
-                    .fillMaxSize(),
-                viewModel = viewModel {
-                    NetworkMockViewModel(
-                        configRepository = NetworkMockInitializer.requireConfigRepository(),
-                        stateRepository = NetworkMockInitializer.requireStateRepository(),
-                        savedStateHandle = createSavedStateHandle(),
-                        sharedMutations = retainedSession.mutations
-                    )
-                },
-                bottomPadding = bottomPadding,
-                session = retainedSession,
-                onOpenResponse = { operation, response ->
-                    onNavigate(
-                        NetworkMockDestination.ResponseDetail(
-                            operation = operation,
-                            statusCode = response.statusCode,
-                            mediaType = response.mediaType,
-                            exampleName = response.exampleName
-                        )
-                    )
-                },
-                onBuildSequence = { operation ->
-                    onNavigate(
-                        NetworkMockDestination.SequenceBuilder(operation = operation)
-                    )
-                }
-            )
-        }
-        entry<NetworkMockDestination.ResponseDetail>(
-            metadata = mapOf(
-                pairs = arrayOf(
-                    "com.worldline.devview.internal.interactionsEnabled" to
-                        { session?.interactionsEnabled == true }
-                )
-            )
-        ) { destination ->
-            val retainedSession = checkNotNull(value = session) {
-                "Register NetworkMock with rememberModules before displaying DevView"
-            }
-            ResponseDetailScreen(
-                destination = destination,
-                viewModel = viewModel {
-                    OperationDetailViewModel(
-                        operation = destination.operation,
-                        configRepository = NetworkMockInitializer.requireConfigRepository(),
-                        stateRepository = NetworkMockInitializer.requireStateRepository(),
-                        savedStateHandle = createSavedStateHandle(),
-                        mutations = retainedSession.mutations
-                    )
-                },
-                onBack = onNavigateBack,
-                bottomPadding = bottomPadding
-            )
-        }
-        entry<NetworkMockDestination.SequenceBuilder>(
-            metadata = mapOf(
-                pairs = arrayOf(
-                    "com.worldline.devview.internal.interactionsEnabled" to
-                        { session?.interactionsEnabled == true }
-                )
-            )
-        ) { destination ->
-            val retainedSession = checkNotNull(value = session) {
-                "Register NetworkMock with rememberModules before displaying DevView"
-            }
-            SequenceBuilderScreen(
-                viewModel = viewModel {
-                    OperationDetailViewModel(
-                        operation = destination.operation,
-                        configRepository = NetworkMockInitializer.requireConfigRepository(),
-                        stateRepository = NetworkMockInitializer.requireStateRepository(),
-                        savedStateHandle = createSavedStateHandle(),
-                        mutations = retainedSession.mutations
-                    )
-                },
-                onBack = onNavigateBack,
-                bottomPadding = bottomPadding
-            )
-        }
+        runtime.registerContent(
+            scope = this,
+            onNavigateBack = onNavigateBack,
+            onNavigate = onNavigate,
+            bottomPadding = bottomPadding
+        )
     }
 }

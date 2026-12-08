@@ -457,7 +457,7 @@ internal class NetworkMockViewModel(
  * depending on which variant is active.
  */
 @Immutable
-public sealed interface NetworkMockUiState {
+internal sealed interface NetworkMockUiState {
     /** Configuration is being loaded from resources. */
     @Immutable
     public data object Loading : NetworkMockUiState
@@ -506,7 +506,7 @@ private sealed interface LoadingState {
  * three variants mirror the discovery lifecycle of a single opened operation.
  */
 @Immutable
-public sealed interface OperationSheetState {
+internal sealed interface OperationSheetState {
     /** No operation is open — the sheet is not shown. */
     @Immutable
     public data object Hidden : OperationSheetState

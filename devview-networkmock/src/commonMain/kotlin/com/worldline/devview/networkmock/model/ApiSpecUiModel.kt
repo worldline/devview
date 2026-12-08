@@ -14,7 +14,7 @@ import kotlinx.collections.immutable.PersistentList
  * @property operations The operations declared in this spec, with their current mock states
  */
 @Immutable
-public data class ApiSpecUiModel(
+internal data class ApiSpecUiModel(
     val specId: String,
     val name: String,
     val operations: PersistentList<OperationUiModel>
