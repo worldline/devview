@@ -37,6 +37,7 @@ rootProject.name = "devview-root"
 
 include(
     ":devview",
+    ":devview-noop",
     ":devview-analytics",
     ":devview-consolelogger",
     ":devview-featureflip",
