@@ -69,18 +69,4 @@ public class NetworkMockConfig {
      * "hits" or always "misses" — rather than relying on [Random.Default]'s real randomness.
      */
     public var random: Random = Random.Default
-
-    /**
-     * Resolves the [MockConfigRepository] to use, falling back to
-     * [NetworkMockInitializer.requireConfigRepository] if not explicitly set.
-     */
-    internal fun resolvedMockRepository(): MockConfigRepository =
-        mockRepository ?: NetworkMockInitializer.requireConfigRepository()
-
-    /**
-     * Resolves the [MockStateRepository] to use, falling back to
-     * [NetworkMockInitializer.requireStateRepository] if not explicitly set.
-     */
-    internal fun resolvedStateRepository(): MockStateRepository =
-        stateRepository ?: NetworkMockInitializer.requireStateRepository()
 }

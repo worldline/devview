@@ -1,3 +1,5 @@
+import org.jetbrains.kotlin.gradle.dsl.abi.ExperimentalAbiValidation
+
 plugins {
     alias(libs.plugins.convention.multiplatform.library)
     alias(libs.plugins.convention.ktor)
@@ -8,8 +10,13 @@ plugins {
     alias(libs.plugins.maven.publish)
 }
 
+@OptIn(ExperimentalAbiValidation::class)
 kotlin {
     addDefaultDevViewTargets()
+
+    abiValidation {
+        enabled.set(true)
+    }
 
     android {
         namespace = "com.worldline.devview.networkmock.ktor"
@@ -17,6 +24,7 @@ kotlin {
 
     sourceSets {
         commonMain {
+            kotlin.srcDir("src/facadeMain/kotlin")
             dependencies {
                 api(projects.devviewNetworkmockCore)
                 implementation(projects.devviewUtils)
