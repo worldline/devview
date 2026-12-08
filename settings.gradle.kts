@@ -43,6 +43,7 @@ include(
     ":devview-featureflip",
     ":devview-featureflip-noop",
     ":devview-timecapsule",
+    ":devview-timecapsule-noop",
     ":devview-networkmock",
     ":devview-networkmock-core",
     ":devview-networkmock-ktor",
