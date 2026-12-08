@@ -131,6 +131,9 @@ jobs:
       - name: Run unit + androidHostTest tests
         run: ./gradlew cleanTestAndroidHostTest testAndroidHostTest -Pandroidx.baselineprofile.skipgeneration
 
+      - name: Test the DevView Gradle plugin
+        run: ./gradlew -p gradle/devview-plugin test
+
       - name: Upload unit + androidHostTest reports
         if: failure()
         uses: actions/upload-artifact@v7

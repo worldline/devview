@@ -1,5 +1,6 @@
 pluginManagement {
     includeBuild("gradle/build-logic")
+    includeBuild("gradle/devview-plugin")
 
     repositories {
         google {

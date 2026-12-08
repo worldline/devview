@@ -4,6 +4,12 @@ plugins {
     alias(libs.plugins.convention.datastore)
     alias(libs.plugins.convention.deviceTest)
     alias(libs.plugins.convention.ktor)
+    id("com.worldline.devview")
+}
+
+// The Xcode Release configuration links the -noop DevView artifacts into the shared framework.
+devview {
+    noopFor("release")
 }
 
 kotlin {

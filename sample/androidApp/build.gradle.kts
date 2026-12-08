@@ -3,6 +3,12 @@ plugins {
     alias(libs.plugins.compose.multiplatform)
     alias(libs.plugins.compose.compiler)
     alias(libs.plugins.kotlin.plugin.serialization)
+    id("com.worldline.devview")
+}
+
+// Release builds link the -noop DevView artifacts, so R8 strips DevView from the APK.
+devview {
+    noopFor("release")
 }
 
 android {
