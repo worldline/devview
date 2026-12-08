@@ -50,7 +50,7 @@ val modules = rememberModules {
     module(Analytics())
     module(Console())
     module(TimeCapsule)
-    module(NetworkMock(resourceLoader = NetworkMockResourceLoader { path -> Res.readBytes(path) }))
+    module(NetworkMock(resourceLoader = NetworkMockResourceLoader.bundled(), specPaths = listOf("specs/my-backend.json")))
     module(MyCustomModule)
 }
 ```

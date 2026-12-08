@@ -88,9 +88,9 @@ New: every response variant is **explicitly declared** in the spec via
 `responses.<code>.content.<mediaType>.examples.<name>.externalValue` — there is no
 probing of status codes or filename suffixes at runtime. `externalValue` resolves
 relative to the spec file's own location (or root-relative if it starts with `/`).
-Existing response files **don't need to move** — point `externalValue` at wherever they
-already live; the sample app's own migration only relocated files for tidiness, not
-because the engine requires it.
+Existing response files **don't need to be renamed or reorganised** — point `externalValue` at
+wherever they already live inside the mock folder; the sample app's own migration only
+relocated files for tidiness, not because the engine requires it.
 
 ## Delays
 
@@ -119,10 +119,10 @@ module(NetworkMock(configPath = "files/networkmocks/mocks.json"))
 // After
 module(
     NetworkMock(
-        resourceLoader = { path -> Res.readBytes(path) },
+        resourceLoader = NetworkMockResourceLoader.bundled(),
         specPaths = listOf(
-            "files/networkmocks/specs/jsonplaceholder.json",
-            "files/networkmocks/specs/sample-api.json"
+            "specs/jsonplaceholder.json",
+            "specs/sample-api.json"
         )
     )
 )
@@ -131,6 +131,12 @@ module(
 One spec path per API group — the `mocks.json`-era `responseSuffixes` configuration
 parameter is gone, since discovery now reads declared examples instead of probing
 filename suffixes.
+
+Spec paths are relative to the loader's root. `NetworkMockResourceLoader.bundled()` reads the
+debug-only `devview-networkmock/` folder (`src/debug/assets/devview-networkmock/` on Android, the
+app bundle on iOS), so move the converted specs and the response files there from
+`composeResources`. See
+[Where the mock files live](../modules/networkmock-core.md#where-the-mock-files-live-debug-only).
 
 ## Worked example
 
@@ -161,7 +167,7 @@ this migration targets:
 
 became one spec with both server URLs and a second operation for the overridden path
 (trimmed to the relevant fields — see
-`sample/network/src/commonMain/composeResources/files/networkmocks/specs/sample-api.json`
+`sample/mocks/devview-networkmock/specs/sample-api.json`
 for the full file with response examples):
 
 ```json

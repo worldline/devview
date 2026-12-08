@@ -83,6 +83,35 @@ unchanged and the screen offers **Retry** for that feature instead of crashing t
 Changing another feature does not discard the failed feature’s retry. A newer choice for
 the same feature supersedes its older failed choice; a stale Retry cannot overwrite it.
 
+## Local feature defaults
+
+A `Feature.LocalFeature` that has no stored value resolves to its declared `isEnabled`; an override saved
+from the DevView screen replaces it.
+
+## Disabled builds
+
+While `DevViewGate.isEnabled` is `false` (the default in non-debuggable builds, see `DevViewGate.override`),
+`rememberFeatureHandler(features)` returns a pass-through handler:
+
+- It touches no DataStore and does not need `FeatureFlip` to be registered, because `rememberModules { }`
+  skips its block when DevView is disabled. Your own feature checks keep working in release builds.
+- Features resolve to their declared defaults: `Feature.LocalFeature.isEnabled` for local flags and
+  `Feature.RemoteFeature.defaultRemoteValue` for remote flags, whatever their `state` says.
+- `setFeatureState` has no effect, and `addFeatures` only extends the in-memory list.
+- `isFeatureEnabledFlow` still throws `IllegalArgumentException` for an unknown feature name.
+
+```kotlin
+// Same code in debug and release builds
+val handler = rememberFeatureHandler(features)
+CompositionLocalProvider(LocalFeatureHandler provides handler) {
+    DevView(
+        devViewIsOpen = isDevViewOpen,
+        closeDevView = { isDevViewOpen = false },
+        modules = modules // empty list, and DevView renders nothing, while disabled
+    )
+}
+```
+
 ## Usage
 - Use `FeatureHandler` to manage features programmatically.
 - Open DevView → Feature Flip to manage flags; registration owns the screen.

@@ -2,9 +2,35 @@
 
 The `devview-networkmock-core` module is the shared engine for network mocking. It owns OpenAPI spec parsing, request matching, response variant discovery, and DataStore state persistence. Both `devview-networkmock` (UI) and `devview-networkmock-ktor` (Ktor plugin) depend on it — it exists specifically to let those two modules share state without depending on each other.
 
+## Where the mock files live (debug only)
+
+Specs and response bodies are plain platform files, not Compose Resources, so release builds never have to carry them. `NetworkMockResourceLoader.bundled()` reads them from a `devview-networkmock/` folder (the loader's *root*) in the platform resources:
+
+| Platform | Location | Included in |
+|---|---|---|
+| Android | `src/debug/assets/devview-networkmock/specs/*.json`, plus `responses/` next to it | debug builds only |
+| iOS | a `devview-networkmock/` folder inside the app bundle | every configuration except Release |
+
+```text
+src/debug/assets/devview-networkmock/
+├── specs/
+│   └── my-backend.json            # specPaths = listOf("specs/my-backend.json")
+└── responses/
+    └── my-backend/getUser/getUser-200.json
+```
+
+- **Android**: put the folder in `src/debug/assets/`. Gradle only merges that source set into debug variants. To keep the files elsewhere (the sample uses `sample/mocks/`), add the directory that *contains* `devview-networkmock/` with `android.sourceSets.getByName("debug").assets.srcDir(...)`.
+- **iOS**: either add `devview-networkmock/` to the app target as a folder reference that you exclude from the Release configuration, or copy it with a Run Script build phase that skips Release. The sample's "Copy Debug Network Mocks" phase copies the folder unless `$CONFIGURATION` is `Release`, and removes it from the bundle otherwise.
+- **Why**: a release build must not ship mock specs or canned responses. Compose Resources are packaged into every build by default, so they cannot be limited to debug builds.
+- **Root**: `bundled(root = "devview-networkmock")` takes the folder name as a parameter. Spec paths and `externalValue` / `$ref` paths are resolved against it: `specs/my-backend.json` for a spec, `/responses/my-backend/getUser/getUser-200.json` (leading `/` = root) for a response body.
+- **Missing folder**: if the folder is absent, loading fails with an `IllegalStateException` that names the missing file. When DevView is disabled (`DevViewGate.isEnabled` is `false`, the default in non-debuggable builds), `NetworkMock` is not even registered, so nothing is loaded.
+- **Custom loaders** still work: implement [`NetworkMockResourceLoader`](#networkmockresourceloader) to read from Compose Resources, a downloaded file or any other source.
+
+The DevView repository's `scripts/check_release_artifacts.sh` (`android <apk>` or `ios <App.app>`) exits non-zero if a built artifact still contains network mock files; use it as a model for a release-artifact check in your own CI.
+
 ## OpenAPI Spec Format
 
-Configuration is one OpenAPI 3.x document (JSON, or YAML on a best-effort basis) per API group — **one spec file = one group**, placed anywhere under `composeResources/files/networkmocks/`, e.g. `composeResources/files/networkmocks/specs/my-backend.json`:
+Configuration is one OpenAPI 3.x document (JSON, or YAML on a best-effort basis) per API group — **one spec file = one group**, placed anywhere under the debug-only mock folder described in [Where the mock files live](#where-the-mock-files-live-debug-only), e.g. `specs/my-backend.json`:
 
 ```json
 {
@@ -24,7 +50,7 @@ Configuration is one OpenAPI 3.x document (JSON, or YAML on a best-effort basis)
             "content": {
               "application/json": {
                 "examples": {
-                  "default": { "externalValue": "responses/getUser/getUser-200.json" }
+                  "default": { "externalValue": "/responses/my-backend/getUser/getUser-200.json" }
                 }
               }
             }
@@ -150,7 +176,7 @@ never consumes or mutates anything the real network call still needs to send.
 
 ## Response Variant Discovery
 
-Response bodies live wherever `externalValue` points them — the sample app uses `composeResources/files/networkmocks/responses/{specId}/{operationId}/{operationId}-{status}[-{suffix}].json`, but this is only a convention, not a requirement.
+Response bodies live wherever `externalValue` points them — the sample app uses `responses/{specId}/{operationId}/{operationId}-{status}[-{suffix}].json` inside its debug-only `devview-networkmock/` mock folder (see [Where the mock files live](#where-the-mock-files-live-debug-only)), but this is only a convention, not a requirement.
 
 Discovery reads exactly the `(statusCode, mediaType, exampleName)` triples declared in the spec — **there is no probing** of status codes or file-name suffixes. If a variant isn't declared, it doesn't exist.
 
@@ -158,8 +184,8 @@ Discovery reads exactly the `(statusCode, mediaType, exampleName)` triples decla
 
 ```kotlin
 MockConfigRepository(
-    specPaths = listOf("files/networkmocks/specs/my-backend.json"),
-    resourceLoader = NetworkMockResourceLoader { path -> Res.readBytes(path) }
+    specPaths = listOf("specs/my-backend.json"),
+    resourceLoader = NetworkMockResourceLoader.bundled()
 )
 ```
 
@@ -187,7 +213,7 @@ media type key under `responses.<code>.content` (e.g. `application/json`) become
   "content": {
     "application/json": {
       "examples": {
-        "default": { "externalValue": "responses/getUser-200.json" }
+        "default": { "externalValue": "/responses/my-backend/getUser/getUser-200.json" }
       }
     }
   }
@@ -205,7 +231,7 @@ Parameters, responses, examples, and headers may be declared via `$ref` instead 
 - **Local**: `"$ref": "#/components/parameters/UserId"` resolves against the same document's `components`.
 - **External**: `"$ref": "./common.json#/components/responses/Error"` loads another file via the same `NetworkMockResourceLoader`.
 
-A file path in a `$ref` (or an `externalValue`) is relative to the file that contains it, not to the root spec — so after `specs/api.json` references `./shared/a.json`, a `./b.json` inside `a.json` means `specs/shared/b.json`. A leading `/` is relative to the resources root. Local `#/...` refs inside an external file resolve against that file's own `components`.
+A file path in a `$ref` (or an `externalValue`) is relative to the file that contains it, not to the root spec — so after `specs/api.json` references `./shared/a.json`, a `./b.json` inside `a.json` means `specs/shared/b.json`. A leading `/` is relative to the loader's root (the mock folder, `devview-networkmock/` by default). Local `#/...` refs inside an external file resolve against that file's own `components`.
 
 Refs are followed as a chain — a referenced component's own `$ref` (if any) is resolved again,
 until a non-ref entry is reached — with a cycle guard that fails clearly instead of hanging on a
@@ -406,29 +432,37 @@ Logger.setMinSeverity(Severity.Warn)
 
 _Added in v0.1.3._
 
-`NetworkMockResourceLoader` is a `fun interface` that abstracts how mock resource bytes are loaded from a path. It exists to support DI-friendly architectures where the spec files live in a different Gradle module than the one constructing `NetworkMock`.
+`NetworkMockResourceLoader` is a `fun interface` that abstracts how mock resource bytes are loaded from a path. `NetworkMockResourceLoader.bundled()` is the loader to use: it reads the debug-only mock folder described in [Where the mock files live](#where-the-mock-files-live-debug-only). The interface also supports DI-friendly architectures where the loader is provided by a different Gradle module than the one constructing `NetworkMock`, and custom sources.
 
 ```kotlin
 public fun interface NetworkMockResourceLoader {
     public suspend fun load(path: String): ByteArray
+
+    public companion object {
+        public const val DEFAULT_ROOT: String = "devview-networkmock"
+
+        public fun bundled(root: String = DEFAULT_ROOT): NetworkMockResourceLoader
+    }
 }
 ```
+
+`bundled(root)` reads `assets/<root>/` on Android and `<root>/` in the app bundle on iOS. Paths passed to `load` (spec paths and `externalValue` references) are resolved against `root`.
 
 ### Basic Usage
 
 ```kotlin
 NetworkMock(
-    resourceLoader = NetworkMockResourceLoader { path -> Res.readBytes(path) },
-    specPaths = listOf("files/networkmocks/specs/my-backend.json")
+    resourceLoader = NetworkMockResourceLoader.bundled(),
+    specPaths = listOf("specs/my-backend.json")
 )
 ```
 
 ### DI Usage (Koin example)
 
-In the module that owns the mock resource files:
+In the module that provides the loader:
 ```kotlin
 single<NetworkMockResourceLoader> {
-    NetworkMockResourceLoader { Res.readBytes(it) }
+    NetworkMockResourceLoader.bundled()
 }
 ```
 
@@ -436,9 +470,22 @@ In the presentation module where `NetworkMock` is constructed:
 ```kotlin
 val loader = koinInject<NetworkMockResourceLoader>()
 val modules = rememberModules {
-    module(NetworkMock(resourceLoader = loader, specPaths = listOf("files/networkmocks/specs/my-backend.json")))
+    module(NetworkMock(resourceLoader = loader, specPaths = listOf("specs/my-backend.json")))
 }
 ```
+
+### Custom loaders (advanced)
+
+Implement the interface to read mock files from anywhere else, for example Compose Resources:
+
+```kotlin
+NetworkMock(
+    resourceLoader = NetworkMockResourceLoader { path -> Res.readBytes(path) },
+    specPaths = listOf("files/mocks/specs/my-backend.json")
+)
+```
+
+Compose Resources are packaged into every build, release included, so this setup does not keep the mock files out of release builds on its own. Prefer `bundled()` unless you control how the files are stripped from release.
 
 ### Why This Exists
 

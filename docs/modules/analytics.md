@@ -78,6 +78,13 @@ The module owns its list and detail destinations. Integrators choose how DevView
 
 Remove `CompositionLocalProvider(LocalAnalytics provides ...)`: `LocalAnalytics` has been removed. Register `Analytics()` through `rememberModules` and render `DevView`; direct screen calls are no longer supported. Replace mutations of `AnalyticsLogger.logs` with `AnalyticsLogger.log()`.
 
+## Disabled builds
+
+While `DevViewGate.isEnabled` is `false` (the default in non-debuggable builds, see `DevViewGate.override`),
+`AnalyticsLogger.log()` drops the event instead of retaining it, so `AnalyticsLogger.logs` stays empty and
+the calls are safe to leave in release code. `rememberModules { }` skips its block in that case, so
+`Analytics()` is not registered either.
+
 ## Best Practices
 1. Use descriptive tags and include screen context.
 2. Choose a type such as `AnalyticsLogCategory.Screen.View`, `.Action.Click` or `.Custom.Event`.

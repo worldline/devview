@@ -10,6 +10,12 @@ Native capture works on an **untethered** device — no debugger required — wh
 main requirement this module is built around: a tester installs a release build and opens
 DevView without ever plugging into a computer.
 
+That now requires DevView to be enabled in that build, and it is only enabled in debuggable
+builds by default. For a non-debuggable build, such as an internal QA release build, call
+`DevViewGate.override(true)` before the first DevView call (for example in
+`Application.onCreate`). Otherwise capture and the console are disabled: native output is not
+captured and there is no Console screen.
+
 | Log source | Android | iOS |
 |---|---|---|
 | `android.util.Log` (incl. third-party libs) | ✅ logcat tail | n/a |
@@ -172,6 +178,14 @@ The module owns a single collector/capture lifetime. Ordinary recomposition keep
 removal cancels it, and re-entry drains pending entries. Reconfiguration preserves buffered
 entries within the new limit and immediately trims retained history. Clear removes retained
 and queued entries and prevents an already received older entry from reappearing.
+
+## Disabled builds
+
+While `DevViewGate.isEnabled` is `false` (the default in non-debuggable builds, see
+`DevViewGate.override`), `Console` does not capture native output, and `ConsoleLogger.log()` and
+`DevViewLogWriter` drop what they receive, so nothing is buffered. `rememberModules { }` also
+skips its block, so `Console()` is not registered. You can keep `Logger.addLogWriter(DevViewLogWriter)`
+in shared setup code for all build types.
 
 ## Sample
 

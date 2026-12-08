@@ -88,6 +88,7 @@ nav = [
     { "Navigation" = "guides/navigation.md" },
     { "Theming" = "guides/theming.md" },
     { "UI Components" = "guides/ui-components.md" },
+    { "Release Builds" = "guides/release-builds.md" },
     { "Best Practices" = "guides/best-practices.md" },
     { "Common Pitfalls" = "guides/common-pitfalls.md" },
   ]},

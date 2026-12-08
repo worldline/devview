@@ -19,7 +19,7 @@ Recommended patterns and practices for using DevView.
 - Register all modules in `rememberModules` before rendering DevView
 - Use feature flags to control experimental or unstable features
 - Integrate analytics and network mocking for comprehensive debugging
-- Keep module registration conditional for debug/release builds
+- Apply the `com.worldline.devview` plugin with `noopFor("release")` so release builds link the `-noop` artifacts (see [Release Builds](release-builds.md))
 
 ## State Management
 - Use proper Compose state management
@@ -34,7 +34,8 @@ Recommended patterns and practices for using DevView.
 - Use lazy loading for large lists or data sets
 
 ## Security
-- Debug builds only
+- Debug builds only: DevView is closed unless the build is debuggable or you open `DevViewGate` explicitly
+- Keep network mock specs in debug-only platform folders, not in shared resources
 - Don't expose sensitive data
 - Validate all inputs
 

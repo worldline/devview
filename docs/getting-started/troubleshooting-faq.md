@@ -39,7 +39,7 @@ Find solutions to common issues and answers to frequently asked questions when i
 ## Frequently Asked Questions
 
 ### Can I use DevView in production?
-DevView is intended for development and debugging purposes. It is not recommended to include DevView in production builds.
+DevView is intended for development and debugging purposes. It is closed by default in non-debuggable builds, and the `com.worldline.devview` Gradle plugin removes it from release builds entirely. See [Release Builds](../guides/release-builds.md).
 
 ### How do I add a custom module?
 See the [Creating Custom Modules](../modules/custom-modules.md) guide for a full example.
