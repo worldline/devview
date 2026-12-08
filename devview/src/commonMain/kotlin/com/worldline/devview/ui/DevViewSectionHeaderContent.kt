@@ -1,3 +1,5 @@
+@file:Suppress("ModifierWithoutDefault")
+
 package com.worldline.devview.ui
 
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -11,14 +13,8 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 
-/**
- * A sentence-case heading for a group of DevView controls or list items.
- *
- * @param text Human-readable group name, such as "Available responses".
- * @param modifier Modifier applied to the heading.
- */
 @Composable
-public fun DevViewSectionHeader(text: String, modifier: Modifier = Modifier) {
+internal fun DevViewSectionHeaderContent(text: String, modifier: Modifier) {
     Text(
         text = text,
         modifier = modifier

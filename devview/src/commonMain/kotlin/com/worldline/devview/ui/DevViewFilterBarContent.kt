@@ -1,3 +1,5 @@
+@file:Suppress("ModifierWithoutDefault")
+
 package com.worldline.devview.ui
 
 import androidx.compose.animation.AnimatedVisibility
@@ -29,24 +31,8 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 
-/**
- * A pinned search field with a collapsible filter panel and visible active-filter count.
- * The caller owns query and filter state and handles IME insets around this bar.
- *
- * @param query Current search text.
- * @param onQueryChange Receives edited search text.
- * @param placeholder Search hint, also used as the field's accessible name.
- * @param activeFilterCount Active non-search filters; must not be negative.
- * @param expanded Whether the panel is visible.
- * @param onExpandedChange Receives the requested panel visibility.
- * @param onClearFilters Resets the panel's filters.
- * @param modifier Modifier applied to the bar.
- * @param bottomPadding Bottom system inset from Module.registerContent.
- * @param clearFiltersEnabled Whether the caller can currently reset all panel filters.
- * @param panel Module-specific filter controls. The bar supplies the Clear filters action.
- */
 @Composable
-public fun DevViewFilterBar(
+internal fun DevViewFilterBarContent(
     query: String,
     onQueryChange: (String) -> Unit,
     placeholder: String,
@@ -54,9 +40,9 @@ public fun DevViewFilterBar(
     expanded: Boolean,
     onExpandedChange: (Boolean) -> Unit,
     onClearFilters: () -> Unit,
-    modifier: Modifier = Modifier,
-    bottomPadding: Dp = 0.dp,
-    clearFiltersEnabled: Boolean = true,
+    modifier: Modifier,
+    bottomPadding: Dp,
+    clearFiltersEnabled: Boolean,
     panel: @Composable () -> Unit
 ) {
     require(value = activeFilterCount >= 0) { "Active filter count must not be negative" }

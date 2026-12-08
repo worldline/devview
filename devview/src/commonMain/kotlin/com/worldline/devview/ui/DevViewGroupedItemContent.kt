@@ -1,3 +1,5 @@
+@file:Suppress("ModifierWithoutDefault")
+
 package com.worldline.devview.ui
 
 import androidx.compose.foundation.background
@@ -13,16 +15,8 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 
-/**
- * Clips and fills an item in a connected group using the host theme's large outer corners.
- * Apply outside the item's click or selection modifier so its indication is clipped.
- *
- * @param index Zero-based position in the group.
- * @param count Number of items in the group; must be positive and include [index].
- * @return Modifier with the grouped shape and surface container background.
- */
 @Composable
-public fun Modifier.devViewGroupedItem(index: Int, count: Int): Modifier {
+internal fun Modifier.devViewGroupedItemShape(index: Int, count: Int): Modifier {
     require(value = count > 0 && index in 0 until count) { "Invalid grouped item position" }
     val shape = MaterialTheme.shapes.large.copy(
         topStart = if (index == 0) MaterialTheme.shapes.large.topStart else CornerSize(size = 4.dp),
@@ -47,13 +41,8 @@ public fun Modifier.devViewGroupedItem(index: Int, count: Int): Modifier {
     return clip(shape = shape).background(color = MaterialTheme.colorScheme.surfaceContainerHigh)
 }
 
-/**
- * Divider between grouped items. Use [modifier] padding to align it with the group's text.
- *
- * @param modifier Modifier applied to the divider.
- */
 @Composable
-public fun DevViewGroupedDivider(modifier: Modifier = Modifier) {
+internal fun DevViewGroupedDividerContent(modifier: Modifier) {
     HorizontalDivider(modifier = modifier)
 }
 

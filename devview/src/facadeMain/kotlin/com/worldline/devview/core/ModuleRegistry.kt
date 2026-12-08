@@ -1,18 +1,7 @@
 package com.worldline.devview.core
 
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.runtime.key
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner
-import androidx.lifecycle.viewmodel.compose.rememberViewModelStoreOwner
-import androidx.lifecycle.viewmodel.compose.rememberViewModelStoreProvider
-import com.worldline.devview.utils.DevViewGate
-import com.worldline.devview.utils.RequiresDataStore
-import kotlin.random.Random
 import kotlinx.collections.immutable.ImmutableList
-import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
 
 /**
@@ -135,6 +124,9 @@ public class ModuleRegistry {
  * modules. The returned list is immutable and can be safely passed to the DevView
  * composable.
  *
+ * A no-op build of this declaration is published as `devview-noop`; it returns an empty list
+ * without invoking the block.
+ *
  * ## Basic Usage
  * ```kotlin
  * val modules = buildModules {
@@ -178,7 +170,7 @@ public class ModuleRegistry {
  * @see rememberModules
  */
 public fun buildModules(block: ModuleRegistry.() -> Unit): ImmutableList<Module> =
-    ModuleRegistry().apply(block = block).build()
+    buildModulesImpl(block = block)
 
 /**
  * Composable version of [buildModules] that remembers the module list.
@@ -197,6 +189,9 @@ public fun buildModules(block: ModuleRegistry.() -> Unit): ImmutableList<Module>
  * When [DevViewGate.isEnabled][com.worldline.devview.utils.DevViewGate.isEnabled] is `false`
  * (the default in non-debuggable builds) this function returns an empty list. [block] is not
  * invoked, no module is created, and no DataStore or module initialisation runs.
+ *
+ * A no-op build of this declaration is published as `devview-noop`; it returns an empty list
+ * without invoking the block.
  *
  * ## Basic Usage
  * ```kotlin
@@ -253,31 +248,5 @@ public fun buildModules(block: ModuleRegistry.() -> Unit): ImmutableList<Module>
  * @see ModuleRegistry
  */
 @Composable
-public fun rememberModules(block: ModuleRegistry.() -> Unit): ImmutableList<Module> {
-    // The gate is constant for the process, so this early return never changes between recompositions.
-    if (!DevViewGate.isEnabled) return remember { persistentListOf() }
-
-    val modules = remember { buildModules(block = block) }
-    val initializedModules = remember { mutableSetOf<Module>() }
-    val registryId = rememberSaveable { "devview-modules-${Random.nextLong()}" }
-    val moduleStores = rememberViewModelStoreProvider(key = registryId)
-
-    modules.forEach { module ->
-        key(module) {
-            if (initializedModules.add(element = module) && module is RequiresDataStore) {
-                module.initDataStore()
-            }
-            val moduleOwner = rememberViewModelStoreOwner(
-                key = module.entryDestination::class,
-                provider = moduleStores
-            )
-            CompositionLocalProvider(
-                values = arrayOf(LocalViewModelStoreOwner provides moduleOwner)
-            ) {
-                module.initModule()
-            }
-        }
-    }
-
-    return modules
-}
+public fun rememberModules(block: ModuleRegistry.() -> Unit): ImmutableList<Module> =
+    rememberModulesImpl(block = block)

@@ -1,3 +1,5 @@
+@file:Suppress("ModifierWithoutDefault")
+
 package com.worldline.devview.ui
 
 import androidx.compose.foundation.layout.Arrangement
@@ -18,22 +20,13 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 
-/**
- * An empty or filtered-out state with a heading, explanation and optional recovery control.
- *
- * @param icon Decorative icon; the text carries its meaning.
- * @param title Short description of the state.
- * @param message Explanation or recovery guidance.
- * @param modifier Modifier applied to the containing column.
- * @param action Optional composable control, for example a Clear filters button.
- */
 @Composable
-public fun DevViewEmptyState(
+internal fun DevViewEmptyStateContent(
     icon: ImageVector,
     title: String,
     message: String,
-    modifier: Modifier = Modifier,
-    action: (@Composable () -> Unit)? = null
+    modifier: Modifier,
+    action: (@Composable () -> Unit)?
 ) {
     Column(
         modifier = modifier.padding(all = 24.dp),
