@@ -39,6 +39,7 @@ include(
     ":devview",
     ":devview-noop",
     ":devview-analytics",
+    ":devview-analytics-noop",
     ":devview-consolelogger",
     ":devview-featureflip",
     ":devview-featureflip-noop",
