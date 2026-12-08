@@ -41,6 +41,7 @@ include(
     ":devview-analytics",
     ":devview-consolelogger",
     ":devview-featureflip",
+    ":devview-featureflip-noop",
     ":devview-timecapsule",
     ":devview-networkmock",
     ":devview-networkmock-core",
