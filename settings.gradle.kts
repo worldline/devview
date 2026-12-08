@@ -49,6 +49,7 @@ include(
     ":devview-networkmock",
     ":devview-networkmock-core",
     ":devview-networkmock-ktor",
+    ":devview-networkmock-ktor-noop",
     ":devview-test",
     ":devview-utils",
     ":internal:dokka",
