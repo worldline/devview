@@ -21,9 +21,9 @@ class ConsoleCaptureTest {
             "printf 'I/DevViewTest( 123): capture ready\n'; exec sleep 60"
         ).redirectErrorStream(true).start()
         val first = launch(context = Dispatchers.Default) {
-            ConsoleLogger.collectInto(capture = { collectLogcatProcess(process = process) })
+            ConsoleLogStore.collectInto(capture = { collectLogcatProcess(process = process) })
         }
-        val second = launch(context = Dispatchers.Default, start = CoroutineStart.LAZY) { ConsoleLogger.collectInto() }
+        val second = launch(context = Dispatchers.Default, start = CoroutineStart.LAZY) { ConsoleLogStore.collectInto() }
         try {
             withTimeout(timeMillis = 5_000) {
                 while (ConsoleLogger.logs.none { it.message == "capture ready" }) delay(timeMillis = 10)

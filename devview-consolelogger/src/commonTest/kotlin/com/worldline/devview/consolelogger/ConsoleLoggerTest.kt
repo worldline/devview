@@ -30,14 +30,14 @@ class ConsoleLoggerTest {
     fun tearDown() {
         DevViewGate.override(enabled = null)
         ConsoleLogger.clear()
-        ConsoleLogger.setExcludedPatterns(patterns = emptyList())
-        ConsoleLogger.configure(maxEntries = ConsoleLogger.DEFAULT_MAX_ENTRIES)
+        ConsoleLogStore.setExcludedPatterns(patterns = emptyList())
+        ConsoleLogStore.configure(maxEntries = ConsoleLogger.DEFAULT_MAX_ENTRIES)
     }
 
     @Test
     fun `disabled gate admits nothing`() = runTest {
         DevViewGate.override(enabled = false)
-        val job = launch { ConsoleLogger.collectInto(maxEntries = 10) }
+        val job = launch { ConsoleLogStore.collectInto(maxEntries = 10) }
         ConsoleLogger.log(log = testLog(message = "ignored"))
         advanceUntilIdle()
         ConsoleLogger.hasLogs shouldBe false
@@ -46,7 +46,7 @@ class ConsoleLoggerTest {
 
     @Test
     fun `recording repeats gets fresh IDs without changing value equality and snapshots do not change`() = runTest {
-        val job = launch { ConsoleLogger.collectInto(maxEntries = 10) }
+        val job = launch { ConsoleLogStore.collectInto(maxEntries = 10) }
         val entry = testLog(message = "same")
         ConsoleLogger.log(log = entry)
         advanceUntilIdle()
@@ -61,12 +61,12 @@ class ConsoleLoggerTest {
 
     @Test
     fun `pending entries survive initial configuration and shrinking keeps newest entries`() = runTest {
-        ConsoleLogger.configure(maxEntries = ConsoleLogger.DEFAULT_MAX_ENTRIES)
+        ConsoleLogStore.configure(maxEntries = ConsoleLogger.DEFAULT_MAX_ENTRIES)
         ConsoleLogger.log(log = testLog(message = "first"))
         ConsoleLogger.log(log = testLog(message = "second"))
         ConsoleLogger.log(log = testLog(message = "third"))
-        ConsoleLogger.configure(maxEntries = ConsoleLogger.DEFAULT_MAX_ENTRIES)
-        val job = launch { ConsoleLogger.collectInto(maxEntries = 2) }
+        ConsoleLogStore.configure(maxEntries = ConsoleLogger.DEFAULT_MAX_ENTRIES)
+        val job = launch { ConsoleLogStore.collectInto(maxEntries = 2) }
         advanceUntilIdle()
         ConsoleLogger.logs.map { it.message } shouldContainExactly listOf("second", "third")
         job.cancelAndJoin()
@@ -74,9 +74,9 @@ class ConsoleLoggerTest {
 
     @Test
     fun `queue overflow and retained history eviction keep newest entries`() = runTest {
-        ConsoleLogger.configure(maxEntries = 2)
+        ConsoleLogStore.configure(maxEntries = 2)
         (1..3).forEach { ConsoleLogger.log(log = testLog(message = "$it")) }
-        val job = launch { ConsoleLogger.collectInto() }
+        val job = launch { ConsoleLogStore.collectInto() }
         advanceUntilIdle()
         ConsoleLogger.logs.map { it.message } shouldContainExactly listOf("2", "3")
         ConsoleLogger.log(log = testLog(message = "4"))
@@ -87,10 +87,10 @@ class ConsoleLoggerTest {
 
     @Test
     fun `clear discards pending entries and permits new entries`() = runTest {
-        ConsoleLogger.configure(maxEntries = 10)
+        ConsoleLogStore.configure(maxEntries = 10)
         ConsoleLogger.log(log = testLog(message = "pending"))
         ConsoleLogger.clear()
-        val job = launch { ConsoleLogger.collectInto() }
+        val job = launch { ConsoleLogStore.collectInto() }
         advanceUntilIdle()
         ConsoleLogger.hasLogs shouldBe false
         ConsoleLogger.log(log = testLog(message = "retained"))
@@ -115,10 +115,10 @@ class ConsoleLoggerTest {
                 activeCaptures--
             }
         }
-        val first = launch { ConsoleLogger.collectInto(maxEntries = 3, capture = capture) }
+        val first = launch { ConsoleLogStore.collectInto(maxEntries = 3, capture = capture) }
         (1..3).forEach { ConsoleLogger.log(log = testLog(message = "$it")) }
         advanceUntilIdle()
-        val second = launch { ConsoleLogger.collectInto(maxEntries = 2, capture = capture) }
+        val second = launch { ConsoleLogStore.collectInto(maxEntries = 2, capture = capture) }
         advanceUntilIdle()
         activeCaptures shouldBe 1
         first.cancelAndJoin()
@@ -126,7 +126,7 @@ class ConsoleLoggerTest {
         ConsoleLogger.logs.map { it.message } shouldContainExactly listOf("2", "3")
         second.cancelAndJoin()
         ConsoleLogger.log(log = testLog(message = "between lifetimes"))
-        val third = launch { ConsoleLogger.collectInto(maxEntries = 2, capture = capture) }
+        val third = launch { ConsoleLogStore.collectInto(maxEntries = 2, capture = capture) }
         advanceUntilIdle()
         ConsoleLogger.logs.last().message shouldBe "between lifetimes"
         maximumCaptures shouldBe 1
@@ -137,7 +137,7 @@ class ConsoleLoggerTest {
     @Test
     fun `configure rejects non-positive and unlimited maxEntries`() {
         listOf(0, -1, Int.MAX_VALUE).forEach { capacity ->
-            shouldThrow<IllegalArgumentException> { ConsoleLogger.configure(maxEntries = capacity) }
+            shouldThrow<IllegalArgumentException> { ConsoleLogStore.configure(maxEntries = capacity) }
         }
     }
 
@@ -145,7 +145,7 @@ class ConsoleLoggerTest {
     fun `cancelled collector does not continue draining a nonempty queue`() = runTest {
         lateinit var collector: Job
         collector = launch(start = CoroutineStart.LAZY) {
-            ConsoleLogger.collectInto(capture = {
+            ConsoleLogStore.collectInto(capture = {
                 (1..10).forEach { ConsoleLogger.log(log = testLog(message = "$it")) }
                 collector.cancel()
             })
@@ -157,14 +157,14 @@ class ConsoleLoggerTest {
 
     @Test
     fun `excluded noise cannot overflow the queue or evict accepted history`() = runTest {
-        ConsoleLogger.configure(maxEntries = 2)
-        ConsoleLogger.setExcludedPatterns(patterns = listOf("NOISY", "frame"))
+        ConsoleLogStore.configure(maxEntries = 2)
+        ConsoleLogStore.setExcludedPatterns(patterns = listOf("NOISY", "frame"))
         ConsoleLogger.log(log = testLog(message = "important"))
         repeat(times = 20) {
             ConsoleLogger.log(log = testLog(message = "noisy message"))
             ConsoleLogger.log(log = testLog(message = "message").copy(tag = "FrameLoop"))
         }
-        val job = launch { ConsoleLogger.collectInto() }
+        val job = launch { ConsoleLogStore.collectInto() }
         advanceUntilIdle()
         ConsoleLogger.logs.map { it.message } shouldContainExactly listOf("important")
         repeat(times = 20) { ConsoleLogger.log(log = testLog(message = "noisy message")) }
@@ -178,7 +178,7 @@ class ConsoleLoggerTest {
         ConsoleLogger.log(log = testLog(message = "important"))
         repeat(times = 20) { ConsoleLogger.log(log = testLog(message = "noise")) }
         val patterns = MutableStateFlow(value = listOf("noise"))
-        val job = launch { ConsoleLogger.collectInto(maxEntries = 1, excludedPatterns = patterns) }
+        val job = launch { ConsoleLogStore.collectInto(maxEntries = 1, excludedPatterns = patterns) }
         advanceUntilIdle()
         ConsoleLogger.logs.map { it.message } shouldContainExactly listOf("important")
         job.cancelAndJoin()
@@ -187,7 +187,7 @@ class ConsoleLoggerTest {
     @Test
     fun `changing admission preserves history and disabling only admits future matches`() = runTest {
         val patterns = MutableStateFlow(value = emptyList<String>())
-        val job = launch { ConsoleLogger.collectInto(maxEntries = 5, excludedPatterns = patterns) }
+        val job = launch { ConsoleLogStore.collectInto(maxEntries = 5, excludedPatterns = patterns) }
         ConsoleLogger.log(log = testLog(message = "earlier noise"))
         advanceUntilIdle()
         patterns.value = listOf("noise")
@@ -212,7 +212,7 @@ class ConsoleLoggerTest {
             emit(value = listOf("noise"))
         }
         val job = launch {
-            ConsoleLogger.collectInto(excludedPatterns = patterns) {
+            ConsoleLogStore.collectInto(excludedPatterns = patterns) {
                 captureStarted = true
                 ConsoleLogger.log(log = testLog(message = "noise"))
                 ConsoleLogger.log(log = testLog(message = "useful"))
@@ -226,7 +226,7 @@ class ConsoleLoggerTest {
         ConsoleLogger.logs.map { it.message } shouldContainExactly listOf("useful")
         job.cancelAndJoin()
         ConsoleLogger.log(log = testLog(message = "noise between lifetimes"))
-        val next = launch { ConsoleLogger.collectInto() }
+        val next = launch { ConsoleLogStore.collectInto() }
         advanceUntilIdle()
         ConsoleLogger.logs.map { it.message } shouldContainExactly listOf("useful")
         next.cancelAndJoin()

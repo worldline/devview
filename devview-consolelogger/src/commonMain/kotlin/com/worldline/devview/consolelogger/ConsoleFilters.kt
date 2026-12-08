@@ -2,6 +2,7 @@ package com.worldline.devview.consolelogger
 
 import com.worldline.devview.consolelogger.model.ConsoleLog
 import com.worldline.devview.consolelogger.model.LogLevel
+import com.worldline.devview.consolelogger.model.formattedTimestamp
 
 internal fun filterConsoleLogs(
     logs: List<ConsoleLog>,

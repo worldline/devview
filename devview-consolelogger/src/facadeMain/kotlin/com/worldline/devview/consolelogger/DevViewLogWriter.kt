@@ -2,10 +2,6 @@ package com.worldline.devview.consolelogger
 
 import co.touchlab.kermit.LogWriter
 import co.touchlab.kermit.Severity
-import com.worldline.devview.consolelogger.model.ConsoleLog
-import com.worldline.devview.consolelogger.model.LogLevel
-import com.worldline.devview.utils.DevViewGate
-import kotlin.time.Clock
 
 /**
  * Optional [LogWriter] that forwards Kermit log calls to [ConsoleLogger].
@@ -25,31 +21,12 @@ import kotlin.time.Clock
  * logcat tail picking up what `LogcatWriter` already wrote. Use one or the other for a given
  * log call, or accept the duplication.
  *
+ * A no-op build of this declaration is published as `devview-consolelogger-noop`.
+ *
  * @see ConsoleLogger
  */
 public object DevViewLogWriter : LogWriter() {
     override fun log(severity: Severity, message: String, tag: String, throwable: Throwable?) {
-        if (!DevViewGate.isEnabled) return
-        ConsoleLogger.log(
-            log = ConsoleLog(
-                level = severity.toLogLevel(),
-                tag = tag,
-                message = if (throwable != null) {
-                    "$message\n${throwable.stackTraceToString()}"
-                } else {
-                    message
-                },
-                timestamp = Clock.System.now().toEpochMilliseconds()
-            )
-        )
+        writeToConsole(severity = severity, message = message, tag = tag, throwable = throwable)
     }
-}
-
-private fun Severity.toLogLevel(): LogLevel = when (this) {
-    Severity.Verbose -> LogLevel.VERBOSE
-    Severity.Debug -> LogLevel.DEBUG
-    Severity.Info -> LogLevel.INFO
-    Severity.Warn -> LogLevel.WARNING
-    Severity.Error -> LogLevel.ERROR
-    Severity.Assert -> LogLevel.ASSERT
 }

@@ -1,36 +1,25 @@
 package com.worldline.devview.consolelogger
 
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Delete
 import androidx.compose.material.icons.rounded.Terminal
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.remember
-import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.Dp
 import androidx.navigation3.runtime.EntryProviderScope
 import androidx.navigation3.runtime.NavKey
-import co.touchlab.kermit.Logger
 import com.worldline.devview.core.DestinationMetadata
 import com.worldline.devview.core.Module
 import com.worldline.devview.core.ModuleDestinationActionPopup
 import com.worldline.devview.core.Section
 import com.worldline.devview.core.withActions
 import com.worldline.devview.utils.DataStoreDelegate
-import com.worldline.devview.utils.DevViewGate
 import com.worldline.devview.utils.RequiresDataStore
 import kotlin.reflect.KClass
 import kotlinx.collections.immutable.PersistentMap
 import kotlinx.collections.immutable.persistentMapOf
-import kotlinx.coroutines.CancellationException
-import kotlinx.coroutines.delay
-import kotlinx.coroutines.flow.map
-import kotlinx.coroutines.flow.retryWhen
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.modules.PolymorphicModuleBuilder
-import okio.IOException
 
 /**
  * Navigation destinations for the Console module.
@@ -76,6 +65,8 @@ public sealed interface ConsoleDestination : NavKey {
  *        [DEFAULT_EXCLUDED_PATTERNS], replace the list, or pass an empty list. Blank patterns
  *        are ignored and duplicates are merged without regard to case. Device edits are
  *        merged with current defaults after app updates; Reset to defaults clears those edits.
+ *
+ * A no-op build of this declaration is published as `devview-consolelogger-noop`.
  *
  * @see Module
  * @see Section.LOGGING
@@ -143,14 +134,11 @@ public class Console(
         onNavigate: (NavKey) -> Unit,
         bottomPadding: Dp
     ) {
-        entry<ConsoleDestination.Main> {
-            ConsoleScreen(
-                modifier = Modifier.fillMaxSize(),
-                bottomPadding = bottomPadding,
-                defaults = defaultExcludedPatterns,
-                dataStore = dataStoreDelegate.get()
-            )
-        }
+        registerConsoleContent(
+            defaultExcludedPatterns = defaultExcludedPatterns,
+            dataStoreDelegate = dataStoreDelegate,
+            bottomPadding = bottomPadding
+        )
     }
 
     public companion object {
@@ -165,40 +153,11 @@ public class Console(
 
     @Composable
     override fun initModule() {
-        // The gate is constant for the process, so this early return never changes between recompositions.
-        if (!DevViewGate.isEnabled) return
-
-        val dataStore = dataStoreDelegate.get()
-        val patterns = remember(key1 = dataStore, key2 = defaultExcludedPatterns) {
-            ConsoleNoiseRepository(
-                dataStore = dataStore,
-                defaults = defaultExcludedPatterns
-            ).overrides
-                .map { it.enabledPatterns(defaults = defaultExcludedPatterns) }
-                .retryWhen { cause, _ ->
-                    if (cause is IOException) {
-                        delay(timeMillis = 1_000)
-                        true
-                    } else {
-                        false
-                    }
-                }
-        }
-        LaunchedEffect(key1 = maxEntries, key2 = captureNativeConsole, key3 = patterns) {
-            ConsoleLogger.collectInto(maxEntries = maxEntries, excludedPatterns = patterns) {
-                if (captureNativeConsole) {
-                    @Suppress("TooGenericExceptionCaught")
-                    try {
-                        tailNativeConsole()
-                    } catch (cancellation: CancellationException) {
-                        throw cancellation
-                    } catch (throwable: Throwable) {
-                        Logger.w(throwable = throwable, tag = "DevViewConsole") {
-                            "Native console capture stopped unexpectedly"
-                        }
-                    }
-                }
-            }
-        }
+        ConsoleInitializer(
+            maxEntries = maxEntries,
+            captureNativeConsole = captureNativeConsole,
+            defaultExcludedPatterns = defaultExcludedPatterns,
+            dataStoreDelegate = dataStoreDelegate
+        )
     }
 }

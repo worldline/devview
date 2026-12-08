@@ -16,7 +16,7 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 
 /**
- * Central sink for native console capture, manual entries and [DevViewLogWriter].
+ * State behind [ConsoleLogger]: native console capture, manual entries and [DevViewLogWriter].
  *
  * [log] enqueues into a bounded, drop-oldest channel from any thread. A single collector
  * owned by [Console] drains that queue into bounded, observable history. Entries submitted
@@ -24,17 +24,14 @@ import kotlinx.coroutines.sync.withLock
  *
  * @see ConsoleLog
  */
-public object ConsoleLogger {
-    /** Queue capacity before a [Console] module supplies its retained-history limit. */
-    internal const val DEFAULT_MAX_ENTRIES: Int = 1_000
-
+internal object ConsoleLogStore {
     private val consoleLogs = mutableStateListOf<ConsoleLog>()
     private val lock = ConsoleLock()
     private val collectorMutex = Mutex()
-    private var maxEntries: Int = DEFAULT_MAX_ENTRIES
+    private var maxEntries: Int = ConsoleLogger.DEFAULT_MAX_ENTRIES
     private var generation: Long = 0
     private var excludedPatterns: List<String> = emptyList()
-    private var channel = newChannel(capacity = DEFAULT_MAX_ENTRIES)
+    private var channel = newChannel(capacity = ConsoleLogger.DEFAULT_MAX_ENTRIES)
 
     /**
      * Records an entry with a fresh internal occurrence ID, even when submitted repeatedly.
@@ -45,17 +42,20 @@ public object ConsoleLogger {
      *
      * @param log The console entry to record.
      */
-    public fun log(log: ConsoleLog) {
+    fun log(log: ConsoleLog) {
         if (!DevViewGate.isEnabled) return
         lock.withLock {
             if (!log.matchesConsoleNoise(patterns = excludedPatterns)) {
-                channel.trySend(element = QueuedLog(log = log.copy(), generation = generation))
+                val stored = log.copy()
+                // Assign the occurrence ID on this thread, before the entry crosses to the collector.
+                stored.id
+                channel.trySend(element = QueuedLog(log = stored, generation = generation))
             }
         }
     }
 
     /** Clears retained, pending and previously received entries; subsequent logs still arrive. */
-    internal fun clear() {
+    fun clear() {
         lock.withLock {
             generation++
             while (channel.tryReceive().isSuccess) { /* Discard pending entries. */ }
@@ -64,7 +64,7 @@ public object ConsoleLogger {
     }
 
     /** Reconfigures between collector lifetimes, preserving pending entries and trimming history. */
-    internal fun configure(maxEntries: Int) {
+    fun configure(maxEntries: Int) {
         require(value = maxEntries in 1 until Channel.UNLIMITED) {
             "maxEntries must be between 1 and ${Channel.UNLIMITED - 1}, was $maxEntries"
         }
@@ -83,7 +83,7 @@ public object ConsoleLogger {
     }
 
     /** Updates admission without deleting history already retained under earlier rules. */
-    internal fun setExcludedPatterns(patterns: List<String>) {
+    fun setExcludedPatterns(patterns: List<String>) {
         val normalized = normalizeConsolePatterns(patterns = patterns)
         lock.withLock {
             if (excludedPatterns == normalized) return@withLock
@@ -103,7 +103,7 @@ public object ConsoleLogger {
     }
 
     /** Owns configuration, noise admission, native capture and draining for one collector lifetime. */
-    internal suspend fun collectInto(
+    suspend fun collectInto(
         maxEntries: Int? = null,
         excludedPatterns: Flow<List<String>>? = null,
         capture: suspend () -> Unit = {}
@@ -152,11 +152,11 @@ public object ConsoleLogger {
      * returned snapshot: read it again to obtain new entries. Record through [log] instead
      * of mutating history.
      */
-    public val logs: List<ConsoleLog>
+    val logs: List<ConsoleLog>
         get() = consoleLogs.toList()
 
     /** Whether retained history contains any entries. */
-    public val hasLogs: Boolean
+    val hasLogs: Boolean
         get() = consoleLogs.isNotEmpty()
 
     private fun newChannel(capacity: Int): Channel<QueuedLog> =
@@ -164,3 +164,19 @@ public object ConsoleLogger {
 
     private data class QueuedLog(val log: ConsoleLog, val generation: Long)
 }
+
+/** Backs [ConsoleLogger.log]. */
+internal fun recordConsoleLog(log: ConsoleLog) {
+    ConsoleLogStore.log(log = log)
+}
+
+/** Backs [ConsoleLogger.clear]. */
+internal fun clearConsoleLogs() {
+    ConsoleLogStore.clear()
+}
+
+/** Backs [ConsoleLogger.logs]. */
+internal fun consoleLogHistory(): List<ConsoleLog> = ConsoleLogStore.logs
+
+/** Backs [ConsoleLogger.hasLogs]. */
+internal fun hasConsoleLogHistory(): Boolean = ConsoleLogStore.hasLogs

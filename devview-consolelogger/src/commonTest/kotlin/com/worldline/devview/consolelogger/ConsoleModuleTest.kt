@@ -61,7 +61,7 @@ class ConsoleModuleTest {
             .actions
             .single()
 
-        val collector = launch { ConsoleLogger.collectInto() }
+        val collector = launch { ConsoleLogStore.collectInto() }
         ConsoleLogger.log(log =
             ConsoleLog(level = LogLevel.INFO, tag = "tag", message = "message", timestamp = 1_700_000_000_000)
         )
