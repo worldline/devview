@@ -242,7 +242,7 @@ public fun DevViewApp() {
 }
 
 @Composable
-private fun SampleRatingPrompt(dataStore: DataStore<Preferences>, devViewOpen: Boolean) {
+internal fun SampleRatingPrompt(dataStore: DataStore<Preferences>, devViewOpen: Boolean) {
     val flow = remember(key1 = dataStore, key2 = devViewOpen) {
         dataStore.data.catch { error ->
             if (error !is IOException) throw error
@@ -250,27 +250,42 @@ private fun SampleRatingPrompt(dataStore: DataStore<Preferences>, devViewOpen: B
         }
     }
     val preferences by flow.collectAsState(initial = null)
-    var dismissed by remember(key1 = preferences?.get(key = OneTimeFlag.RATING_PROMPT_SHOWN.key)) {
-        mutableStateOf(value = false)
-    }
+    val shown = preferences?.let { it[OneTimeFlag.RATING_PROMPT_SHOWN.key] == true }
+    var saving by remember(key1 = dataStore) { mutableStateOf(value = false) }
+    var saveFailed by remember(key1 = dataStore, key2 = shown) { mutableStateOf(value = false) }
     val scope = rememberCoroutineScope()
-    val dismiss: () -> Unit = {
-        dismissed = true
-        scope.launch {
-            try {
-                dataStore.edit { it[OneTimeFlag.RATING_PROMPT_SHOWN.key] = true }
-            } catch (error: IOException) {
-                Logger.e(throwable = error) { "Could not save rating prompt flag" }
+    if (shown == false && !devViewOpen) {
+        val dismiss: () -> Unit = {
+            if (!saving) {
+                saving = true
+                saveFailed = false
+                scope.launch {
+                    try {
+                        dataStore.edit { it[OneTimeFlag.RATING_PROMPT_SHOWN.key] = true }
+                    } catch (error: IOException) {
+                        Logger.e(throwable = error) { "Could not save rating prompt flag" }
+                        saveFailed = true
+                    } finally {
+                        saving = false
+                    }
+                }
             }
         }
-    }
-    val showPrompt = preferences?.let { it[OneTimeFlag.RATING_PROMPT_SHOWN.key] != true } == true
-    if (showPrompt && !devViewOpen && !dismissed) {
         AlertDialog(
             onDismissRequest = dismiss,
             title = { Text(text = "Enjoying the app?") },
-            text = { Text(text = "This is a sample prompt, not the Play Store review API.") },
-            confirmButton = { TextButton(onClick = dismiss) { Text(text = "Not now") } }
+            text = {
+                Text(
+                    text = if (saveFailed) {
+                        "Couldn’t save your choice. Try again."
+                    } else {
+                        "This is a sample prompt, not the Play Store review API."
+                    }
+                )
+            },
+            confirmButton = {
+                TextButton(onClick = dismiss, enabled = !saving) { Text(text = "Not now") }
+            }
         )
     }
 }

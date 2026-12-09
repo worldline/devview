@@ -33,7 +33,7 @@ internal fun createDataStore(context: Context, dataStoreName: String): DataStore
  */
 @Composable
 public actual fun rememberDataStore(dataStoreName: String): DataStore<Preferences> {
-    val context = LocalContext.current
+    val context = LocalContext.current.applicationContext
 
     return remember(key1 = dataStoreName) {
         createDataStore(
