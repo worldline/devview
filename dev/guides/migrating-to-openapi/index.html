@@ -332,6 +332,8 @@
       
         
       
+        
+      
     
     
     
@@ -1228,6 +1230,8 @@
       
         
       
+        
+      
     
     
     
@@ -1591,6 +1595,33 @@
     
   
   UI Components
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../release-builds/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Release Builds
 
     
   </span>
@@ -2245,6 +2276,8 @@
       
         
       
+        
+      
     
     
     
@@ -2396,9 +2429,9 @@ files shadowing shared ones:</p>
 <code>responses.&lt;code&gt;.content.&lt;mediaType&gt;.examples.&lt;name&gt;.externalValue</code> — there is no
 probing of status codes or filename suffixes at runtime. <code>externalValue</code> resolves
 relative to the spec file's own location (or root-relative if it starts with <code>/</code>).
-Existing response files <strong>don't need to move</strong> — point <code>externalValue</code> at wherever they
-already live; the sample app's own migration only relocated files for tidiness, not
-because the engine requires it.</p>
+Existing response files <strong>don't need to be renamed or reorganised</strong> — point <code>externalValue</code> at
+wherever they already live inside the mock folder; the sample app's own migration only
+relocated files for tidiness, not because the engine requires it.</p>
 <h2 id="delays">Delays</h2>
 <p><code>defaultDelayMs</code> (group-wide) and <code>delayMs</code> (per-endpoint) both become the
 <a href="../../modules/networkmock-core/#x-devview-extension"><code>x-devview</code> Specification Extension</a>:
@@ -2420,10 +2453,10 @@ unaffected.</p>
 </span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="c1">// After</span>
 </span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="n">module</span><span class="p">(</span>
 </span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="w">    </span><span class="n">NetworkMock</span><span class="p">(</span>
-</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="w">        </span><span class="n">resourceLoader</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">path</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">Res</span><span class="p">.</span><span class="na">readBytes</span><span class="p">(</span><span class="n">path</span><span class="p">)</span><span class="w"> </span><span class="p">},</span>
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="w">        </span><span class="n">resourceLoader</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">NetworkMockResourceLoader</span><span class="p">.</span><span class="na">bundled</span><span class="p">(),</span>
 </span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="w">        </span><span class="n">specPaths</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">listOf</span><span class="p">(</span>
-</span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="w">            </span><span class="s">"files/networkmocks/specs/jsonplaceholder.json"</span><span class="p">,</span>
-</span><span id="__span-2-10"><a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="w">            </span><span class="s">"files/networkmocks/specs/sample-api.json"</span>
+</span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="w">            </span><span class="s">"specs/jsonplaceholder.json"</span><span class="p">,</span>
+</span><span id="__span-2-10"><a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="w">            </span><span class="s">"specs/sample-api.json"</span>
 </span><span id="__span-2-11"><a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a><span class="w">        </span><span class="p">)</span>
 </span><span id="__span-2-12"><a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a><span class="w">    </span><span class="p">)</span>
 </span><span id="__span-2-13"><a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a><span class="p">)</span>
@@ -2431,6 +2464,11 @@ unaffected.</p>
 <p>One spec path per API group — the <code>mocks.json</code>-era <code>responseSuffixes</code> configuration
 parameter is gone, since discovery now reads declared examples instead of probing
 filename suffixes.</p>
+<p>Spec paths are relative to the loader's root. <code>NetworkMockResourceLoader.bundled()</code> reads the
+debug-only <code>devview-networkmock/</code> folder (<code>src/debug/assets/devview-networkmock/</code> on Android, the
+app bundle on iOS), so move the converted specs and the response files there from
+<code>composeResources</code>. See
+<a href="../../modules/networkmock-core/#where-the-mock-files-live-debug-only">Where the mock files live</a>.</p>
 <h2 id="worked-example">Worked example</h2>
 <p>The sample app's real pre-0.2.0 <code>sample-api</code> group had a staging/prod split where prod
 overrode one endpoint's path — the textbook "API version wearing an environment costume"
@@ -2456,7 +2494,7 @@ this migration targets:</p>
 </span></code></pre></div>
 <p>became one spec with both server URLs and a second operation for the overridden path
 (trimmed to the relevant fields — see
-<code>sample/network/src/commonMain/composeResources/files/networkmocks/specs/sample-api.json</code>
+<code>sample/mocks/devview-networkmock/specs/sample-api.json</code>
 for the full file with response examples):</p>
 <div class="language-json highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="p">{</span>
 </span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">  </span><span class="nt">"info"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"title"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Sample API"</span><span class="w"> </span><span class="p">},</span>

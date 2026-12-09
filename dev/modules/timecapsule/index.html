@@ -332,6 +332,8 @@
       
         
       
+        
+      
     
     
     
@@ -1110,6 +1112,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#disabled-builds" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Disabled builds
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#sample" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -1414,6 +1427,8 @@
       
         
       
+        
+      
     
     
     
@@ -1617,6 +1632,33 @@
     
   
   UI Components
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/release-builds/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Release Builds
 
     
   </span>
@@ -2456,6 +2498,10 @@ No wrapper owner, mirrored strings, or custom text restoration is needed.</p>
 <li>Captured text is retained in memory and shown in the developer overlay. Do not register
   password or other sensitive inputs unless exposing their contents is acceptable.</li>
 </ul>
+<h2 id="disabled-builds">Disabled builds</h2>
+<p>While <code>DevViewGate.isEnabled</code> is <code>false</code> (the default in non-debuggable builds, see <code>DevViewGate.override</code>),
+<code>TimeCapsuleEffect</code> registers nothing and records no history, so it is safe to leave in release code.
+<code>rememberModules { }</code> skips its block in that case, so <code>TimeCapsule</code> is not registered either.</p>
 <h2 id="sample">Sample</h2>
 <p>See <code>sample/shared/.../CounterScreen.kt</code> for a runnable end-to-end example. Increment the
 counter, type in the <strong>Time Capsule note</strong> field, and restore an earlier entry to rewind both

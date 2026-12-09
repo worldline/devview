@@ -332,6 +332,8 @@
       
         
       
+        
+      
     
     
     
@@ -1088,6 +1090,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#disabled-builds" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Disabled builds
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#sample" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -1419,6 +1432,8 @@
       
         
       
+        
+      
     
     
     
@@ -1622,6 +1637,33 @@
     
   
   UI Components
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/release-builds/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Release Builds
 
     
   </span>
@@ -2311,6 +2353,11 @@ filter chips and a text filter.</p>
 <p>Native capture works on an <strong>untethered</strong> device — no debugger required — which is the
 main requirement this module is built around: a tester installs a release build and opens
 DevView without ever plugging into a computer.</p>
+<p>That now requires DevView to be enabled in that build, and it is only enabled in debuggable
+builds by default. For a non-debuggable build, such as an internal QA release build, call
+<code>DevViewGate.override(true)</code> before the first DevView call (for example in
+<code>Application.onCreate</code>). Otherwise capture and the console are disabled: native output is not
+captured and there is no Console screen.</p>
 <table>
 <thead>
 <tr>
@@ -2462,6 +2509,12 @@ retained history is already at capacity.</p>
 removal cancels it, and re-entry drains pending entries. Reconfiguration preserves buffered
 entries within the new limit and immediately trims retained history. Clear removes retained
 and queued entries and prevents an already received older entry from reappearing.</p>
+<h2 id="disabled-builds">Disabled builds</h2>
+<p>While <code>DevViewGate.isEnabled</code> is <code>false</code> (the default in non-debuggable builds, see
+<code>DevViewGate.override</code>), <code>Console</code> does not capture native output, and <code>ConsoleLogger.log()</code> and
+<code>DevViewLogWriter</code> drop what they receive, so nothing is buffered. <code>rememberModules { }</code> also
+skips its block, so <code>Console()</code> is not registered. You can keep <code>Logger.addLogWriter(DevViewLogWriter)</code>
+in shared setup code for all build types.</p>
 <h2 id="sample">Sample</h2>
 <p>See <code>sample/shared/.../DevViewApp.kt</code> for a runnable end-to-end example, including
 <code>LocalLogColorScheme</code> wired to the sample's dark-mode toggle.</p>

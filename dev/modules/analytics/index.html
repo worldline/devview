@@ -332,6 +332,8 @@
       
         
       
+        
+      
     
     
     
@@ -1078,6 +1080,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#disabled-builds" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Disabled builds
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#best-practices" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -1458,6 +1471,8 @@
       
         
       
+        
+      
     
     
     
@@ -1661,6 +1676,33 @@
     
   
   UI Components
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/release-builds/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Release Builds
 
     
   </span>
@@ -2404,6 +2446,11 @@ for shared appearance and custom-module identity.</p>
 <p>The module owns its list and detail destinations. Integrators choose how DevView is presented, not how its internal screens are composed.</p>
 <h3 id="migration">Migration</h3>
 <p>Remove <code>CompositionLocalProvider(LocalAnalytics provides ...)</code>: <code>LocalAnalytics</code> has been removed. Register <code>Analytics()</code> through <code>rememberModules</code> and render <code>DevView</code>; direct screen calls are no longer supported. Replace mutations of <code>AnalyticsLogger.logs</code> with <code>AnalyticsLogger.log()</code>.</p>
+<h2 id="disabled-builds">Disabled builds</h2>
+<p>While <code>DevViewGate.isEnabled</code> is <code>false</code> (the default in non-debuggable builds, see <code>DevViewGate.override</code>),
+<code>AnalyticsLogger.log()</code> drops the event instead of retaining it, so <code>AnalyticsLogger.logs</code> stays empty and
+the calls are safe to leave in release code. <code>rememberModules { }</code> skips its block in that case, so
+<code>Analytics()</code> is not registered either.</p>
 <h2 id="best-practices">Best Practices</h2>
 <ol>
 <li>Use descriptive tags and include screen context.</li>

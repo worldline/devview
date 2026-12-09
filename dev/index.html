@@ -330,6 +330,8 @@
       
         
       
+        
+      
     
     
     
@@ -1498,6 +1500,8 @@
       
         
       
+        
+      
     
     
     
@@ -1701,6 +1705,33 @@
     
   
   UI Components
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./guides/release-builds/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Release Builds
 
     
   </span>
@@ -2348,7 +2379,7 @@
 </ul>
 <p><strong>Changed</strong></p>
 <ul>
-<li><strong>Breaking — NetworkMock configuration:</strong> migrate <code>mocks.json</code> to OpenAPI 3.x JSON or best-effort YAML, one spec per group. Use <code>NetworkMock(resourceLoader = loader, specPaths = listOf(...))</code>. Environments/overrides are removed; <code>servers</code> supplies matching hosts, declared examples replace response-suffix probing, and delays use <code>x-devview.delayMs</code>. Follow the <a href="https://worldline.github.io/devview/0.2.0/guides/migrating-to-openapi/">migration guide</a> and <code>scripts/mocks_json_to_openapi.py</code>; review converter warnings on ambiguous overrides/identifiers. (<a href="https://github.com/worldline/devview/pull/104">#104</a>, <a href="https://github.com/worldline/devview/pull/108">#108</a>)</li>
+<li><strong>Breaking — NetworkMock configuration:</strong> migrate <code>mocks.json</code> to OpenAPI 3.x JSON or best-effort YAML, one spec per group. Use <code>NetworkMock(resourceLoader = NetworkMockResourceLoader.bundled(), specPaths = listOf(...))</code>. Environments/overrides are removed; <code>servers</code> supplies matching hosts, declared examples replace response-suffix probing, and delays use <code>x-devview.delayMs</code>. Follow the <a href="https://worldline.github.io/devview/0.2.0/guides/migrating-to-openapi/">migration guide</a> and <code>scripts/mocks_json_to_openapi.py</code>; review converter warnings on ambiguous overrides/identifiers. (<a href="https://github.com/worldline/devview/pull/104">#104</a>, <a href="https://github.com/worldline/devview/pull/108">#108</a>)</li>
 <li><strong>Breaking — NetworkMock runtime:</strong> <code>ApiGroupConfig</code>/<code>Endpoint*</code> become <code>ApiSpec</code>/<code>Operation*</code>; keys drop environmentId, <code>Operation.method</code> is <code>HttpMethod</code>, and mock identity is <code>(statusCode, mediaType, exampleName)</code>, including <code>loadMockResponse(key, statusCode, mediaType, exampleName)</code>. Handle Failure/Sequence in exhaustive state branches. Legacy operation selections reset once at schema 2; the global toggle survives. (<a href="https://github.com/worldline/devview/pull/144">#144</a>)</li>
 <li>NetworkMock: saved per-group search and State/Version/Method/Tag filters plus sorting (including Mocked first), active counts, wrapping paths, quiet Network labels, theme-aware status colors and animated lists. <code>Operation.version</code> is display-only; sorting now lives in the filter panel. (<a href="https://github.com/worldline/devview/pull/119">#119</a>, <a href="https://github.com/worldline/devview/pull/165">#165</a>)</li>
 <li>NetworkMock: compact Responses/Failures operation sheets with direct network selection/search and inspect-without-selecting Details. Full-screen details provide Compare, Copy original body and Use/In use; full-screen sequence editing retains unresolved drafts. Reset all requires confirmation; configuration and recovery controls scroll at narrow sizes. (<a href="https://github.com/worldline/devview/pull/165">#165</a>, <a href="https://github.com/worldline/devview/pull/167">#167</a>)</li>

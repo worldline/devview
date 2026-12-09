@@ -332,6 +332,8 @@
       
         
       
+        
+      
     
     
     
@@ -1138,6 +1140,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#where-the-mock-files-live-debug-only" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Where the mock files live (debug only)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#quick-start" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -1421,6 +1434,8 @@
       
         
       
+        
+      
     
     
     
@@ -1624,6 +1639,33 @@
     
   
   UI Components
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/release-builds/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Release Builds
 
     
   </span>
@@ -2365,12 +2407,22 @@
 <p>Add NetworkMock to your DevView modules list:
 <div class="language-kotlin highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kd">val</span><span class="w"> </span><span class="nv">modules</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rememberModules</span><span class="w"> </span><span class="p">{</span>
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">    </span><span class="n">module</span><span class="p">(</span><span class="n">NetworkMock</span><span class="p">(</span>
-</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">        </span><span class="n">resourceLoader</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">NetworkMockResourceLoader</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">path</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">Res</span><span class="p">.</span><span class="na">readBytes</span><span class="p">(</span><span class="n">path</span><span class="p">)</span><span class="w"> </span><span class="p">},</span>
-</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="w">        </span><span class="n">specPaths</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">listOf</span><span class="p">(</span><span class="s">"files/networkmocks/specs/my-backend.json"</span><span class="p">)</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">        </span><span class="n">resourceLoader</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">NetworkMockResourceLoader</span><span class="p">.</span><span class="na">bundled</span><span class="p">(),</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="w">        </span><span class="n">specPaths</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">listOf</span><span class="p">(</span><span class="s">"specs/my-backend.json"</span><span class="p">)</span>
 </span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="w">    </span><span class="p">))</span>
 </span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="w">    </span><span class="c1">// ...other modules...</span>
 </span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="p">}</span>
 </span></code></pre></div></p>
+<h2 id="where-the-mock-files-live-debug-only">Where the mock files live (debug only)</h2>
+<p><code>NetworkMockResourceLoader.bundled()</code> reads spec and response files from platform resources, not Compose Resources, so release builds do not have to carry them:</p>
+<ul>
+<li><strong>Android</strong>: <code>src/debug/assets/devview-networkmock/specs/*.json</code>, with response bodies under <code>src/debug/assets/devview-networkmock/responses/</code>. Gradle merges the <code>debug</code> source set into debug builds only.</li>
+<li><strong>iOS</strong>: a <code>devview-networkmock/</code> folder in the app bundle, added as a folder reference or copied by a Run Script build phase that is excluded or removed in the Release configuration.</li>
+<li><strong>Why</strong>: a release build must not ship mock specs or canned responses.</li>
+<li><strong>Root</strong>: <code>bundled(root = "devview-networkmock")</code> is the folder name. <code>specPaths</code> (<code>specs/my-backend.json</code>) and response <code>externalValue</code> / <code>$ref</code> paths (<code>/responses/my-backend/getUser/getUser-200.json</code>) are resolved against it.</li>
+<li><strong>Custom loaders</strong> (<code>NetworkMockResourceLoader { path -&gt; ... }</code>) still work for advanced setups, for example reading Compose Resources.</li>
+</ul>
+<p>See <a href="../networkmock-core/#where-the-mock-files-live-debug-only">Where the mock files live</a> for the full layout, the sample app's setup and the custom-loader example.</p>
 <h2 id="quick-start">Quick Start</h2>
 <h3 id="using-the-ui">Using the UI</h3>
 <p><div class="language-kotlin highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">DevView</span><span class="p">(</span>

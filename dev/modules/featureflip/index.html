@@ -332,6 +332,8 @@
       
         
       
+        
+      
     
     
     
@@ -1023,6 +1025,28 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#local-feature-defaults" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Local feature defaults
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#disabled-builds" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Disabled builds
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#usage" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -1441,6 +1465,8 @@
       
         
       
+        
+      
     
     
     
@@ -1644,6 +1670,33 @@
     
   
   UI Components
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/release-builds/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Release Builds
 
     
   </span>
@@ -2394,6 +2447,30 @@ restoration, including type filters when the registered flags change. Flag value
 unchanged and the screen offers <strong>Retry</strong> for that feature instead of crashing the host app.
 Changing another feature does not discard the failed feature’s retry. A newer choice for
 the same feature supersedes its older failed choice; a stale Retry cannot overwrite it.</p>
+<h2 id="local-feature-defaults">Local feature defaults</h2>
+<p>A <code>Feature.LocalFeature</code> that has no stored value resolves to its declared <code>isEnabled</code>; an override saved
+from the DevView screen replaces it.</p>
+<h2 id="disabled-builds">Disabled builds</h2>
+<p>While <code>DevViewGate.isEnabled</code> is <code>false</code> (the default in non-debuggable builds, see <code>DevViewGate.override</code>),
+<code>rememberFeatureHandler(features)</code> returns a pass-through handler:</p>
+<ul>
+<li>It touches no DataStore and does not need <code>FeatureFlip</code> to be registered, because <code>rememberModules { }</code>
+  skips its block when DevView is disabled. Your own feature checks keep working in release builds.</li>
+<li>Features resolve to their declared defaults: <code>Feature.LocalFeature.isEnabled</code> for local flags and
+  <code>Feature.RemoteFeature.defaultRemoteValue</code> for remote flags, whatever their <code>state</code> says.</li>
+<li><code>setFeatureState</code> has no effect, and <code>addFeatures</code> only extends the in-memory list.</li>
+<li><code>isFeatureEnabledFlow</code> still throws <code>IllegalArgumentException</code> for an unknown feature name.</li>
+</ul>
+<div class="language-kotlin highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="c1">// Same code in debug and release builds</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="kd">val</span><span class="w"> </span><span class="nv">handler</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rememberFeatureHandler</span><span class="p">(</span><span class="n">features</span><span class="p">)</span>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="n">CompositionLocalProvider</span><span class="p">(</span><span class="n">LocalFeatureHandler</span><span class="w"> </span><span class="n">provides</span><span class="w"> </span><span class="n">handler</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="w">    </span><span class="n">DevView</span><span class="p">(</span>
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="w">        </span><span class="n">devViewIsOpen</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">isDevViewOpen</span><span class="p">,</span>
+</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="w">        </span><span class="n">closeDevView</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">isDevViewOpen</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="w"> </span><span class="p">},</span>
+</span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="w">        </span><span class="n">modules</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">modules</span><span class="w"> </span><span class="c1">// empty list, and DevView renders nothing, while disabled</span>
+</span><span id="__span-4-8"><a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="w">    </span><span class="p">)</span>
+</span><span id="__span-4-9"><a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a><span class="p">}</span>
+</span></code></pre></div>
 <h2 id="usage">Usage</h2>
 <ul>
 <li>Use <code>FeatureHandler</code> to manage features programmatically.</li>
