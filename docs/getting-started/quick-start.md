@@ -24,7 +24,7 @@ Configure which DevView modules you want to use.
 val modules = rememberModules {
     module(FeatureFlip)
     module(Analytics())
-    module(NetworkMock(resourceLoader = NetworkMockResourceLoader { path -> Res.readBytes(path) }, specPaths = listOf("files/networkmocks/specs/my-backend.json"))) // Optional
+    module(NetworkMock(resourceLoader = NetworkMockResourceLoader.bundled(), specPaths = listOf("specs/my-backend.json"))) // Optional
 }
 ```
 
@@ -47,6 +47,7 @@ import com.worldline.devview.core.rememberModules
 import com.worldline.devview.featureflip.FeatureFlip
 import com.worldline.devview.analytics.Analytics
 import com.worldline.devview.networkmock.NetworkMock
+import com.worldline.devview.networkmock.core.NetworkMockResourceLoader
 
 @Composable
 fun App() {
@@ -54,7 +55,7 @@ fun App() {
     val modules = rememberModules {
         module(FeatureFlip)
         module(Analytics())
-        module(NetworkMock(resourceLoader = NetworkMockResourceLoader { path -> Res.readBytes(path) }, specPaths = listOf("files/networkmocks/specs/my-backend.json")))
+        module(NetworkMock(resourceLoader = NetworkMockResourceLoader.bundled(), specPaths = listOf("specs/my-backend.json")))
     }
     Box(modifier = Modifier.fillMaxSize()) {
         MainAppContent()

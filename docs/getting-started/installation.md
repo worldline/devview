@@ -110,6 +110,23 @@ DevView is modular, so you only include what you need:
 | **devview-analytics** | Analytics event monitoring | When you need analytics debugging |
 | **devview-networkmock** | Network mocking for Ktor and other platforms | When you need to simulate network responses |
 
+## Release Builds
+
+DevView is closed in non-debuggable builds. To remove it from release builds altogether, apply the
+`com.worldline.devview` Gradle plugin and list the build types that should not contain it:
+
+```kotlin
+plugins {
+    id("com.worldline.devview") version "<devview-version>"
+}
+
+devview {
+    noopFor("release")
+}
+```
+
+See [Release Builds](../guides/release-builds.md) for the details, including QA builds and the mock files.
+
 ## Sync Your Project
 
 After adding dependencies, sync your Gradle project:

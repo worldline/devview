@@ -17,6 +17,14 @@ package com.worldline.devview.networkmock.core {
 
   public fun interface NetworkMockResourceLoader {
     method public suspend Object? load(String path, kotlin.coroutines.Continuation<? super byte[]>);
+    field public static final com.worldline.devview.networkmock.core.NetworkMockResourceLoader.Companion Companion;
+    field public static final String DEFAULT_ROOT = "devview-networkmock";
+  }
+
+  public static final class NetworkMockResourceLoader.Companion {
+    method public com.worldline.devview.networkmock.core.NetworkMockResourceLoader bundled(optional String root);
+    property public static String DEFAULT_ROOT;
+    field public static final String DEFAULT_ROOT = "devview-networkmock";
   }
 
 }

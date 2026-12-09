@@ -35,6 +35,7 @@ import com.worldline.devview.consolelogger.copyText
 import com.worldline.devview.consolelogger.displayName
 import com.worldline.devview.consolelogger.model.ConsoleLog
 import com.worldline.devview.consolelogger.model.LogLevel
+import com.worldline.devview.consolelogger.model.formattedTimestamp
 import com.worldline.devview.consolelogger.theme.LogColorScheme
 import com.worldline.devview.ui.rememberCopyToClipboard
 

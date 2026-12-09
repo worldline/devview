@@ -7,6 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- DevView: `DevViewGate` in `devview-utils`. DevView is closed unless the build is debuggable (Android `FLAG_DEBUGGABLE`, iOS debug binary), and `DevViewGate.override(enabled)` opens or closes it for builds such as internal QA releases. While it is closed, `DevView` renders nothing, `rememberModules` skips its block, the loggers drop their input, `NetworkMockPlugin` installs no interceptor and `TimeCapsuleEffect` records nothing.
+- DevView: `-noop` variants of every artifact (`devview-noop`, `devview-analytics-noop`, `devview-consolelogger-noop`, `devview-featureflip-noop`, `devview-timecapsule-noop`, `devview-networkmock-noop`, `devview-networkmock-ktor-noop`) with the same public API and no implementation, and the `com.worldline.devview` Gradle plugin that links them into the build types listed in `devview { noopFor("release") }` (Android) or the Xcode configurations (iOS). The sample release APK shrinks by 32% and the iOS release binary by 19%. See the [release builds guide](https://worldline.github.io/devview/guides/release-builds/).
+- NetworkMock: `NetworkMockResourceLoader.bundled()` reads specs from a platform folder named `devview-networkmock` (Android assets, iOS app bundle), so they can be packaged in debug builds only.
+
+### Changed
+- **Breaking — NetworkMock files:** ship specs and response files in a platform folder instead of Compose resources. Replace `NetworkMock(resourceLoader = { Res.readBytes(it) }, ...)` with `NetworkMock(resourceLoader = NetworkMockResourceLoader.bundled(), specPaths = listOf("specs/my-backend.json"))`, move `files/networkmocks/` to `devview-networkmock/` in the debug assets (Android) or app bundle (iOS), and make `externalValue`/`$ref` paths relative to that folder. Custom `NetworkMockResourceLoader` implementations keep working.
+- FeatureFlip: while DevView is closed, `rememberFeatureHandler` returns a handler that answers with the declared defaults and needs no `FeatureFlip` registration.
+
+### Fixed
+- FeatureFlip: a local feature with no stored override resolves to its declared `isEnabled` instead of `false`.
+
+### Removed
+- **Breaking — internal types:** `HighlightedAnalyticsLog`, `ApiSpecUiModel`, `OperationUiModel`, `NetworkMockUiState` and `OperationSheetState` are internal.
+
 ## [0.2.0] - 2026-11-17
 
 ### Added

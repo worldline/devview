@@ -1,0 +1,33 @@
+// Klib ABI Dump
+// Targets: [iosArm64, iosSimulatorArm64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <devview-root:devview-networkmock-ktor>
+final class com.worldline.devview.networkmock.ktor.plugin/NetworkMockConfig { // com.worldline.devview.networkmock.ktor.plugin/NetworkMockConfig|null[0]
+    constructor <init>() // com.worldline.devview.networkmock.ktor.plugin/NetworkMockConfig.<init>|<init>(){}[0]
+
+    final var mockRepository // com.worldline.devview.networkmock.ktor.plugin/NetworkMockConfig.mockRepository|{}mockRepository[0]
+        final fun <get-mockRepository>(): com.worldline.devview.networkmock.core.repository/MockConfigRepository? // com.worldline.devview.networkmock.ktor.plugin/NetworkMockConfig.mockRepository.<get-mockRepository>|<get-mockRepository>(){}[0]
+        final fun <set-mockRepository>(com.worldline.devview.networkmock.core.repository/MockConfigRepository?) // com.worldline.devview.networkmock.ktor.plugin/NetworkMockConfig.mockRepository.<set-mockRepository>|<set-mockRepository>(com.worldline.devview.networkmock.core.repository.MockConfigRepository?){}[0]
+    final var random // com.worldline.devview.networkmock.ktor.plugin/NetworkMockConfig.random|{}random[0]
+        final fun <get-random>(): kotlin.random/Random // com.worldline.devview.networkmock.ktor.plugin/NetworkMockConfig.random.<get-random>|<get-random>(){}[0]
+        final fun <set-random>(kotlin.random/Random) // com.worldline.devview.networkmock.ktor.plugin/NetworkMockConfig.random.<set-random>|<set-random>(kotlin.random.Random){}[0]
+    final var stateRepository // com.worldline.devview.networkmock.ktor.plugin/NetworkMockConfig.stateRepository|{}stateRepository[0]
+        final fun <get-stateRepository>(): com.worldline.devview.networkmock.core.repository/MockStateRepository? // com.worldline.devview.networkmock.ktor.plugin/NetworkMockConfig.stateRepository.<get-stateRepository>|<get-stateRepository>(){}[0]
+        final fun <set-stateRepository>(com.worldline.devview.networkmock.core.repository/MockStateRepository?) // com.worldline.devview.networkmock.ktor.plugin/NetworkMockConfig.stateRepository.<set-stateRepository>|<set-stateRepository>(com.worldline.devview.networkmock.core.repository.MockStateRepository?){}[0]
+}
+
+final class com.worldline.devview.networkmock.ktor.plugin/NetworkMockPluginConfig { // com.worldline.devview.networkmock.ktor.plugin/NetworkMockPluginConfig|null[0]
+    constructor <init>(com.worldline.devview.networkmock.ktor.plugin/NetworkMockConfig) // com.worldline.devview.networkmock.ktor.plugin/NetworkMockPluginConfig.<init>|<init>(com.worldline.devview.networkmock.ktor.plugin.NetworkMockConfig){}[0]
+
+    final fun copy(com.worldline.devview.networkmock.ktor.plugin/NetworkMockConfig = ...): com.worldline.devview.networkmock.ktor.plugin/NetworkMockPluginConfig // com.worldline.devview.networkmock.ktor.plugin/NetworkMockPluginConfig.copy|copy(com.worldline.devview.networkmock.ktor.plugin.NetworkMockConfig){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.worldline.devview.networkmock.ktor.plugin/NetworkMockPluginConfig.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // com.worldline.devview.networkmock.ktor.plugin/NetworkMockPluginConfig.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // com.worldline.devview.networkmock.ktor.plugin/NetworkMockPluginConfig.toString|toString(){}[0]
+}
+
+final val com.worldline.devview.networkmock.ktor.plugin/NetworkMockPlugin // com.worldline.devview.networkmock.ktor.plugin/NetworkMockPlugin|{}NetworkMockPlugin[0]
+    final fun <get-NetworkMockPlugin>(): io.ktor.client.plugins/HttpClientPlugin<com.worldline.devview.networkmock.ktor.plugin/NetworkMockConfig, com.worldline.devview.networkmock.ktor.plugin/NetworkMockPluginConfig> // com.worldline.devview.networkmock.ktor.plugin/NetworkMockPlugin.<get-NetworkMockPlugin>|<get-NetworkMockPlugin>(){}[0]

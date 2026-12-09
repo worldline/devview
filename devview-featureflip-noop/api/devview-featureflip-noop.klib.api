@@ -1,0 +1,156 @@
+// Klib ABI Dump
+// Targets: [iosArm64, iosSimulatorArm64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <devview-root:devview-featureflip-noop>
+final enum class com.worldline.devview.featureflip.model/FeatureState : kotlin/Enum<com.worldline.devview.featureflip.model/FeatureState> { // com.worldline.devview.featureflip.model/FeatureState|null[0]
+    enum entry LOCAL_OFF // com.worldline.devview.featureflip.model/FeatureState.LOCAL_OFF|null[0]
+    enum entry LOCAL_ON // com.worldline.devview.featureflip.model/FeatureState.LOCAL_ON|null[0]
+    enum entry REMOTE // com.worldline.devview.featureflip.model/FeatureState.REMOTE|null[0]
+
+    final val entries // com.worldline.devview.featureflip.model/FeatureState.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<com.worldline.devview.featureflip.model/FeatureState> // com.worldline.devview.featureflip.model/FeatureState.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): com.worldline.devview.featureflip.model/FeatureState // com.worldline.devview.featureflip.model/FeatureState.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<com.worldline.devview.featureflip.model/FeatureState> // com.worldline.devview.featureflip.model/FeatureState.values|values#static(){}[0]
+
+    final object Companion { // com.worldline.devview.featureflip.model/FeatureState.Companion|null[0]
+        final fun fromOrdinal(kotlin/Int): com.worldline.devview.featureflip.model/FeatureState // com.worldline.devview.featureflip.model/FeatureState.Companion.fromOrdinal|fromOrdinal(kotlin.Int){}[0]
+    }
+}
+
+final enum class com.worldline.devview.featureflip.model/FeatureType : kotlin/Enum<com.worldline.devview.featureflip.model/FeatureType> { // com.worldline.devview.featureflip.model/FeatureType|null[0]
+    enum entry LOCAL // com.worldline.devview.featureflip.model/FeatureType.LOCAL|null[0]
+    enum entry REMOTE // com.worldline.devview.featureflip.model/FeatureType.REMOTE|null[0]
+
+    final val entries // com.worldline.devview.featureflip.model/FeatureType.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<com.worldline.devview.featureflip.model/FeatureType> // com.worldline.devview.featureflip.model/FeatureType.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): com.worldline.devview.featureflip.model/FeatureType // com.worldline.devview.featureflip.model/FeatureType.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<com.worldline.devview.featureflip.model/FeatureType> // com.worldline.devview.featureflip.model/FeatureType.values|values#static(){}[0]
+
+    final object Companion { // com.worldline.devview.featureflip.model/FeatureType.Companion|null[0]
+        final fun fromOrdinal(kotlin/Int): com.worldline.devview.featureflip.model/FeatureType // com.worldline.devview.featureflip.model/FeatureType.Companion.fromOrdinal|fromOrdinal(kotlin.Int){}[0]
+    }
+}
+
+sealed interface com.worldline.devview.featureflip.model/Feature { // com.worldline.devview.featureflip.model/Feature|null[0]
+    abstract val description // com.worldline.devview.featureflip.model/Feature.description|{}description[0]
+        abstract fun <get-description>(): kotlin/String? // com.worldline.devview.featureflip.model/Feature.description.<get-description>|<get-description>(){}[0]
+    abstract val isEnabled // com.worldline.devview.featureflip.model/Feature.isEnabled|{}isEnabled[0]
+        abstract fun <get-isEnabled>(): kotlin/Boolean // com.worldline.devview.featureflip.model/Feature.isEnabled.<get-isEnabled>|<get-isEnabled>(){}[0]
+    abstract val name // com.worldline.devview.featureflip.model/Feature.name|{}name[0]
+        abstract fun <get-name>(): kotlin/String // com.worldline.devview.featureflip.model/Feature.name.<get-name>|<get-name>(){}[0]
+
+    final class LocalFeature : com.worldline.devview.featureflip.model/Feature { // com.worldline.devview.featureflip.model/Feature.LocalFeature|null[0]
+        constructor <init>(kotlin/String, kotlin/String?, kotlin/Boolean) // com.worldline.devview.featureflip.model/Feature.LocalFeature.<init>|<init>(kotlin.String;kotlin.String?;kotlin.Boolean){}[0]
+
+        final val description // com.worldline.devview.featureflip.model/Feature.LocalFeature.description|{}description[0]
+            final fun <get-description>(): kotlin/String? // com.worldline.devview.featureflip.model/Feature.LocalFeature.description.<get-description>|<get-description>(){}[0]
+        final val isEnabled // com.worldline.devview.featureflip.model/Feature.LocalFeature.isEnabled|{}isEnabled[0]
+            final fun <get-isEnabled>(): kotlin/Boolean // com.worldline.devview.featureflip.model/Feature.LocalFeature.isEnabled.<get-isEnabled>|<get-isEnabled>(){}[0]
+        final val name // com.worldline.devview.featureflip.model/Feature.LocalFeature.name|{}name[0]
+            final fun <get-name>(): kotlin/String // com.worldline.devview.featureflip.model/Feature.LocalFeature.name.<get-name>|<get-name>(){}[0]
+
+        final fun component1(): kotlin/String // com.worldline.devview.featureflip.model/Feature.LocalFeature.component1|component1(){}[0]
+        final fun component2(): kotlin/String? // com.worldline.devview.featureflip.model/Feature.LocalFeature.component2|component2(){}[0]
+        final fun component3(): kotlin/Boolean // com.worldline.devview.featureflip.model/Feature.LocalFeature.component3|component3(){}[0]
+        final fun copy(kotlin/String = ..., kotlin/String? = ..., kotlin/Boolean = ...): com.worldline.devview.featureflip.model/Feature.LocalFeature // com.worldline.devview.featureflip.model/Feature.LocalFeature.copy|copy(kotlin.String;kotlin.String?;kotlin.Boolean){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // com.worldline.devview.featureflip.model/Feature.LocalFeature.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // com.worldline.devview.featureflip.model/Feature.LocalFeature.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // com.worldline.devview.featureflip.model/Feature.LocalFeature.toString|toString(){}[0]
+    }
+
+    final class RemoteFeature : com.worldline.devview.featureflip.model/Feature { // com.worldline.devview.featureflip.model/Feature.RemoteFeature|null[0]
+        constructor <init>(kotlin/String, kotlin/String?, kotlin/Boolean, com.worldline.devview.featureflip.model/FeatureState) // com.worldline.devview.featureflip.model/Feature.RemoteFeature.<init>|<init>(kotlin.String;kotlin.String?;kotlin.Boolean;com.worldline.devview.featureflip.model.FeatureState){}[0]
+
+        final val defaultRemoteValue // com.worldline.devview.featureflip.model/Feature.RemoteFeature.defaultRemoteValue|{}defaultRemoteValue[0]
+            final fun <get-defaultRemoteValue>(): kotlin/Boolean // com.worldline.devview.featureflip.model/Feature.RemoteFeature.defaultRemoteValue.<get-defaultRemoteValue>|<get-defaultRemoteValue>(){}[0]
+        final val description // com.worldline.devview.featureflip.model/Feature.RemoteFeature.description|{}description[0]
+            final fun <get-description>(): kotlin/String? // com.worldline.devview.featureflip.model/Feature.RemoteFeature.description.<get-description>|<get-description>(){}[0]
+        final val isEnabled // com.worldline.devview.featureflip.model/Feature.RemoteFeature.isEnabled|{}isEnabled[0]
+            final fun <get-isEnabled>(): kotlin/Boolean // com.worldline.devview.featureflip.model/Feature.RemoteFeature.isEnabled.<get-isEnabled>|<get-isEnabled>(){}[0]
+        final val name // com.worldline.devview.featureflip.model/Feature.RemoteFeature.name|{}name[0]
+            final fun <get-name>(): kotlin/String // com.worldline.devview.featureflip.model/Feature.RemoteFeature.name.<get-name>|<get-name>(){}[0]
+        final val state // com.worldline.devview.featureflip.model/Feature.RemoteFeature.state|{}state[0]
+            final fun <get-state>(): com.worldline.devview.featureflip.model/FeatureState // com.worldline.devview.featureflip.model/Feature.RemoteFeature.state.<get-state>|<get-state>(){}[0]
+
+        final fun component1(): kotlin/String // com.worldline.devview.featureflip.model/Feature.RemoteFeature.component1|component1(){}[0]
+        final fun component2(): kotlin/String? // com.worldline.devview.featureflip.model/Feature.RemoteFeature.component2|component2(){}[0]
+        final fun component3(): kotlin/Boolean // com.worldline.devview.featureflip.model/Feature.RemoteFeature.component3|component3(){}[0]
+        final fun component4(): com.worldline.devview.featureflip.model/FeatureState // com.worldline.devview.featureflip.model/Feature.RemoteFeature.component4|component4(){}[0]
+        final fun copy(kotlin/String = ..., kotlin/String? = ..., kotlin/Boolean = ..., com.worldline.devview.featureflip.model/FeatureState = ...): com.worldline.devview.featureflip.model/Feature.RemoteFeature // com.worldline.devview.featureflip.model/Feature.RemoteFeature.copy|copy(kotlin.String;kotlin.String?;kotlin.Boolean;com.worldline.devview.featureflip.model.FeatureState){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // com.worldline.devview.featureflip.model/Feature.RemoteFeature.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // com.worldline.devview.featureflip.model/Feature.RemoteFeature.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // com.worldline.devview.featureflip.model/Feature.RemoteFeature.toString|toString(){}[0]
+    }
+
+    final object Companion // com.worldline.devview.featureflip.model/Feature.Companion|null[0]
+}
+
+sealed interface com.worldline.devview.featureflip/FeatureFlipDestination : androidx.navigation3.runtime/NavKey { // com.worldline.devview.featureflip/FeatureFlipDestination|null[0]
+    final object Main : com.worldline.devview.featureflip/FeatureFlipDestination, kotlinx.serialization.internal/SerializerFactory { // com.worldline.devview.featureflip/FeatureFlipDestination.Main|null[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // com.worldline.devview.featureflip/FeatureFlipDestination.Main.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // com.worldline.devview.featureflip/FeatureFlipDestination.Main.hashCode|hashCode(){}[0]
+        final fun serializer(): kotlinx.serialization/KSerializer<com.worldline.devview.featureflip/FeatureFlipDestination.Main> // com.worldline.devview.featureflip/FeatureFlipDestination.Main.serializer|serializer(){}[0]
+        final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // com.worldline.devview.featureflip/FeatureFlipDestination.Main.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+        final fun toString(): kotlin/String // com.worldline.devview.featureflip/FeatureFlipDestination.Main.toString|toString(){}[0]
+    }
+}
+
+final class com.worldline.devview.featureflip.model/FeatureHandler { // com.worldline.devview.featureflip.model/FeatureHandler|null[0]
+    constructor <init>(androidx.datastore.core/DataStore<androidx.datastore.preferences.core/Preferences>, kotlin.collections/List<com.worldline.devview.featureflip.model/Feature>) // com.worldline.devview.featureflip.model/FeatureHandler.<init>|<init>(androidx.datastore.core.DataStore<androidx.datastore.preferences.core.Preferences>;kotlin.collections.List<com.worldline.devview.featureflip.model.Feature>){}[0]
+
+    final fun isFeatureEnabled(kotlin/String, androidx.compose.runtime/Composer?, kotlin/Int): androidx.compose.runtime/State<kotlin/Boolean> // com.worldline.devview.featureflip.model/FeatureHandler.isFeatureEnabled|isFeatureEnabled(kotlin.String;androidx.compose.runtime.Composer?;kotlin.Int){}[0]
+    final fun isFeatureEnabledFlow(kotlin/String): kotlinx.coroutines.flow/Flow<kotlin/Boolean> // com.worldline.devview.featureflip.model/FeatureHandler.isFeatureEnabledFlow|isFeatureEnabledFlow(kotlin.String){}[0]
+    final suspend fun addFeatures(kotlin.collections/List<com.worldline.devview.featureflip.model/Feature>) // com.worldline.devview.featureflip.model/FeatureHandler.addFeatures|addFeatures(kotlin.collections.List<com.worldline.devview.featureflip.model.Feature>){}[0]
+}
+
+final object com.worldline.devview.featureflip/FeatureFlip : com.worldline.devview.core/Module, com.worldline.devview.utils/RequiresDataStore { // com.worldline.devview.featureflip/FeatureFlip|null[0]
+    final val dataStoreDelegate // com.worldline.devview.featureflip/FeatureFlip.dataStoreDelegate|{}dataStoreDelegate[0]
+        final fun <get-dataStoreDelegate>(): com.worldline.devview.utils/DataStoreDelegate // com.worldline.devview.featureflip/FeatureFlip.dataStoreDelegate.<get-dataStoreDelegate>|<get-dataStoreDelegate>(){}[0]
+    final val dataStoreName // com.worldline.devview.featureflip/FeatureFlip.dataStoreName|{}dataStoreName[0]
+        final fun <get-dataStoreName>(): kotlin/String // com.worldline.devview.featureflip/FeatureFlip.dataStoreName.<get-dataStoreName>|<get-dataStoreName>(){}[0]
+    final val destinations // com.worldline.devview.featureflip/FeatureFlip.destinations|{}destinations[0]
+        final fun <get-destinations>(): kotlinx.collections.immutable/PersistentMap<kotlin.reflect/KClass<out androidx.navigation3.runtime/NavKey>, com.worldline.devview.core/DestinationMetadata> // com.worldline.devview.featureflip/FeatureFlip.destinations.<get-destinations>|<get-destinations>(){}[0]
+    final val entryDestination // com.worldline.devview.featureflip/FeatureFlip.entryDestination|{}entryDestination[0]
+        final fun <get-entryDestination>(): androidx.navigation3.runtime/NavKey // com.worldline.devview.featureflip/FeatureFlip.entryDestination.<get-entryDestination>|<get-entryDestination>(){}[0]
+    final val moduleName // com.worldline.devview.featureflip/FeatureFlip.moduleName|{}moduleName[0]
+        final fun <get-moduleName>(): kotlin/String // com.worldline.devview.featureflip/FeatureFlip.moduleName.<get-moduleName>|<get-moduleName>(){}[0]
+    final val registerSerializers // com.worldline.devview.featureflip/FeatureFlip.registerSerializers|{}registerSerializers[0]
+        final fun <get-registerSerializers>(): kotlin/Function1<kotlinx.serialization.modules/PolymorphicModuleBuilder<androidx.navigation3.runtime/NavKey>, kotlin/Unit> // com.worldline.devview.featureflip/FeatureFlip.registerSerializers.<get-registerSerializers>|<get-registerSerializers>(){}[0]
+    final val section // com.worldline.devview.featureflip/FeatureFlip.section|{}section[0]
+        final fun <get-section>(): com.worldline.devview.core/Section // com.worldline.devview.featureflip/FeatureFlip.section.<get-section>|<get-section>(){}[0]
+    final val subtitle // com.worldline.devview.featureflip/FeatureFlip.subtitle|{}subtitle[0]
+        final fun <get-subtitle>(): kotlin/String // com.worldline.devview.featureflip/FeatureFlip.subtitle.<get-subtitle>|<get-subtitle>(){}[0]
+
+    final fun (androidx.navigation3.runtime/EntryProviderScope<androidx.navigation3.runtime/NavKey>).registerContent(kotlin/Function0<kotlin/Unit>, kotlin/Function1<androidx.navigation3.runtime/NavKey, kotlin/Unit>, androidx.compose.ui.unit/Dp) // com.worldline.devview.featureflip/FeatureFlip.registerContent|registerContent@androidx.navigation3.runtime.EntryProviderScope<androidx.navigation3.runtime.NavKey>(kotlin.Function0<kotlin.Unit>;kotlin.Function1<androidx.navigation3.runtime.NavKey,kotlin.Unit>;androidx.compose.ui.unit.Dp){}[0]
+}
+
+final val com.worldline.devview.featureflip.model/LocalFeatureHandler // com.worldline.devview.featureflip.model/LocalFeatureHandler|{}LocalFeatureHandler[0]
+    final fun <get-LocalFeatureHandler>(): androidx.compose.runtime/ProvidableCompositionLocal<com.worldline.devview.featureflip.model/FeatureHandler> // com.worldline.devview.featureflip.model/LocalFeatureHandler.<get-LocalFeatureHandler>|<get-LocalFeatureHandler>(){}[0]
+final val com.worldline.devview.featureflip.model/com_worldline_devview_featureflip_model_FeatureHandler$stableprop // com.worldline.devview.featureflip.model/com_worldline_devview_featureflip_model_FeatureHandler$stableprop|#static{}com_worldline_devview_featureflip_model_FeatureHandler$stableprop[0]
+final val com.worldline.devview.featureflip.model/com_worldline_devview_featureflip_model_Feature_LocalFeature$stableprop // com.worldline.devview.featureflip.model/com_worldline_devview_featureflip_model_Feature_LocalFeature$stableprop|#static{}com_worldline_devview_featureflip_model_Feature_LocalFeature$stableprop[0]
+final val com.worldline.devview.featureflip.model/com_worldline_devview_featureflip_model_Feature_RemoteFeature$stableprop // com.worldline.devview.featureflip.model/com_worldline_devview_featureflip_model_Feature_RemoteFeature$stableprop|#static{}com_worldline_devview_featureflip_model_Feature_RemoteFeature$stableprop[0]
+final val com.worldline.devview.featureflip/com_worldline_devview_featureflip_FeatureFlip$stableprop // com.worldline.devview.featureflip/com_worldline_devview_featureflip_FeatureFlip$stableprop|#static{}com_worldline_devview_featureflip_FeatureFlip$stableprop[0]
+final val com.worldline.devview.featureflip/com_worldline_devview_featureflip_FeatureFlipDestination_Main$stableprop // com.worldline.devview.featureflip/com_worldline_devview_featureflip_FeatureFlipDestination_Main$stableprop|#static{}com_worldline_devview_featureflip_FeatureFlipDestination_Main$stableprop[0]
+final val devview_root.devview_featureflip_noop.generated.resources/devview_root_devview_featureflip_noop_generated_resources_Res_array$stableprop // devview_root.devview_featureflip_noop.generated.resources/devview_root_devview_featureflip_noop_generated_resources_Res_array$stableprop|#static{}devview_root_devview_featureflip_noop_generated_resources_Res_array$stableprop[0]
+final val devview_root.devview_featureflip_noop.generated.resources/devview_root_devview_featureflip_noop_generated_resources_Res_drawable$stableprop // devview_root.devview_featureflip_noop.generated.resources/devview_root_devview_featureflip_noop_generated_resources_Res_drawable$stableprop|#static{}devview_root_devview_featureflip_noop_generated_resources_Res_drawable$stableprop[0]
+final val devview_root.devview_featureflip_noop.generated.resources/devview_root_devview_featureflip_noop_generated_resources_Res_font$stableprop // devview_root.devview_featureflip_noop.generated.resources/devview_root_devview_featureflip_noop_generated_resources_Res_font$stableprop|#static{}devview_root_devview_featureflip_noop_generated_resources_Res_font$stableprop[0]
+final val devview_root.devview_featureflip_noop.generated.resources/devview_root_devview_featureflip_noop_generated_resources_Res_plurals$stableprop // devview_root.devview_featureflip_noop.generated.resources/devview_root_devview_featureflip_noop_generated_resources_Res_plurals$stableprop|#static{}devview_root_devview_featureflip_noop_generated_resources_Res_plurals$stableprop[0]
+final val devview_root.devview_featureflip_noop.generated.resources/devview_root_devview_featureflip_noop_generated_resources_Res_string$stableprop // devview_root.devview_featureflip_noop.generated.resources/devview_root_devview_featureflip_noop_generated_resources_Res_string$stableprop|#static{}devview_root_devview_featureflip_noop_generated_resources_Res_string$stableprop[0]
+
+final fun com.worldline.devview.featureflip.model/com_worldline_devview_featureflip_model_FeatureHandler$stableprop_getter(): kotlin/Int // com.worldline.devview.featureflip.model/com_worldline_devview_featureflip_model_FeatureHandler$stableprop_getter|com_worldline_devview_featureflip_model_FeatureHandler$stableprop_getter(){}[0]
+final fun com.worldline.devview.featureflip.model/com_worldline_devview_featureflip_model_Feature_LocalFeature$stableprop_getter(): kotlin/Int // com.worldline.devview.featureflip.model/com_worldline_devview_featureflip_model_Feature_LocalFeature$stableprop_getter|com_worldline_devview_featureflip_model_Feature_LocalFeature$stableprop_getter(){}[0]
+final fun com.worldline.devview.featureflip.model/com_worldline_devview_featureflip_model_Feature_RemoteFeature$stableprop_getter(): kotlin/Int // com.worldline.devview.featureflip.model/com_worldline_devview_featureflip_model_Feature_RemoteFeature$stableprop_getter|com_worldline_devview_featureflip_model_Feature_RemoteFeature$stableprop_getter(){}[0]
+final fun com.worldline.devview.featureflip.model/rememberFeatureHandler(kotlin.collections/List<com.worldline.devview.featureflip.model/Feature>, androidx.compose.runtime/Composer?, kotlin/Int): com.worldline.devview.featureflip.model/FeatureHandler // com.worldline.devview.featureflip.model/rememberFeatureHandler|rememberFeatureHandler(kotlin.collections.List<com.worldline.devview.featureflip.model.Feature>;androidx.compose.runtime.Composer?;kotlin.Int){}[0]
+final fun com.worldline.devview.featureflip/com_worldline_devview_featureflip_FeatureFlip$stableprop_getter(): kotlin/Int // com.worldline.devview.featureflip/com_worldline_devview_featureflip_FeatureFlip$stableprop_getter|com_worldline_devview_featureflip_FeatureFlip$stableprop_getter(){}[0]
+final fun com.worldline.devview.featureflip/com_worldline_devview_featureflip_FeatureFlipDestination_Main$stableprop_getter(): kotlin/Int // com.worldline.devview.featureflip/com_worldline_devview_featureflip_FeatureFlipDestination_Main$stableprop_getter|com_worldline_devview_featureflip_FeatureFlipDestination_Main$stableprop_getter(){}[0]
+final fun devview_root.devview_featureflip_noop.generated.resources/devview_root_devview_featureflip_noop_generated_resources_Res_array$stableprop_getter(): kotlin/Int // devview_root.devview_featureflip_noop.generated.resources/devview_root_devview_featureflip_noop_generated_resources_Res_array$stableprop_getter|devview_root_devview_featureflip_noop_generated_resources_Res_array$stableprop_getter(){}[0]
+final fun devview_root.devview_featureflip_noop.generated.resources/devview_root_devview_featureflip_noop_generated_resources_Res_drawable$stableprop_getter(): kotlin/Int // devview_root.devview_featureflip_noop.generated.resources/devview_root_devview_featureflip_noop_generated_resources_Res_drawable$stableprop_getter|devview_root_devview_featureflip_noop_generated_resources_Res_drawable$stableprop_getter(){}[0]
+final fun devview_root.devview_featureflip_noop.generated.resources/devview_root_devview_featureflip_noop_generated_resources_Res_font$stableprop_getter(): kotlin/Int // devview_root.devview_featureflip_noop.generated.resources/devview_root_devview_featureflip_noop_generated_resources_Res_font$stableprop_getter|devview_root_devview_featureflip_noop_generated_resources_Res_font$stableprop_getter(){}[0]
+final fun devview_root.devview_featureflip_noop.generated.resources/devview_root_devview_featureflip_noop_generated_resources_Res_plurals$stableprop_getter(): kotlin/Int // devview_root.devview_featureflip_noop.generated.resources/devview_root_devview_featureflip_noop_generated_resources_Res_plurals$stableprop_getter|devview_root_devview_featureflip_noop_generated_resources_Res_plurals$stableprop_getter(){}[0]
+final fun devview_root.devview_featureflip_noop.generated.resources/devview_root_devview_featureflip_noop_generated_resources_Res_string$stableprop_getter(): kotlin/Int // devview_root.devview_featureflip_noop.generated.resources/devview_root_devview_featureflip_noop_generated_resources_Res_string$stableprop_getter|devview_root_devview_featureflip_noop_generated_resources_Res_string$stableprop_getter(){}[0]

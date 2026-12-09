@@ -2,17 +2,26 @@ package com.worldline.devview.analytics
 
 import com.worldline.devview.analytics.model.AnalyticsLog
 import com.worldline.devview.analytics.model.AnalyticsLogCategory
+import com.worldline.devview.analytics.model.detailedTimestamp
+import com.worldline.devview.utils.DevViewGate
 import io.kotest.matchers.collections.shouldContainExactly
 import io.kotest.matchers.collections.shouldHaveSize
 import io.kotest.matchers.shouldBe
 import io.kotest.matchers.shouldNotBe
 import kotlin.test.AfterTest
+import kotlin.test.BeforeTest
 import kotlin.test.Test
 
 class AnalyticsLoggerTest {
 
+    @BeforeTest
+    fun enableDevView() {
+        DevViewGate.override(enabled = true)
+    }
+
     @AfterTest
     fun tearDown() {
+        DevViewGate.override(enabled = null)
         AnalyticsLogger.clear()
     }
 
@@ -27,6 +36,16 @@ class AnalyticsLoggerTest {
         AnalyticsLogger.hasLogs shouldBe true
         AnalyticsLogger.logs shouldHaveSize 2
         AnalyticsLogger.logs.shouldContainExactly(first, second)
+    }
+
+    @Test
+    fun `log is ignored while DevView is disabled`() {
+        DevViewGate.override(enabled = false)
+
+        AnalyticsLogger.log(testLog(tag = "ignored"))
+
+        AnalyticsLogger.hasLogs shouldBe false
+        AnalyticsLogger.logs shouldHaveSize 0
     }
 
     @Test

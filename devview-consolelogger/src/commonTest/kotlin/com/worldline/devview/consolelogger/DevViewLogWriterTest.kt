@@ -5,7 +5,9 @@ import com.worldline.devview.consolelogger.model.LogLevel
 import io.kotest.matchers.shouldBe
 import io.kotest.matchers.string.shouldContain
 import io.kotest.matchers.string.shouldNotContain
+import com.worldline.devview.utils.DevViewGate
 import kotlin.test.AfterTest
+import kotlin.test.BeforeTest
 import kotlin.test.Test
 import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.launch
@@ -14,16 +16,35 @@ import kotlinx.coroutines.test.runTest
 
 class DevViewLogWriterTest {
 
+    @BeforeTest
+    fun enableDevView() {
+        DevViewGate.override(enabled = true)
+    }
+
     @AfterTest
     fun tearDown() {
+        DevViewGate.override(enabled = null)
         ConsoleLogger.clear()
-        ConsoleLogger.configure(maxEntries = ConsoleLogger.DEFAULT_MAX_ENTRIES)
+        ConsoleLogStore.configure(maxEntries = ConsoleLogger.DEFAULT_MAX_ENTRIES)
+    }
+
+    @Test
+    fun `disabled gate forwards nothing`() = runTest {
+        DevViewGate.override(enabled = false)
+        ConsoleLogStore.configure(maxEntries = 10)
+        val job = launch { ConsoleLogStore.collectInto() }
+
+        DevViewLogWriter.log(severity = Severity.Info, message = "ignored", tag = "Tag", throwable = null)
+        advanceUntilIdle()
+
+        ConsoleLogger.hasLogs shouldBe false
+        job.cancelAndJoin()
     }
 
     @Test
     fun `every Severity maps to its LogLevel`() = runTest {
-        ConsoleLogger.configure(maxEntries = 10)
-        val job = launch { ConsoleLogger.collectInto() }
+        ConsoleLogStore.configure(maxEntries = 10)
+        val job = launch { ConsoleLogStore.collectInto() }
 
         val expected = mapOf(
             Severity.Verbose to LogLevel.VERBOSE,
@@ -46,8 +67,8 @@ class DevViewLogWriterTest {
 
     @Test
     fun `message without a throwable is forwarded unchanged`() = runTest {
-        ConsoleLogger.configure(maxEntries = 10)
-        val job = launch { ConsoleLogger.collectInto() }
+        ConsoleLogStore.configure(maxEntries = 10)
+        val job = launch { ConsoleLogStore.collectInto() }
 
         DevViewLogWriter.log(severity = Severity.Info, message = "plain message", tag = "Tag", throwable = null)
         advanceUntilIdle()
@@ -62,8 +83,8 @@ class DevViewLogWriterTest {
 
     @Test
     fun `throwable stack trace is appended to the message`() = runTest {
-        ConsoleLogger.configure(maxEntries = 10)
-        val job = launch { ConsoleLogger.collectInto() }
+        ConsoleLogStore.configure(maxEntries = 10)
+        val job = launch { ConsoleLogStore.collectInto() }
         val throwable = IllegalStateException("boom")
 
         DevViewLogWriter.log(severity = Severity.Error, message = "failed", tag = "Tag", throwable = throwable)

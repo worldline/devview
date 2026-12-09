@@ -1,5 +1,6 @@
 pluginManagement {
     includeBuild("gradle/build-logic")
+    includeBuild("gradle/devview-plugin")
 
     repositories {
         google {
@@ -37,13 +38,20 @@ rootProject.name = "devview-root"
 
 include(
     ":devview",
+    ":devview-noop",
     ":devview-analytics",
+    ":devview-analytics-noop",
     ":devview-consolelogger",
+    ":devview-consolelogger-noop",
     ":devview-featureflip",
+    ":devview-featureflip-noop",
     ":devview-timecapsule",
+    ":devview-timecapsule-noop",
     ":devview-networkmock",
+    ":devview-networkmock-noop",
     ":devview-networkmock-core",
     ":devview-networkmock-ktor",
+    ":devview-networkmock-ktor-noop",
     ":devview-test",
     ":devview-utils",
     ":internal:dokka",

@@ -20,7 +20,7 @@ Step-by-step guides for common network mocking tasks.
             "content": {
               "application/json": {
                 "examples": {
-                  "default": { "externalValue": "responses/my-backend/getUser/getUser-200.json" }
+                  "default": { "externalValue": "/responses/my-backend/getUser/getUser-200.json" }
                 }
               }
             }
@@ -77,8 +77,8 @@ Multiple examples can be declared for the same status code — useful for a "sim
   "content": {
     "application/json": {
       "examples": {
-        "default":  { "externalValue": "responses/getUser/getUser-404.json" },
-        "detailed": { "externalValue": "responses/getUser/getUser-404-detailed.json" }
+        "default":  { "externalValue": "/responses/getUser/getUser-404.json" },
+        "detailed": { "externalValue": "/responses/getUser/getUser-404-detailed.json" }
       }
     }
   }

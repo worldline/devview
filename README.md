@@ -79,7 +79,7 @@ fun MyApp() {
 }
 ```
 
-`rememberModules` handles DataStore initialisation and module setup automatically. You control when the menu opens and how it is presented. Keep developer tools and captured logs out of production builds.
+`rememberModules` handles DataStore initialisation and module setup automatically. You control when the menu opens and how it is presented. DevView is closed in non-debuggable builds. Apply the `com.worldline.devview` Gradle plugin to remove it from release builds entirely; see [Release Builds](docs/guides/release-builds.md).
 
 ## Feature flags
 
@@ -124,7 +124,7 @@ Register `Analytics()` in `rememberModules` and render `DevView`; the module obs
 
 ## Network mocking (Ktor)
 
-Place an OpenAPI 3.x spec (JSON or YAML) at `composeResources/files/networkmocks/specs/my-backend.json` — one spec file per API group — and install the plugin:
+Place an OpenAPI 3.x spec (JSON or YAML) in the debug-only mock folder — `src/debug/assets/devview-networkmock/specs/my-backend.json` on Android, a `devview-networkmock/` folder in the iOS app bundle — one spec file per API group, and install the plugin. Mock files are loaded from platform resources that only debug builds include, so release builds do not carry them:
 
 ```kotlin
 val client = HttpClient(OkHttp) {
@@ -138,8 +138,8 @@ Register the spec with the UI module:
 val modules = rememberModules {
     module(
         NetworkMock(
-            resourceLoader = { path -> Res.readBytes(path = path) },
-            specPaths = listOf("files/networkmocks/specs/my-backend.json")
+            resourceLoader = NetworkMockResourceLoader.bundled(),
+            specPaths = listOf("specs/my-backend.json")
         )
     )
 }

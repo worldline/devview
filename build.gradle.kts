@@ -36,6 +36,13 @@ tasks.register("detektFull") {
     })
 }
 
+// The Gradle plugin is an included build, so `check` and `publish` do not reach it on their own.
+val devviewPlugin = gradle.includedBuild("devview-plugin")
+
+tasks.configureEach {
+    if (name == "check" || name == "publish") dependsOn(devviewPlugin.task(":$name"))
+}
+
 subprojects {
     pluginManager.withPlugin("org.jetbrains.dokka") {
         the<org.jetbrains.dokka.gradle.DokkaExtension>().apply {

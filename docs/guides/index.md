@@ -20,6 +20,10 @@ Understanding DevView's type-safe navigation system.
 ### [Theming](theming.md)
 Customizing the appearance of DevView and your modules.
 
+### [Release Builds](release-builds.md)
+Keep DevView out of production: the runtime gate, the `-noop` artifacts, the Gradle plugin and
+debug-only mock files.
+
 ### [Best Practices](best-practices.md)
 Recommended patterns and practices for using DevView effectively.
 

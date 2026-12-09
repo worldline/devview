@@ -1,0 +1,204 @@
+// Klib ABI Dump
+// Targets: [iosArm64, iosSimulatorArm64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <devview-root:devview-consolelogger>
+final enum class com.worldline.devview.consolelogger.model/LogLevel : kotlin/Enum<com.worldline.devview.consolelogger.model/LogLevel> { // com.worldline.devview.consolelogger.model/LogLevel|null[0]
+    enum entry ASSERT // com.worldline.devview.consolelogger.model/LogLevel.ASSERT|null[0]
+    enum entry DEBUG // com.worldline.devview.consolelogger.model/LogLevel.DEBUG|null[0]
+    enum entry ERROR // com.worldline.devview.consolelogger.model/LogLevel.ERROR|null[0]
+    enum entry INFO // com.worldline.devview.consolelogger.model/LogLevel.INFO|null[0]
+    enum entry UNKNOWN // com.worldline.devview.consolelogger.model/LogLevel.UNKNOWN|null[0]
+    enum entry VERBOSE // com.worldline.devview.consolelogger.model/LogLevel.VERBOSE|null[0]
+    enum entry WARNING // com.worldline.devview.consolelogger.model/LogLevel.WARNING|null[0]
+
+    final val entries // com.worldline.devview.consolelogger.model/LogLevel.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<com.worldline.devview.consolelogger.model/LogLevel> // com.worldline.devview.consolelogger.model/LogLevel.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): com.worldline.devview.consolelogger.model/LogLevel // com.worldline.devview.consolelogger.model/LogLevel.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<com.worldline.devview.consolelogger.model/LogLevel> // com.worldline.devview.consolelogger.model/LogLevel.values|values#static(){}[0]
+}
+
+sealed interface com.worldline.devview.consolelogger/ConsoleDestination : androidx.navigation3.runtime/NavKey { // com.worldline.devview.consolelogger/ConsoleDestination|null[0]
+    final object Main : com.worldline.devview.consolelogger/ConsoleDestination, kotlinx.serialization.internal/SerializerFactory { // com.worldline.devview.consolelogger/ConsoleDestination.Main|null[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // com.worldline.devview.consolelogger/ConsoleDestination.Main.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // com.worldline.devview.consolelogger/ConsoleDestination.Main.hashCode|hashCode(){}[0]
+        final fun serializer(): kotlinx.serialization/KSerializer<com.worldline.devview.consolelogger/ConsoleDestination.Main> // com.worldline.devview.consolelogger/ConsoleDestination.Main.serializer|serializer(){}[0]
+        final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // com.worldline.devview.consolelogger/ConsoleDestination.Main.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+        final fun toString(): kotlin/String // com.worldline.devview.consolelogger/ConsoleDestination.Main.toString|toString(){}[0]
+    }
+}
+
+final class com.worldline.devview.consolelogger.model/ConsoleLog { // com.worldline.devview.consolelogger.model/ConsoleLog|null[0]
+    constructor <init>(com.worldline.devview.consolelogger.model/LogLevel, kotlin/String, kotlin/String, kotlin/Long) // com.worldline.devview.consolelogger.model/ConsoleLog.<init>|<init>(com.worldline.devview.consolelogger.model.LogLevel;kotlin.String;kotlin.String;kotlin.Long){}[0]
+
+    final val level // com.worldline.devview.consolelogger.model/ConsoleLog.level|{}level[0]
+        final fun <get-level>(): com.worldline.devview.consolelogger.model/LogLevel // com.worldline.devview.consolelogger.model/ConsoleLog.level.<get-level>|<get-level>(){}[0]
+    final val message // com.worldline.devview.consolelogger.model/ConsoleLog.message|{}message[0]
+        final fun <get-message>(): kotlin/String // com.worldline.devview.consolelogger.model/ConsoleLog.message.<get-message>|<get-message>(){}[0]
+    final val tag // com.worldline.devview.consolelogger.model/ConsoleLog.tag|{}tag[0]
+        final fun <get-tag>(): kotlin/String // com.worldline.devview.consolelogger.model/ConsoleLog.tag.<get-tag>|<get-tag>(){}[0]
+    final val timestamp // com.worldline.devview.consolelogger.model/ConsoleLog.timestamp|{}timestamp[0]
+        final fun <get-timestamp>(): kotlin/Long // com.worldline.devview.consolelogger.model/ConsoleLog.timestamp.<get-timestamp>|<get-timestamp>(){}[0]
+
+    final fun component1(): com.worldline.devview.consolelogger.model/LogLevel // com.worldline.devview.consolelogger.model/ConsoleLog.component1|component1(){}[0]
+    final fun component2(): kotlin/String // com.worldline.devview.consolelogger.model/ConsoleLog.component2|component2(){}[0]
+    final fun component3(): kotlin/String // com.worldline.devview.consolelogger.model/ConsoleLog.component3|component3(){}[0]
+    final fun component4(): kotlin/Long // com.worldline.devview.consolelogger.model/ConsoleLog.component4|component4(){}[0]
+    final fun copy(com.worldline.devview.consolelogger.model/LogLevel = ..., kotlin/String = ..., kotlin/String = ..., kotlin/Long = ...): com.worldline.devview.consolelogger.model/ConsoleLog // com.worldline.devview.consolelogger.model/ConsoleLog.copy|copy(com.worldline.devview.consolelogger.model.LogLevel;kotlin.String;kotlin.String;kotlin.Long){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.worldline.devview.consolelogger.model/ConsoleLog.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // com.worldline.devview.consolelogger.model/ConsoleLog.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // com.worldline.devview.consolelogger.model/ConsoleLog.toString|toString(){}[0]
+}
+
+final class com.worldline.devview.consolelogger.theme/LogColorScheme { // com.worldline.devview.consolelogger.theme/LogColorScheme|null[0]
+    constructor <init>(com.worldline.devview.consolelogger.theme/LogLevelColors, com.worldline.devview.consolelogger.theme/LogLevelColors, com.worldline.devview.consolelogger.theme/LogLevelColors, com.worldline.devview.consolelogger.theme/LogLevelColors, com.worldline.devview.consolelogger.theme/LogLevelColors, com.worldline.devview.consolelogger.theme/LogLevelColors, com.worldline.devview.consolelogger.theme/LogLevelColors) // com.worldline.devview.consolelogger.theme/LogColorScheme.<init>|<init>(com.worldline.devview.consolelogger.theme.LogLevelColors;com.worldline.devview.consolelogger.theme.LogLevelColors;com.worldline.devview.consolelogger.theme.LogLevelColors;com.worldline.devview.consolelogger.theme.LogLevelColors;com.worldline.devview.consolelogger.theme.LogLevelColors;com.worldline.devview.consolelogger.theme.LogLevelColors;com.worldline.devview.consolelogger.theme.LogLevelColors){}[0]
+
+    final val assert // com.worldline.devview.consolelogger.theme/LogColorScheme.assert|{}assert[0]
+        final fun <get-assert>(): com.worldline.devview.consolelogger.theme/LogLevelColors // com.worldline.devview.consolelogger.theme/LogColorScheme.assert.<get-assert>|<get-assert>(){}[0]
+    final val debug // com.worldline.devview.consolelogger.theme/LogColorScheme.debug|{}debug[0]
+        final fun <get-debug>(): com.worldline.devview.consolelogger.theme/LogLevelColors // com.worldline.devview.consolelogger.theme/LogColorScheme.debug.<get-debug>|<get-debug>(){}[0]
+    final val error // com.worldline.devview.consolelogger.theme/LogColorScheme.error|{}error[0]
+        final fun <get-error>(): com.worldline.devview.consolelogger.theme/LogLevelColors // com.worldline.devview.consolelogger.theme/LogColorScheme.error.<get-error>|<get-error>(){}[0]
+    final val info // com.worldline.devview.consolelogger.theme/LogColorScheme.info|{}info[0]
+        final fun <get-info>(): com.worldline.devview.consolelogger.theme/LogLevelColors // com.worldline.devview.consolelogger.theme/LogColorScheme.info.<get-info>|<get-info>(){}[0]
+    final val unknown // com.worldline.devview.consolelogger.theme/LogColorScheme.unknown|{}unknown[0]
+        final fun <get-unknown>(): com.worldline.devview.consolelogger.theme/LogLevelColors // com.worldline.devview.consolelogger.theme/LogColorScheme.unknown.<get-unknown>|<get-unknown>(){}[0]
+    final val verbose // com.worldline.devview.consolelogger.theme/LogColorScheme.verbose|{}verbose[0]
+        final fun <get-verbose>(): com.worldline.devview.consolelogger.theme/LogLevelColors // com.worldline.devview.consolelogger.theme/LogColorScheme.verbose.<get-verbose>|<get-verbose>(){}[0]
+    final val warning // com.worldline.devview.consolelogger.theme/LogColorScheme.warning|{}warning[0]
+        final fun <get-warning>(): com.worldline.devview.consolelogger.theme/LogLevelColors // com.worldline.devview.consolelogger.theme/LogColorScheme.warning.<get-warning>|<get-warning>(){}[0]
+
+    final fun component1(): com.worldline.devview.consolelogger.theme/LogLevelColors // com.worldline.devview.consolelogger.theme/LogColorScheme.component1|component1(){}[0]
+    final fun component2(): com.worldline.devview.consolelogger.theme/LogLevelColors // com.worldline.devview.consolelogger.theme/LogColorScheme.component2|component2(){}[0]
+    final fun component3(): com.worldline.devview.consolelogger.theme/LogLevelColors // com.worldline.devview.consolelogger.theme/LogColorScheme.component3|component3(){}[0]
+    final fun component4(): com.worldline.devview.consolelogger.theme/LogLevelColors // com.worldline.devview.consolelogger.theme/LogColorScheme.component4|component4(){}[0]
+    final fun component5(): com.worldline.devview.consolelogger.theme/LogLevelColors // com.worldline.devview.consolelogger.theme/LogColorScheme.component5|component5(){}[0]
+    final fun component6(): com.worldline.devview.consolelogger.theme/LogLevelColors // com.worldline.devview.consolelogger.theme/LogColorScheme.component6|component6(){}[0]
+    final fun component7(): com.worldline.devview.consolelogger.theme/LogLevelColors // com.worldline.devview.consolelogger.theme/LogColorScheme.component7|component7(){}[0]
+    final fun copy(com.worldline.devview.consolelogger.theme/LogLevelColors = ..., com.worldline.devview.consolelogger.theme/LogLevelColors = ..., com.worldline.devview.consolelogger.theme/LogLevelColors = ..., com.worldline.devview.consolelogger.theme/LogLevelColors = ..., com.worldline.devview.consolelogger.theme/LogLevelColors = ..., com.worldline.devview.consolelogger.theme/LogLevelColors = ..., com.worldline.devview.consolelogger.theme/LogLevelColors = ...): com.worldline.devview.consolelogger.theme/LogColorScheme // com.worldline.devview.consolelogger.theme/LogColorScheme.copy|copy(com.worldline.devview.consolelogger.theme.LogLevelColors;com.worldline.devview.consolelogger.theme.LogLevelColors;com.worldline.devview.consolelogger.theme.LogLevelColors;com.worldline.devview.consolelogger.theme.LogLevelColors;com.worldline.devview.consolelogger.theme.LogLevelColors;com.worldline.devview.consolelogger.theme.LogLevelColors;com.worldline.devview.consolelogger.theme.LogLevelColors){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.worldline.devview.consolelogger.theme/LogColorScheme.equals|equals(kotlin.Any?){}[0]
+    final fun get(com.worldline.devview.consolelogger.model/LogLevel): com.worldline.devview.consolelogger.theme/LogLevelColors // com.worldline.devview.consolelogger.theme/LogColorScheme.get|get(com.worldline.devview.consolelogger.model.LogLevel){}[0]
+    final fun hashCode(): kotlin/Int // com.worldline.devview.consolelogger.theme/LogColorScheme.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // com.worldline.devview.consolelogger.theme/LogColorScheme.toString|toString(){}[0]
+
+    final object Companion { // com.worldline.devview.consolelogger.theme/LogColorScheme.Companion|null[0]
+        final val Dark // com.worldline.devview.consolelogger.theme/LogColorScheme.Companion.Dark|{}Dark[0]
+            final fun <get-Dark>(): com.worldline.devview.consolelogger.theme/LogColorScheme // com.worldline.devview.consolelogger.theme/LogColorScheme.Companion.Dark.<get-Dark>|<get-Dark>(){}[0]
+        final val Light // com.worldline.devview.consolelogger.theme/LogColorScheme.Companion.Light|{}Light[0]
+            final fun <get-Light>(): com.worldline.devview.consolelogger.theme/LogColorScheme // com.worldline.devview.consolelogger.theme/LogColorScheme.Companion.Light.<get-Light>|<get-Light>(){}[0]
+    }
+}
+
+final class com.worldline.devview.consolelogger.theme/LogLevelColors { // com.worldline.devview.consolelogger.theme/LogLevelColors|null[0]
+    constructor <init>(androidx.compose.ui.graphics/Color, androidx.compose.ui.graphics/Color, androidx.compose.ui.graphics/Color, androidx.compose.ui.graphics/Color) // com.worldline.devview.consolelogger.theme/LogLevelColors.<init>|<init>(androidx.compose.ui.graphics.Color;androidx.compose.ui.graphics.Color;androidx.compose.ui.graphics.Color;androidx.compose.ui.graphics.Color){}[0]
+
+    final val label // com.worldline.devview.consolelogger.theme/LogLevelColors.label|{}label[0]
+        final fun <get-label>(): androidx.compose.ui.graphics/Color // com.worldline.devview.consolelogger.theme/LogLevelColors.label.<get-label>|<get-label>(){}[0]
+    final val selectedContainer // com.worldline.devview.consolelogger.theme/LogLevelColors.selectedContainer|{}selectedContainer[0]
+        final fun <get-selectedContainer>(): androidx.compose.ui.graphics/Color // com.worldline.devview.consolelogger.theme/LogLevelColors.selectedContainer.<get-selectedContainer>|<get-selectedContainer>(){}[0]
+    final val selectedContent // com.worldline.devview.consolelogger.theme/LogLevelColors.selectedContent|{}selectedContent[0]
+        final fun <get-selectedContent>(): androidx.compose.ui.graphics/Color // com.worldline.devview.consolelogger.theme/LogLevelColors.selectedContent.<get-selectedContent>|<get-selectedContent>(){}[0]
+    final val unselectedContent // com.worldline.devview.consolelogger.theme/LogLevelColors.unselectedContent|{}unselectedContent[0]
+        final fun <get-unselectedContent>(): androidx.compose.ui.graphics/Color // com.worldline.devview.consolelogger.theme/LogLevelColors.unselectedContent.<get-unselectedContent>|<get-unselectedContent>(){}[0]
+
+    final fun component1(): androidx.compose.ui.graphics/Color // com.worldline.devview.consolelogger.theme/LogLevelColors.component1|component1(){}[0]
+    final fun component2(): androidx.compose.ui.graphics/Color // com.worldline.devview.consolelogger.theme/LogLevelColors.component2|component2(){}[0]
+    final fun component3(): androidx.compose.ui.graphics/Color // com.worldline.devview.consolelogger.theme/LogLevelColors.component3|component3(){}[0]
+    final fun component4(): androidx.compose.ui.graphics/Color // com.worldline.devview.consolelogger.theme/LogLevelColors.component4|component4(){}[0]
+    final fun copy(androidx.compose.ui.graphics/Color = ..., androidx.compose.ui.graphics/Color = ..., androidx.compose.ui.graphics/Color = ..., androidx.compose.ui.graphics/Color = ...): com.worldline.devview.consolelogger.theme/LogLevelColors // com.worldline.devview.consolelogger.theme/LogLevelColors.copy|copy(androidx.compose.ui.graphics.Color;androidx.compose.ui.graphics.Color;androidx.compose.ui.graphics.Color;androidx.compose.ui.graphics.Color){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.worldline.devview.consolelogger.theme/LogLevelColors.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // com.worldline.devview.consolelogger.theme/LogLevelColors.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // com.worldline.devview.consolelogger.theme/LogLevelColors.toString|toString(){}[0]
+}
+
+final class com.worldline.devview.consolelogger/Console : com.worldline.devview.core/Module, com.worldline.devview.utils/RequiresDataStore { // com.worldline.devview.consolelogger/Console|null[0]
+    constructor <init>(kotlin/Int = ..., kotlin/Boolean = ..., kotlin.collections/List<kotlin/String> = ...) // com.worldline.devview.consolelogger/Console.<init>|<init>(kotlin.Int;kotlin.Boolean;kotlin.collections.List<kotlin.String>){}[0]
+
+    final val captureNativeConsole // com.worldline.devview.consolelogger/Console.captureNativeConsole|{}captureNativeConsole[0]
+        final fun <get-captureNativeConsole>(): kotlin/Boolean // com.worldline.devview.consolelogger/Console.captureNativeConsole.<get-captureNativeConsole>|<get-captureNativeConsole>(){}[0]
+    final val dataStoreDelegate // com.worldline.devview.consolelogger/Console.dataStoreDelegate|{}dataStoreDelegate[0]
+        final fun <get-dataStoreDelegate>(): com.worldline.devview.utils/DataStoreDelegate // com.worldline.devview.consolelogger/Console.dataStoreDelegate.<get-dataStoreDelegate>|<get-dataStoreDelegate>(){}[0]
+    final val dataStoreName // com.worldline.devview.consolelogger/Console.dataStoreName|{}dataStoreName[0]
+        final fun <get-dataStoreName>(): kotlin/String // com.worldline.devview.consolelogger/Console.dataStoreName.<get-dataStoreName>|<get-dataStoreName>(){}[0]
+    final val defaultExcludedPatterns // com.worldline.devview.consolelogger/Console.defaultExcludedPatterns|{}defaultExcludedPatterns[0]
+        final fun <get-defaultExcludedPatterns>(): kotlin.collections/List<kotlin/String> // com.worldline.devview.consolelogger/Console.defaultExcludedPatterns.<get-defaultExcludedPatterns>|<get-defaultExcludedPatterns>(){}[0]
+    final val destinations // com.worldline.devview.consolelogger/Console.destinations|{}destinations[0]
+        final fun <get-destinations>(): kotlinx.collections.immutable/PersistentMap<kotlin.reflect/KClass<out androidx.navigation3.runtime/NavKey>, com.worldline.devview.core/DestinationMetadata> // com.worldline.devview.consolelogger/Console.destinations.<get-destinations>|<get-destinations>(){}[0]
+    final val entryDestination // com.worldline.devview.consolelogger/Console.entryDestination|{}entryDestination[0]
+        final fun <get-entryDestination>(): androidx.navigation3.runtime/NavKey // com.worldline.devview.consolelogger/Console.entryDestination.<get-entryDestination>|<get-entryDestination>(){}[0]
+    final val icon // com.worldline.devview.consolelogger/Console.icon|{}icon[0]
+        final fun <get-icon>(): androidx.compose.ui.graphics.vector/ImageVector // com.worldline.devview.consolelogger/Console.icon.<get-icon>|<get-icon>(){}[0]
+    final val maxEntries // com.worldline.devview.consolelogger/Console.maxEntries|{}maxEntries[0]
+        final fun <get-maxEntries>(): kotlin/Int // com.worldline.devview.consolelogger/Console.maxEntries.<get-maxEntries>|<get-maxEntries>(){}[0]
+    final val moduleName // com.worldline.devview.consolelogger/Console.moduleName|{}moduleName[0]
+        final fun <get-moduleName>(): kotlin/String // com.worldline.devview.consolelogger/Console.moduleName.<get-moduleName>|<get-moduleName>(){}[0]
+    final val registerSerializers // com.worldline.devview.consolelogger/Console.registerSerializers|{}registerSerializers[0]
+        final fun <get-registerSerializers>(): kotlin/Function1<kotlinx.serialization.modules/PolymorphicModuleBuilder<androidx.navigation3.runtime/NavKey>, kotlin/Unit> // com.worldline.devview.consolelogger/Console.registerSerializers.<get-registerSerializers>|<get-registerSerializers>(){}[0]
+    final val section // com.worldline.devview.consolelogger/Console.section|{}section[0]
+        final fun <get-section>(): com.worldline.devview.core/Section // com.worldline.devview.consolelogger/Console.section.<get-section>|<get-section>(){}[0]
+    final val subtitle // com.worldline.devview.consolelogger/Console.subtitle|{}subtitle[0]
+        final fun <get-subtitle>(): kotlin/String // com.worldline.devview.consolelogger/Console.subtitle.<get-subtitle>|<get-subtitle>(){}[0]
+
+    final fun (androidx.navigation3.runtime/EntryProviderScope<androidx.navigation3.runtime/NavKey>).registerContent(kotlin/Function0<kotlin/Unit>, kotlin/Function1<androidx.navigation3.runtime/NavKey, kotlin/Unit>, androidx.compose.ui.unit/Dp) // com.worldline.devview.consolelogger/Console.registerContent|registerContent@androidx.navigation3.runtime.EntryProviderScope<androidx.navigation3.runtime.NavKey>(kotlin.Function0<kotlin.Unit>;kotlin.Function1<androidx.navigation3.runtime.NavKey,kotlin.Unit>;androidx.compose.ui.unit.Dp){}[0]
+    final fun initModule(androidx.compose.runtime/Composer?, kotlin/Int) // com.worldline.devview.consolelogger/Console.initModule|initModule(androidx.compose.runtime.Composer?;kotlin.Int){}[0]
+
+    final object Companion { // com.worldline.devview.consolelogger/Console.Companion|null[0]
+        final val DEFAULT_EXCLUDED_PATTERNS // com.worldline.devview.consolelogger/Console.Companion.DEFAULT_EXCLUDED_PATTERNS|{}DEFAULT_EXCLUDED_PATTERNS[0]
+            final fun <get-DEFAULT_EXCLUDED_PATTERNS>(): kotlin.collections/List<kotlin/String> // com.worldline.devview.consolelogger/Console.Companion.DEFAULT_EXCLUDED_PATTERNS.<get-DEFAULT_EXCLUDED_PATTERNS>|<get-DEFAULT_EXCLUDED_PATTERNS>(){}[0]
+    }
+}
+
+final object com.worldline.devview.consolelogger/ConsoleLogger { // com.worldline.devview.consolelogger/ConsoleLogger|null[0]
+    final val hasLogs // com.worldline.devview.consolelogger/ConsoleLogger.hasLogs|{}hasLogs[0]
+        final fun <get-hasLogs>(): kotlin/Boolean // com.worldline.devview.consolelogger/ConsoleLogger.hasLogs.<get-hasLogs>|<get-hasLogs>(){}[0]
+    final val logs // com.worldline.devview.consolelogger/ConsoleLogger.logs|{}logs[0]
+        final fun <get-logs>(): kotlin.collections/List<com.worldline.devview.consolelogger.model/ConsoleLog> // com.worldline.devview.consolelogger/ConsoleLogger.logs.<get-logs>|<get-logs>(){}[0]
+
+    final fun log(com.worldline.devview.consolelogger.model/ConsoleLog) // com.worldline.devview.consolelogger/ConsoleLogger.log|log(com.worldline.devview.consolelogger.model.ConsoleLog){}[0]
+}
+
+final object com.worldline.devview.consolelogger/DevViewLogWriter : co.touchlab.kermit/LogWriter { // com.worldline.devview.consolelogger/DevViewLogWriter|null[0]
+    final fun log(co.touchlab.kermit/Severity, kotlin/String, kotlin/String, kotlin/Throwable?) // com.worldline.devview.consolelogger/DevViewLogWriter.log|log(co.touchlab.kermit.Severity;kotlin.String;kotlin.String;kotlin.Throwable?){}[0]
+}
+
+final val com.worldline.devview.consolelogger.model/com_worldline_devview_consolelogger_model_ConsoleLog$stableprop // com.worldline.devview.consolelogger.model/com_worldline_devview_consolelogger_model_ConsoleLog$stableprop|#static{}com_worldline_devview_consolelogger_model_ConsoleLog$stableprop[0]
+final val com.worldline.devview.consolelogger.theme/LocalLogColorScheme // com.worldline.devview.consolelogger.theme/LocalLogColorScheme|{}LocalLogColorScheme[0]
+    final fun <get-LocalLogColorScheme>(): androidx.compose.runtime/ProvidableCompositionLocal<com.worldline.devview.consolelogger.theme/LogColorScheme?> // com.worldline.devview.consolelogger.theme/LocalLogColorScheme.<get-LocalLogColorScheme>|<get-LocalLogColorScheme>(){}[0]
+final val com.worldline.devview.consolelogger.theme/com_worldline_devview_consolelogger_theme_LogColorScheme$stableprop // com.worldline.devview.consolelogger.theme/com_worldline_devview_consolelogger_theme_LogColorScheme$stableprop|#static{}com_worldline_devview_consolelogger_theme_LogColorScheme$stableprop[0]
+final val com.worldline.devview.consolelogger.theme/com_worldline_devview_consolelogger_theme_LogLevelColors$stableprop // com.worldline.devview.consolelogger.theme/com_worldline_devview_consolelogger_theme_LogLevelColors$stableprop|#static{}com_worldline_devview_consolelogger_theme_LogLevelColors$stableprop[0]
+final val com.worldline.devview.consolelogger/com_worldline_devview_consolelogger_Console$stableprop // com.worldline.devview.consolelogger/com_worldline_devview_consolelogger_Console$stableprop|#static{}com_worldline_devview_consolelogger_Console$stableprop[0]
+final val com.worldline.devview.consolelogger/com_worldline_devview_consolelogger_ConsoleDestination_Main$stableprop // com.worldline.devview.consolelogger/com_worldline_devview_consolelogger_ConsoleDestination_Main$stableprop|#static{}com_worldline_devview_consolelogger_ConsoleDestination_Main$stableprop[0]
+final val com.worldline.devview.consolelogger/com_worldline_devview_consolelogger_ConsoleLogger$stableprop // com.worldline.devview.consolelogger/com_worldline_devview_consolelogger_ConsoleLogger$stableprop|#static{}com_worldline_devview_consolelogger_ConsoleLogger$stableprop[0]
+final val com.worldline.devview.consolelogger/com_worldline_devview_consolelogger_ConsoleNoiseChange_Add$stableprop // com.worldline.devview.consolelogger/com_worldline_devview_consolelogger_ConsoleNoiseChange_Add$stableprop|#static{}com_worldline_devview_consolelogger_ConsoleNoiseChange_Add$stableprop[0]
+final val com.worldline.devview.consolelogger/com_worldline_devview_consolelogger_ConsoleNoiseChange_DisableAll$stableprop // com.worldline.devview.consolelogger/com_worldline_devview_consolelogger_ConsoleNoiseChange_DisableAll$stableprop|#static{}com_worldline_devview_consolelogger_ConsoleNoiseChange_DisableAll$stableprop[0]
+final val com.worldline.devview.consolelogger/com_worldline_devview_consolelogger_ConsoleNoiseChange_Enable$stableprop // com.worldline.devview.consolelogger/com_worldline_devview_consolelogger_ConsoleNoiseChange_Enable$stableprop|#static{}com_worldline_devview_consolelogger_ConsoleNoiseChange_Enable$stableprop[0]
+final val com.worldline.devview.consolelogger/com_worldline_devview_consolelogger_ConsoleNoiseChange_Remove$stableprop // com.worldline.devview.consolelogger/com_worldline_devview_consolelogger_ConsoleNoiseChange_Remove$stableprop|#static{}com_worldline_devview_consolelogger_ConsoleNoiseChange_Remove$stableprop[0]
+final val com.worldline.devview.consolelogger/com_worldline_devview_consolelogger_ConsoleNoiseChange_Reset$stableprop // com.worldline.devview.consolelogger/com_worldline_devview_consolelogger_ConsoleNoiseChange_Reset$stableprop|#static{}com_worldline_devview_consolelogger_ConsoleNoiseChange_Reset$stableprop[0]
+final val com.worldline.devview.consolelogger/com_worldline_devview_consolelogger_DevViewLogWriter$stableprop // com.worldline.devview.consolelogger/com_worldline_devview_consolelogger_DevViewLogWriter$stableprop|#static{}com_worldline_devview_consolelogger_DevViewLogWriter$stableprop[0]
+final val devview_root.devview_consolelogger.generated.resources/devview_root_devview_consolelogger_generated_resources_Res_array$stableprop // devview_root.devview_consolelogger.generated.resources/devview_root_devview_consolelogger_generated_resources_Res_array$stableprop|#static{}devview_root_devview_consolelogger_generated_resources_Res_array$stableprop[0]
+final val devview_root.devview_consolelogger.generated.resources/devview_root_devview_consolelogger_generated_resources_Res_drawable$stableprop // devview_root.devview_consolelogger.generated.resources/devview_root_devview_consolelogger_generated_resources_Res_drawable$stableprop|#static{}devview_root_devview_consolelogger_generated_resources_Res_drawable$stableprop[0]
+final val devview_root.devview_consolelogger.generated.resources/devview_root_devview_consolelogger_generated_resources_Res_font$stableprop // devview_root.devview_consolelogger.generated.resources/devview_root_devview_consolelogger_generated_resources_Res_font$stableprop|#static{}devview_root_devview_consolelogger_generated_resources_Res_font$stableprop[0]
+final val devview_root.devview_consolelogger.generated.resources/devview_root_devview_consolelogger_generated_resources_Res_plurals$stableprop // devview_root.devview_consolelogger.generated.resources/devview_root_devview_consolelogger_generated_resources_Res_plurals$stableprop|#static{}devview_root_devview_consolelogger_generated_resources_Res_plurals$stableprop[0]
+final val devview_root.devview_consolelogger.generated.resources/devview_root_devview_consolelogger_generated_resources_Res_string$stableprop // devview_root.devview_consolelogger.generated.resources/devview_root_devview_consolelogger_generated_resources_Res_string$stableprop|#static{}devview_root_devview_consolelogger_generated_resources_Res_string$stableprop[0]
+
+final fun com.worldline.devview.consolelogger.model/com_worldline_devview_consolelogger_model_ConsoleLog$stableprop_getter(): kotlin/Int // com.worldline.devview.consolelogger.model/com_worldline_devview_consolelogger_model_ConsoleLog$stableprop_getter|com_worldline_devview_consolelogger_model_ConsoleLog$stableprop_getter(){}[0]
+final fun com.worldline.devview.consolelogger.theme/com_worldline_devview_consolelogger_theme_LogColorScheme$stableprop_getter(): kotlin/Int // com.worldline.devview.consolelogger.theme/com_worldline_devview_consolelogger_theme_LogColorScheme$stableprop_getter|com_worldline_devview_consolelogger_theme_LogColorScheme$stableprop_getter(){}[0]
+final fun com.worldline.devview.consolelogger.theme/com_worldline_devview_consolelogger_theme_LogLevelColors$stableprop_getter(): kotlin/Int // com.worldline.devview.consolelogger.theme/com_worldline_devview_consolelogger_theme_LogLevelColors$stableprop_getter|com_worldline_devview_consolelogger_theme_LogLevelColors$stableprop_getter(){}[0]
+final fun com.worldline.devview.consolelogger/com_worldline_devview_consolelogger_Console$stableprop_getter(): kotlin/Int // com.worldline.devview.consolelogger/com_worldline_devview_consolelogger_Console$stableprop_getter|com_worldline_devview_consolelogger_Console$stableprop_getter(){}[0]
+final fun com.worldline.devview.consolelogger/com_worldline_devview_consolelogger_ConsoleDestination_Main$stableprop_getter(): kotlin/Int // com.worldline.devview.consolelogger/com_worldline_devview_consolelogger_ConsoleDestination_Main$stableprop_getter|com_worldline_devview_consolelogger_ConsoleDestination_Main$stableprop_getter(){}[0]
+final fun com.worldline.devview.consolelogger/com_worldline_devview_consolelogger_ConsoleLogger$stableprop_getter(): kotlin/Int // com.worldline.devview.consolelogger/com_worldline_devview_consolelogger_ConsoleLogger$stableprop_getter|com_worldline_devview_consolelogger_ConsoleLogger$stableprop_getter(){}[0]
+final fun com.worldline.devview.consolelogger/com_worldline_devview_consolelogger_ConsoleNoiseChange_Add$stableprop_getter(): kotlin/Int // com.worldline.devview.consolelogger/com_worldline_devview_consolelogger_ConsoleNoiseChange_Add$stableprop_getter|com_worldline_devview_consolelogger_ConsoleNoiseChange_Add$stableprop_getter(){}[0]
+final fun com.worldline.devview.consolelogger/com_worldline_devview_consolelogger_ConsoleNoiseChange_DisableAll$stableprop_getter(): kotlin/Int // com.worldline.devview.consolelogger/com_worldline_devview_consolelogger_ConsoleNoiseChange_DisableAll$stableprop_getter|com_worldline_devview_consolelogger_ConsoleNoiseChange_DisableAll$stableprop_getter(){}[0]
+final fun com.worldline.devview.consolelogger/com_worldline_devview_consolelogger_ConsoleNoiseChange_Enable$stableprop_getter(): kotlin/Int // com.worldline.devview.consolelogger/com_worldline_devview_consolelogger_ConsoleNoiseChange_Enable$stableprop_getter|com_worldline_devview_consolelogger_ConsoleNoiseChange_Enable$stableprop_getter(){}[0]
+final fun com.worldline.devview.consolelogger/com_worldline_devview_consolelogger_ConsoleNoiseChange_Remove$stableprop_getter(): kotlin/Int // com.worldline.devview.consolelogger/com_worldline_devview_consolelogger_ConsoleNoiseChange_Remove$stableprop_getter|com_worldline_devview_consolelogger_ConsoleNoiseChange_Remove$stableprop_getter(){}[0]
+final fun com.worldline.devview.consolelogger/com_worldline_devview_consolelogger_ConsoleNoiseChange_Reset$stableprop_getter(): kotlin/Int // com.worldline.devview.consolelogger/com_worldline_devview_consolelogger_ConsoleNoiseChange_Reset$stableprop_getter|com_worldline_devview_consolelogger_ConsoleNoiseChange_Reset$stableprop_getter(){}[0]
+final fun com.worldline.devview.consolelogger/com_worldline_devview_consolelogger_DevViewLogWriter$stableprop_getter(): kotlin/Int // com.worldline.devview.consolelogger/com_worldline_devview_consolelogger_DevViewLogWriter$stableprop_getter|com_worldline_devview_consolelogger_DevViewLogWriter$stableprop_getter(){}[0]
+final fun devview_root.devview_consolelogger.generated.resources/devview_root_devview_consolelogger_generated_resources_Res_array$stableprop_getter(): kotlin/Int // devview_root.devview_consolelogger.generated.resources/devview_root_devview_consolelogger_generated_resources_Res_array$stableprop_getter|devview_root_devview_consolelogger_generated_resources_Res_array$stableprop_getter(){}[0]
+final fun devview_root.devview_consolelogger.generated.resources/devview_root_devview_consolelogger_generated_resources_Res_drawable$stableprop_getter(): kotlin/Int // devview_root.devview_consolelogger.generated.resources/devview_root_devview_consolelogger_generated_resources_Res_drawable$stableprop_getter|devview_root_devview_consolelogger_generated_resources_Res_drawable$stableprop_getter(){}[0]
+final fun devview_root.devview_consolelogger.generated.resources/devview_root_devview_consolelogger_generated_resources_Res_font$stableprop_getter(): kotlin/Int // devview_root.devview_consolelogger.generated.resources/devview_root_devview_consolelogger_generated_resources_Res_font$stableprop_getter|devview_root_devview_consolelogger_generated_resources_Res_font$stableprop_getter(){}[0]
+final fun devview_root.devview_consolelogger.generated.resources/devview_root_devview_consolelogger_generated_resources_Res_plurals$stableprop_getter(): kotlin/Int // devview_root.devview_consolelogger.generated.resources/devview_root_devview_consolelogger_generated_resources_Res_plurals$stableprop_getter|devview_root_devview_consolelogger_generated_resources_Res_plurals$stableprop_getter(){}[0]
+final fun devview_root.devview_consolelogger.generated.resources/devview_root_devview_consolelogger_generated_resources_Res_string$stableprop_getter(): kotlin/Int // devview_root.devview_consolelogger.generated.resources/devview_root_devview_consolelogger_generated_resources_Res_string$stableprop_getter|devview_root_devview_consolelogger_generated_resources_Res_string$stableprop_getter(){}[0]

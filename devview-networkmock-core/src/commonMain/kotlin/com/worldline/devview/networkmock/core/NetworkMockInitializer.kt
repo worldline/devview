@@ -48,8 +48,8 @@ public object NetworkMockInitializer {
      * independent and testable in isolation.
      *
      * @param dataStore The initialised [DataStore] instance from [NetworkMockDataStoreDelegate]
-     * @param specPaths Paths to the OpenAPI spec files relative to composeResources, one per
-     * API group (e.g. `listOf("files/networkmocks/specs/my-backend.json")`)
+     * @param specPaths Paths to the OpenAPI spec files relative to the resource loader's root, one per
+     * API group (e.g. `listOf("specs/my-backend.json")`)
      * @param resourceLoader [NetworkMockResourceLoader] provided by the integrator
      */
     @Suppress("ComposableNaming")

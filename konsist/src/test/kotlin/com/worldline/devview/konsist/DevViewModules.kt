@@ -6,6 +6,7 @@ internal const val DEVVIEW_BASE_MODULE = "devview"
 internal const val DEVVIEW_UTILS_MODULE = "devview-utils"
 internal const val DEVVIEW_TEST_MODULE = "devview-test"
 internal const val DEVVIEW_MODULE_PREFIX = "devview-"
+internal const val NOOP_SUFFIX = "-noop"
 internal const val CORE_IDENTIFIER = "core"
 internal const val BASE_PACKAGE = "com.worldline.devview"
 internal const val UTILS_PACKAGE = "com.worldline.devview.utils"
@@ -35,7 +36,8 @@ internal fun featureNameOf(moduleName: String): String? {
 
 /**
  * Returns all devview feature module names discovered from the project scope,
- * excluding reserved utility modules (e.g. `devview-utils`, `devview-test`).
+ * excluding reserved utility modules (e.g. `devview-utils`, `devview-test`) and `-noop`
+ * variants, which share the facade of their base module and are exempt from the `-core` rule.
  */
 internal fun devviewFeatureModuleNames(): List<String> = Konsist
     .scopeFromProject()
@@ -44,7 +46,8 @@ internal fun devviewFeatureModuleNames(): List<String> = Konsist
     .distinct()
     .filter { name ->
         name.startsWith(DEVVIEW_MODULE_PREFIX) &&
-            name !in RESERVED_UTILITY_MODULES
+            name !in RESERVED_UTILITY_MODULES &&
+            !name.endsWith(NOOP_SUFFIX)
     }
 
 /**
@@ -55,6 +58,7 @@ internal fun devviewFeatureModuleNames(): List<String> = Konsist
  *  - `devview-utils`                  → `com.worldline.devview.utils`
  *  - `devview-<feature>`              → `com.worldline.devview.<feature>`
  *  - `devview-<feature>-<identifier>` → `com.worldline.devview.<feature>.<identifier>`
+ *  - `<module>-noop`                  → same prefix as `<module>` (shares its facade sources)
  */
 internal fun expectedPackagePrefixOf(moduleName: String): String =
-    "com.worldline.${moduleName.replace("-", ".")}"
+    "com.worldline.${moduleName.removeSuffix(NOOP_SUFFIX).replace("-", ".")}"

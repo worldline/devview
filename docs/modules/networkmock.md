@@ -29,12 +29,23 @@ Add NetworkMock to your DevView modules list:
 ```kotlin
 val modules = rememberModules {
     module(NetworkMock(
-        resourceLoader = NetworkMockResourceLoader { path -> Res.readBytes(path) },
-        specPaths = listOf("files/networkmocks/specs/my-backend.json")
+        resourceLoader = NetworkMockResourceLoader.bundled(),
+        specPaths = listOf("specs/my-backend.json")
     ))
     // ...other modules...
 }
 ```
+
+## Where the mock files live (debug only)
+`NetworkMockResourceLoader.bundled()` reads spec and response files from platform resources, not Compose Resources, so release builds do not have to carry them:
+
+- **Android**: `src/debug/assets/devview-networkmock/specs/*.json`, with response bodies under `src/debug/assets/devview-networkmock/responses/`. Gradle merges the `debug` source set into debug builds only.
+- **iOS**: a `devview-networkmock/` folder in the app bundle, added as a folder reference or copied by a Run Script build phase that is excluded or removed in the Release configuration.
+- **Why**: a release build must not ship mock specs or canned responses.
+- **Root**: `bundled(root = "devview-networkmock")` is the folder name. `specPaths` (`specs/my-backend.json`) and response `externalValue` / `$ref` paths (`/responses/my-backend/getUser/getUser-200.json`) are resolved against it.
+- **Custom loaders** (`NetworkMockResourceLoader { path -> ... }`) still work for advanced setups, for example reading Compose Resources.
+
+See [Where the mock files live](networkmock-core.md#where-the-mock-files-live-debug-only) for the full layout, the sample app's setup and the custom-loader example.
 
 ## Quick Start
 ### Using the UI

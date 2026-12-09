@@ -195,6 +195,12 @@ No wrapper owner, mirrored strings, or custom text restoration is needed.
 - Captured text is retained in memory and shown in the developer overlay. Do not register
   password or other sensitive inputs unless exposing their contents is acceptable.
 
+## Disabled builds
+
+While `DevViewGate.isEnabled` is `false` (the default in non-debuggable builds, see `DevViewGate.override`),
+`TimeCapsuleEffect` registers nothing and records no history, so it is safe to leave in release code.
+`rememberModules { }` skips its block in that case, so `TimeCapsule` is not registered either.
+
 ## Sample
 
 See `sample/shared/.../CounterScreen.kt` for a runnable end-to-end example. Increment the

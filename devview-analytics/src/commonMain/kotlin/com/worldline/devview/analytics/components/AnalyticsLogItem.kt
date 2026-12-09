@@ -18,6 +18,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.unit.dp
 import com.worldline.devview.analytics.model.AnalyticsLog
+import com.worldline.devview.analytics.model.formattedTimestamp
 import com.worldline.devview.analytics.preview.AnalyticsLogPreviewParameterProvider
 
 /**

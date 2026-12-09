@@ -12,8 +12,8 @@ When `NetworkMock` is registered via `rememberModules`, the plugin resolves its 
 // Register the NetworkMock module in your app
 val modules = rememberModules {
     module(NetworkMock(
-        resourceLoader = NetworkMockResourceLoader { path -> Res.readBytes(path) },
-        specPaths = listOf("files/networkmocks/specs/my-backend.json")
+        resourceLoader = NetworkMockResourceLoader.bundled(),
+        specPaths = listOf("specs/my-backend.json")
     ))
 }
 
@@ -35,6 +35,12 @@ val client = HttpClient(OkHttp) {
     }
 }
 ```
+
+## Disabled builds
+
+While `DevViewGate.isEnabled` is `false` (the default in non-debuggable builds, see `DevViewGate.override`), `install(NetworkMockPlugin)` does nothing: no interceptor is added and no repository is resolved, so every request goes to the real network. This also applies to repositories passed explicitly through `mockRepository` / `stateRepository`.
+
+Because `rememberModules { }` returns an empty list without running its block in that case, `NetworkMock` is never registered, and the plugin does not need it to be. You can keep `install(NetworkMockPlugin)` in your shared `HttpClient` setup for all build types.
 
 ## How Interception Works
 

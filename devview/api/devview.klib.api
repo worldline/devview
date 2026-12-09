@@ -1,0 +1,205 @@
+// Klib ABI Dump
+// Targets: [iosArm64, iosSimulatorArm64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <devview-root:devview>
+open annotation class com.worldline.devview.core/Poko : kotlin/Annotation { // com.worldline.devview.core/Poko|null[0]
+    constructor <init>() // com.worldline.devview.core/Poko.<init>|<init>(){}[0]
+}
+
+final enum class com.worldline.devview.core/Section : kotlin/Enum<com.worldline.devview.core/Section> { // com.worldline.devview.core/Section|null[0]
+    enum entry CUSTOM // com.worldline.devview.core/Section.CUSTOM|null[0]
+    enum entry FEATURES // com.worldline.devview.core/Section.FEATURES|null[0]
+    enum entry LOGGING // com.worldline.devview.core/Section.LOGGING|null[0]
+    enum entry NETWORK // com.worldline.devview.core/Section.NETWORK|null[0]
+    enum entry SETTINGS // com.worldline.devview.core/Section.SETTINGS|null[0]
+
+    final val entries // com.worldline.devview.core/Section.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<com.worldline.devview.core/Section> // com.worldline.devview.core/Section.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): com.worldline.devview.core/Section // com.worldline.devview.core/Section.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<com.worldline.devview.core/Section> // com.worldline.devview.core/Section.values|values#static(){}[0]
+}
+
+abstract interface com.worldline.devview.core/Module { // com.worldline.devview.core/Module|null[0]
+    abstract val destinations // com.worldline.devview.core/Module.destinations|{}destinations[0]
+        abstract fun <get-destinations>(): kotlinx.collections.immutable/PersistentMap<kotlin.reflect/KClass<out androidx.navigation3.runtime/NavKey>, com.worldline.devview.core/DestinationMetadata> // com.worldline.devview.core/Module.destinations.<get-destinations>|<get-destinations>(){}[0]
+    abstract val entryDestination // com.worldline.devview.core/Module.entryDestination|{}entryDestination[0]
+        abstract fun <get-entryDestination>(): androidx.navigation3.runtime/NavKey // com.worldline.devview.core/Module.entryDestination.<get-entryDestination>|<get-entryDestination>(){}[0]
+    abstract val registerSerializers // com.worldline.devview.core/Module.registerSerializers|{}registerSerializers[0]
+        abstract fun <get-registerSerializers>(): kotlin/Function1<kotlinx.serialization.modules/PolymorphicModuleBuilder<androidx.navigation3.runtime/NavKey>, kotlin/Unit> // com.worldline.devview.core/Module.registerSerializers.<get-registerSerializers>|<get-registerSerializers>(){}[0]
+    abstract val section // com.worldline.devview.core/Module.section|{}section[0]
+        abstract fun <get-section>(): com.worldline.devview.core/Section // com.worldline.devview.core/Module.section.<get-section>|<get-section>(){}[0]
+    open val containerColor // com.worldline.devview.core/Module.containerColor|{}containerColor[0]
+        open fun <get-containerColor>(): androidx.compose.ui.graphics/Color // com.worldline.devview.core/Module.containerColor.<get-containerColor>|<get-containerColor>(){}[0]
+    open val contentColor // com.worldline.devview.core/Module.contentColor|{}contentColor[0]
+        open fun <get-contentColor>(): androidx.compose.ui.graphics/Color // com.worldline.devview.core/Module.contentColor.<get-contentColor>|<get-contentColor>(){}[0]
+    open val icon // com.worldline.devview.core/Module.icon|{}icon[0]
+        open fun <get-icon>(): androidx.compose.ui.graphics.vector/ImageVector // com.worldline.devview.core/Module.icon.<get-icon>|<get-icon>(){}[0]
+    open val moduleName // com.worldline.devview.core/Module.moduleName|{}moduleName[0]
+        open fun <get-moduleName>(): kotlin/String // com.worldline.devview.core/Module.moduleName.<get-moduleName>|<get-moduleName>(){}[0]
+    open val subtitle // com.worldline.devview.core/Module.subtitle|{}subtitle[0]
+        open fun <get-subtitle>(): kotlin/String? // com.worldline.devview.core/Module.subtitle.<get-subtitle>|<get-subtitle>(){}[0]
+
+    abstract fun (androidx.navigation3.runtime/EntryProviderScope<androidx.navigation3.runtime/NavKey>).registerContent(kotlin/Function0<kotlin/Unit>, kotlin/Function1<androidx.navigation3.runtime/NavKey, kotlin/Unit>, androidx.compose.ui.unit/Dp) // com.worldline.devview.core/Module.registerContent|registerContent@androidx.navigation3.runtime.EntryProviderScope<androidx.navigation3.runtime.NavKey>(kotlin.Function0<kotlin.Unit>;kotlin.Function1<androidx.navigation3.runtime.NavKey,kotlin.Unit>;androidx.compose.ui.unit.Dp){}[0]
+    open fun initModule(androidx.compose.runtime/Composer?, kotlin/Int) // com.worldline.devview.core/Module.initModule|initModule(androidx.compose.runtime.Composer?;kotlin.Int){}[0]
+}
+
+final class com.worldline.devview.core/DestinationMetadata { // com.worldline.devview.core/DestinationMetadata|null[0]
+    constructor <init>(kotlin/String? = ..., kotlinx.collections.immutable/PersistentList<com.worldline.devview.core/ModuleDestinationAction> = ...) // com.worldline.devview.core/DestinationMetadata.<init>|<init>(kotlin.String?;kotlinx.collections.immutable.PersistentList<com.worldline.devview.core.ModuleDestinationAction>){}[0]
+
+    final val actions // com.worldline.devview.core/DestinationMetadata.actions|{}actions[0]
+        final fun <get-actions>(): kotlinx.collections.immutable/PersistentList<com.worldline.devview.core/ModuleDestinationAction> // com.worldline.devview.core/DestinationMetadata.actions.<get-actions>|<get-actions>(){}[0]
+    final val title // com.worldline.devview.core/DestinationMetadata.title|{}title[0]
+        final fun <get-title>(): kotlin/String? // com.worldline.devview.core/DestinationMetadata.title.<get-title>|<get-title>(){}[0]
+
+    final fun component1(): kotlin/String? // com.worldline.devview.core/DestinationMetadata.component1|component1(){}[0]
+    final fun component2(): kotlinx.collections.immutable/PersistentList<com.worldline.devview.core/ModuleDestinationAction> // com.worldline.devview.core/DestinationMetadata.component2|component2(){}[0]
+    final fun copy(kotlin/String? = ..., kotlinx.collections.immutable/PersistentList<com.worldline.devview.core/ModuleDestinationAction> = ...): com.worldline.devview.core/DestinationMetadata // com.worldline.devview.core/DestinationMetadata.copy|copy(kotlin.String?;kotlinx.collections.immutable.PersistentList<com.worldline.devview.core.ModuleDestinationAction>){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.worldline.devview.core/DestinationMetadata.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // com.worldline.devview.core/DestinationMetadata.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // com.worldline.devview.core/DestinationMetadata.toString|toString(){}[0]
+}
+
+final class com.worldline.devview.core/DestinationMetadataBuilder { // com.worldline.devview.core/DestinationMetadataBuilder|null[0]
+    final fun action(kotlin/String, androidx.compose.ui.graphics.vector/ImageVector, com.worldline.devview.core/ModuleDestinationActionPopup? = ..., kotlin/Function1<androidx.navigation3.runtime/NavKey, kotlin/Unit>) // com.worldline.devview.core/DestinationMetadataBuilder.action|action(kotlin.String;androidx.compose.ui.graphics.vector.ImageVector;com.worldline.devview.core.ModuleDestinationActionPopup?;kotlin.Function1<androidx.navigation3.runtime.NavKey,kotlin.Unit>){}[0]
+    final fun menu(kotlin/String, androidx.compose.ui.graphics.vector/ImageVector, kotlin/Function1<com.worldline.devview.core/ModuleDestinationActionMenuBuilder, kotlin/Unit>) // com.worldline.devview.core/DestinationMetadataBuilder.menu|menu(kotlin.String;androidx.compose.ui.graphics.vector.ImageVector;kotlin.Function1<com.worldline.devview.core.ModuleDestinationActionMenuBuilder,kotlin.Unit>){}[0]
+}
+
+final class com.worldline.devview.core/ModuleDestinationAction { // com.worldline.devview.core/ModuleDestinationAction|null[0]
+    constructor <init>(kotlin/String, androidx.compose.ui.graphics.vector/ImageVector, kotlin/Function1<androidx.navigation3.runtime/NavKey, kotlin/Unit> = ..., com.worldline.devview.core/ModuleDestinationActionPopup? = ..., kotlinx.collections.immutable/PersistentList<com.worldline.devview.core/ModuleDestinationActionMenuItem>? = ...) // com.worldline.devview.core/ModuleDestinationAction.<init>|<init>(kotlin.String;androidx.compose.ui.graphics.vector.ImageVector;kotlin.Function1<androidx.navigation3.runtime.NavKey,kotlin.Unit>;com.worldline.devview.core.ModuleDestinationActionPopup?;kotlinx.collections.immutable.PersistentList<com.worldline.devview.core.ModuleDestinationActionMenuItem>?){}[0]
+
+    final val action // com.worldline.devview.core/ModuleDestinationAction.action|{}action[0]
+        final fun <get-action>(): kotlin/Function1<androidx.navigation3.runtime/NavKey, kotlin/Unit> // com.worldline.devview.core/ModuleDestinationAction.action.<get-action>|<get-action>(){}[0]
+    final val icon // com.worldline.devview.core/ModuleDestinationAction.icon|{}icon[0]
+        final fun <get-icon>(): androidx.compose.ui.graphics.vector/ImageVector // com.worldline.devview.core/ModuleDestinationAction.icon.<get-icon>|<get-icon>(){}[0]
+    final val label // com.worldline.devview.core/ModuleDestinationAction.label|{}label[0]
+        final fun <get-label>(): kotlin/String // com.worldline.devview.core/ModuleDestinationAction.label.<get-label>|<get-label>(){}[0]
+    final val menuItems // com.worldline.devview.core/ModuleDestinationAction.menuItems|{}menuItems[0]
+        final fun <get-menuItems>(): kotlinx.collections.immutable/PersistentList<com.worldline.devview.core/ModuleDestinationActionMenuItem>? // com.worldline.devview.core/ModuleDestinationAction.menuItems.<get-menuItems>|<get-menuItems>(){}[0]
+    final val popup // com.worldline.devview.core/ModuleDestinationAction.popup|{}popup[0]
+        final fun <get-popup>(): com.worldline.devview.core/ModuleDestinationActionPopup? // com.worldline.devview.core/ModuleDestinationAction.popup.<get-popup>|<get-popup>(){}[0]
+
+    final fun component1(): kotlin/String // com.worldline.devview.core/ModuleDestinationAction.component1|component1(){}[0]
+    final fun component2(): androidx.compose.ui.graphics.vector/ImageVector // com.worldline.devview.core/ModuleDestinationAction.component2|component2(){}[0]
+    final fun component3(): kotlin/Function1<androidx.navigation3.runtime/NavKey, kotlin/Unit> // com.worldline.devview.core/ModuleDestinationAction.component3|component3(){}[0]
+    final fun component4(): com.worldline.devview.core/ModuleDestinationActionPopup? // com.worldline.devview.core/ModuleDestinationAction.component4|component4(){}[0]
+    final fun component5(): kotlinx.collections.immutable/PersistentList<com.worldline.devview.core/ModuleDestinationActionMenuItem>? // com.worldline.devview.core/ModuleDestinationAction.component5|component5(){}[0]
+    final fun copy(kotlin/String = ..., androidx.compose.ui.graphics.vector/ImageVector = ..., kotlin/Function1<androidx.navigation3.runtime/NavKey, kotlin/Unit> = ..., com.worldline.devview.core/ModuleDestinationActionPopup? = ..., kotlinx.collections.immutable/PersistentList<com.worldline.devview.core/ModuleDestinationActionMenuItem>? = ...): com.worldline.devview.core/ModuleDestinationAction // com.worldline.devview.core/ModuleDestinationAction.copy|copy(kotlin.String;androidx.compose.ui.graphics.vector.ImageVector;kotlin.Function1<androidx.navigation3.runtime.NavKey,kotlin.Unit>;com.worldline.devview.core.ModuleDestinationActionPopup?;kotlinx.collections.immutable.PersistentList<com.worldline.devview.core.ModuleDestinationActionMenuItem>?){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.worldline.devview.core/ModuleDestinationAction.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // com.worldline.devview.core/ModuleDestinationAction.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // com.worldline.devview.core/ModuleDestinationAction.toString|toString(){}[0]
+}
+
+final class com.worldline.devview.core/ModuleDestinationActionMenuBuilder { // com.worldline.devview.core/ModuleDestinationActionMenuBuilder|null[0]
+    final fun item(kotlin/String, kotlin/Function0<kotlin/Unit>) // com.worldline.devview.core/ModuleDestinationActionMenuBuilder.item|item(kotlin.String;kotlin.Function0<kotlin.Unit>){}[0]
+}
+
+final class com.worldline.devview.core/ModuleDestinationActionMenuItem { // com.worldline.devview.core/ModuleDestinationActionMenuItem|null[0]
+    constructor <init>(kotlin/String, kotlin/Function0<kotlin/Unit>) // com.worldline.devview.core/ModuleDestinationActionMenuItem.<init>|<init>(kotlin.String;kotlin.Function0<kotlin.Unit>){}[0]
+
+    final val label // com.worldline.devview.core/ModuleDestinationActionMenuItem.label|{}label[0]
+        final fun <get-label>(): kotlin/String // com.worldline.devview.core/ModuleDestinationActionMenuItem.label.<get-label>|<get-label>(){}[0]
+    final val onClick // com.worldline.devview.core/ModuleDestinationActionMenuItem.onClick|{}onClick[0]
+        final fun <get-onClick>(): kotlin/Function0<kotlin/Unit> // com.worldline.devview.core/ModuleDestinationActionMenuItem.onClick.<get-onClick>|<get-onClick>(){}[0]
+
+    final fun component1(): kotlin/String // com.worldline.devview.core/ModuleDestinationActionMenuItem.component1|component1(){}[0]
+    final fun component2(): kotlin/Function0<kotlin/Unit> // com.worldline.devview.core/ModuleDestinationActionMenuItem.component2|component2(){}[0]
+    final fun copy(kotlin/String = ..., kotlin/Function0<kotlin/Unit> = ...): com.worldline.devview.core/ModuleDestinationActionMenuItem // com.worldline.devview.core/ModuleDestinationActionMenuItem.copy|copy(kotlin.String;kotlin.Function0<kotlin.Unit>){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.worldline.devview.core/ModuleDestinationActionMenuItem.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // com.worldline.devview.core/ModuleDestinationActionMenuItem.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // com.worldline.devview.core/ModuleDestinationActionMenuItem.toString|toString(){}[0]
+}
+
+final class com.worldline.devview.core/ModuleDestinationActionPopup { // com.worldline.devview.core/ModuleDestinationActionPopup|null[0]
+    constructor <init>(kotlin/String, kotlin/String? = ..., kotlin/String, kotlin/String) // com.worldline.devview.core/ModuleDestinationActionPopup.<init>|<init>(kotlin.String;kotlin.String?;kotlin.String;kotlin.String){}[0]
+
+    final val confirmButton // com.worldline.devview.core/ModuleDestinationActionPopup.confirmButton|{}confirmButton[0]
+        final fun <get-confirmButton>(): kotlin/String // com.worldline.devview.core/ModuleDestinationActionPopup.confirmButton.<get-confirmButton>|<get-confirmButton>(){}[0]
+    final val dismissButton // com.worldline.devview.core/ModuleDestinationActionPopup.dismissButton|{}dismissButton[0]
+        final fun <get-dismissButton>(): kotlin/String // com.worldline.devview.core/ModuleDestinationActionPopup.dismissButton.<get-dismissButton>|<get-dismissButton>(){}[0]
+    final val subtitle // com.worldline.devview.core/ModuleDestinationActionPopup.subtitle|{}subtitle[0]
+        final fun <get-subtitle>(): kotlin/String? // com.worldline.devview.core/ModuleDestinationActionPopup.subtitle.<get-subtitle>|<get-subtitle>(){}[0]
+    final val title // com.worldline.devview.core/ModuleDestinationActionPopup.title|{}title[0]
+        final fun <get-title>(): kotlin/String // com.worldline.devview.core/ModuleDestinationActionPopup.title.<get-title>|<get-title>(){}[0]
+
+    final fun component1(): kotlin/String // com.worldline.devview.core/ModuleDestinationActionPopup.component1|component1(){}[0]
+    final fun component2(): kotlin/String? // com.worldline.devview.core/ModuleDestinationActionPopup.component2|component2(){}[0]
+    final fun component3(): kotlin/String // com.worldline.devview.core/ModuleDestinationActionPopup.component3|component3(){}[0]
+    final fun component4(): kotlin/String // com.worldline.devview.core/ModuleDestinationActionPopup.component4|component4(){}[0]
+    final fun copy(kotlin/String = ..., kotlin/String? = ..., kotlin/String = ..., kotlin/String = ...): com.worldline.devview.core/ModuleDestinationActionPopup // com.worldline.devview.core/ModuleDestinationActionPopup.copy|copy(kotlin.String;kotlin.String?;kotlin.String;kotlin.String){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.worldline.devview.core/ModuleDestinationActionPopup.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // com.worldline.devview.core/ModuleDestinationActionPopup.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // com.worldline.devview.core/ModuleDestinationActionPopup.toString|toString(){}[0]
+}
+
+final class com.worldline.devview.core/ModuleRegistry { // com.worldline.devview.core/ModuleRegistry|null[0]
+    constructor <init>() // com.worldline.devview.core/ModuleRegistry.<init>|<init>(){}[0]
+
+    final fun build(): kotlinx.collections.immutable/ImmutableList<com.worldline.devview.core/Module> // com.worldline.devview.core/ModuleRegistry.build|build(){}[0]
+    final fun module(com.worldline.devview.core/Module): com.worldline.devview.core/ModuleRegistry // com.worldline.devview.core/ModuleRegistry.module|module(com.worldline.devview.core.Module){}[0]
+    final fun modules(kotlin/Array<out com.worldline.devview.core/Module>...): com.worldline.devview.core/ModuleRegistry // com.worldline.devview.core/ModuleRegistry.modules|modules(kotlin.Array<out|com.worldline.devview.core.Module>...){}[0]
+}
+
+final object com.worldline.devview/Home : com.worldline.devview.internal/HasTitle, kotlinx.serialization.internal/SerializerFactory { // com.worldline.devview/Home|null[0]
+    final val title // com.worldline.devview/Home.title|{}title[0]
+        final fun <get-title>(): kotlin/String // com.worldline.devview/Home.title.<get-title>|<get-title>(){}[0]
+
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.worldline.devview/Home.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // com.worldline.devview/Home.hashCode|hashCode(){}[0]
+    final fun serializer(): kotlinx.serialization/KSerializer<com.worldline.devview/Home> // com.worldline.devview/Home.serializer|serializer(){}[0]
+    final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // com.worldline.devview/Home.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+    final fun toString(): kotlin/String // com.worldline.devview/Home.toString|toString(){}[0]
+}
+
+final val com.worldline.devview.core/com_worldline_devview_core_DestinationMetadata$stableprop // com.worldline.devview.core/com_worldline_devview_core_DestinationMetadata$stableprop|#static{}com_worldline_devview_core_DestinationMetadata$stableprop[0]
+final val com.worldline.devview.core/com_worldline_devview_core_DestinationMetadataBuilder$stableprop // com.worldline.devview.core/com_worldline_devview_core_DestinationMetadataBuilder$stableprop|#static{}com_worldline_devview_core_DestinationMetadataBuilder$stableprop[0]
+final val com.worldline.devview.core/com_worldline_devview_core_ModuleDestinationAction$stableprop // com.worldline.devview.core/com_worldline_devview_core_ModuleDestinationAction$stableprop|#static{}com_worldline_devview_core_ModuleDestinationAction$stableprop[0]
+final val com.worldline.devview.core/com_worldline_devview_core_ModuleDestinationActionMenuBuilder$stableprop // com.worldline.devview.core/com_worldline_devview_core_ModuleDestinationActionMenuBuilder$stableprop|#static{}com_worldline_devview_core_ModuleDestinationActionMenuBuilder$stableprop[0]
+final val com.worldline.devview.core/com_worldline_devview_core_ModuleDestinationActionMenuItem$stableprop // com.worldline.devview.core/com_worldline_devview_core_ModuleDestinationActionMenuItem$stableprop|#static{}com_worldline_devview_core_ModuleDestinationActionMenuItem$stableprop[0]
+final val com.worldline.devview.core/com_worldline_devview_core_ModuleDestinationActionPopup$stableprop // com.worldline.devview.core/com_worldline_devview_core_ModuleDestinationActionPopup$stableprop|#static{}com_worldline_devview_core_ModuleDestinationActionPopup$stableprop[0]
+final val com.worldline.devview.core/com_worldline_devview_core_ModuleRegistry$stableprop // com.worldline.devview.core/com_worldline_devview_core_ModuleRegistry$stableprop|#static{}com_worldline_devview_core_ModuleRegistry$stableprop[0]
+final val com.worldline.devview.core/displayName // com.worldline.devview.core/displayName|@com.worldline.devview.core.Section{}displayName[0]
+    final fun (com.worldline.devview.core/Section).<get-displayName>(): kotlin/String // com.worldline.devview.core/displayName.<get-displayName>|<get-displayName>@com.worldline.devview.core.Section(){}[0]
+final val com.worldline.devview.core/icon // com.worldline.devview.core/icon|@com.worldline.devview.core.Section{}icon[0]
+    final fun (com.worldline.devview.core/Section).<get-icon>(): androidx.compose.ui.graphics.vector/ImageVector // com.worldline.devview.core/icon.<get-icon>|<get-icon>@com.worldline.devview.core.Section(){}[0]
+final val com.worldline.devview/com_worldline_devview_Home$stableprop // com.worldline.devview/com_worldline_devview_Home$stableprop|#static{}com_worldline_devview_Home$stableprop[0]
+final val com.worldline.devview/com_worldline_devview_Res_array$stableprop // com.worldline.devview/com_worldline_devview_Res_array$stableprop|#static{}com_worldline_devview_Res_array$stableprop[0]
+final val com.worldline.devview/com_worldline_devview_Res_drawable$stableprop // com.worldline.devview/com_worldline_devview_Res_drawable$stableprop|#static{}com_worldline_devview_Res_drawable$stableprop[0]
+final val com.worldline.devview/com_worldline_devview_Res_font$stableprop // com.worldline.devview/com_worldline_devview_Res_font$stableprop|#static{}com_worldline_devview_Res_font$stableprop[0]
+final val com.worldline.devview/com_worldline_devview_Res_plurals$stableprop // com.worldline.devview/com_worldline_devview_Res_plurals$stableprop|#static{}com_worldline_devview_Res_plurals$stableprop[0]
+final val com.worldline.devview/com_worldline_devview_Res_string$stableprop // com.worldline.devview/com_worldline_devview_Res_string$stableprop|#static{}com_worldline_devview_Res_string$stableprop[0]
+
+final fun (androidx.compose.ui/Modifier).com.worldline.devview.ui/devViewGroupedItem(kotlin/Int, kotlin/Int, androidx.compose.runtime/Composer?, kotlin/Int): androidx.compose.ui/Modifier // com.worldline.devview.ui/devViewGroupedItem|devViewGroupedItem@androidx.compose.ui.Modifier(kotlin.Int;kotlin.Int;androidx.compose.runtime.Composer?;kotlin.Int){}[0]
+final fun (androidx.navigation3.runtime/NavKey).com.worldline.devview.core/asDestination(): kotlin/Pair<kotlin.reflect/KClass<out androidx.navigation3.runtime/NavKey>, com.worldline.devview.core/DestinationMetadata> // com.worldline.devview.core/asDestination|asDestination@androidx.navigation3.runtime.NavKey(){}[0]
+final fun (androidx.navigation3.runtime/NavKey).com.worldline.devview.core/withActions(kotlin/Function1<com.worldline.devview.core/DestinationMetadataBuilder, kotlin/Unit>): kotlin/Pair<kotlin.reflect/KClass<out androidx.navigation3.runtime/NavKey>, com.worldline.devview.core/DestinationMetadata> // com.worldline.devview.core/withActions|withActions@androidx.navigation3.runtime.NavKey(kotlin.Function1<com.worldline.devview.core.DestinationMetadataBuilder,kotlin.Unit>){}[0]
+final fun (androidx.navigation3.runtime/NavKey).com.worldline.devview.core/withTitle(kotlin/String): kotlin/Pair<kotlin.reflect/KClass<out androidx.navigation3.runtime/NavKey>, com.worldline.devview.core/DestinationMetadata> // com.worldline.devview.core/withTitle|withTitle@androidx.navigation3.runtime.NavKey(kotlin.String){}[0]
+final fun (androidx.navigation3.runtime/NavKey).com.worldline.devview.core/withTitle(kotlin/String, kotlin/Function1<com.worldline.devview.core/DestinationMetadataBuilder, kotlin/Unit>): kotlin/Pair<kotlin.reflect/KClass<out androidx.navigation3.runtime/NavKey>, com.worldline.devview.core/DestinationMetadata> // com.worldline.devview.core/withTitle|withTitle@androidx.navigation3.runtime.NavKey(kotlin.String;kotlin.Function1<com.worldline.devview.core.DestinationMetadataBuilder,kotlin.Unit>){}[0]
+final fun (kotlin.reflect/KClass<out androidx.navigation3.runtime/NavKey>).com.worldline.devview.core/asDestination(): kotlin/Pair<kotlin.reflect/KClass<out androidx.navigation3.runtime/NavKey>, com.worldline.devview.core/DestinationMetadata> // com.worldline.devview.core/asDestination|asDestination@kotlin.reflect.KClass<out|androidx.navigation3.runtime.NavKey>(){}[0]
+final fun (kotlin.reflect/KClass<out androidx.navigation3.runtime/NavKey>).com.worldline.devview.core/withActions(kotlin/Function1<com.worldline.devview.core/DestinationMetadataBuilder, kotlin/Unit>): kotlin/Pair<kotlin.reflect/KClass<out androidx.navigation3.runtime/NavKey>, com.worldline.devview.core/DestinationMetadata> // com.worldline.devview.core/withActions|withActions@kotlin.reflect.KClass<out|androidx.navigation3.runtime.NavKey>(kotlin.Function1<com.worldline.devview.core.DestinationMetadataBuilder,kotlin.Unit>){}[0]
+final fun (kotlin.reflect/KClass<out androidx.navigation3.runtime/NavKey>).com.worldline.devview.core/withTitle(kotlin/String): kotlin/Pair<kotlin.reflect/KClass<out androidx.navigation3.runtime/NavKey>, com.worldline.devview.core/DestinationMetadata> // com.worldline.devview.core/withTitle|withTitle@kotlin.reflect.KClass<out|androidx.navigation3.runtime.NavKey>(kotlin.String){}[0]
+final fun (kotlin.reflect/KClass<out androidx.navigation3.runtime/NavKey>).com.worldline.devview.core/withTitle(kotlin/String, kotlin/Function1<com.worldline.devview.core/DestinationMetadataBuilder, kotlin/Unit>): kotlin/Pair<kotlin.reflect/KClass<out androidx.navigation3.runtime/NavKey>, com.worldline.devview.core/DestinationMetadata> // com.worldline.devview.core/withTitle|withTitle@kotlin.reflect.KClass<out|androidx.navigation3.runtime.NavKey>(kotlin.String;kotlin.Function1<com.worldline.devview.core.DestinationMetadataBuilder,kotlin.Unit>){}[0]
+final fun com.worldline.devview.core/buildModules(kotlin/Function1<com.worldline.devview.core/ModuleRegistry, kotlin/Unit>): kotlinx.collections.immutable/ImmutableList<com.worldline.devview.core/Module> // com.worldline.devview.core/buildModules|buildModules(kotlin.Function1<com.worldline.devview.core.ModuleRegistry,kotlin.Unit>){}[0]
+final fun com.worldline.devview.core/com_worldline_devview_core_DestinationMetadata$stableprop_getter(): kotlin/Int // com.worldline.devview.core/com_worldline_devview_core_DestinationMetadata$stableprop_getter|com_worldline_devview_core_DestinationMetadata$stableprop_getter(){}[0]
+final fun com.worldline.devview.core/com_worldline_devview_core_DestinationMetadataBuilder$stableprop_getter(): kotlin/Int // com.worldline.devview.core/com_worldline_devview_core_DestinationMetadataBuilder$stableprop_getter|com_worldline_devview_core_DestinationMetadataBuilder$stableprop_getter(){}[0]
+final fun com.worldline.devview.core/com_worldline_devview_core_ModuleDestinationAction$stableprop_getter(): kotlin/Int // com.worldline.devview.core/com_worldline_devview_core_ModuleDestinationAction$stableprop_getter|com_worldline_devview_core_ModuleDestinationAction$stableprop_getter(){}[0]
+final fun com.worldline.devview.core/com_worldline_devview_core_ModuleDestinationActionMenuBuilder$stableprop_getter(): kotlin/Int // com.worldline.devview.core/com_worldline_devview_core_ModuleDestinationActionMenuBuilder$stableprop_getter|com_worldline_devview_core_ModuleDestinationActionMenuBuilder$stableprop_getter(){}[0]
+final fun com.worldline.devview.core/com_worldline_devview_core_ModuleDestinationActionMenuItem$stableprop_getter(): kotlin/Int // com.worldline.devview.core/com_worldline_devview_core_ModuleDestinationActionMenuItem$stableprop_getter|com_worldline_devview_core_ModuleDestinationActionMenuItem$stableprop_getter(){}[0]
+final fun com.worldline.devview.core/com_worldline_devview_core_ModuleDestinationActionPopup$stableprop_getter(): kotlin/Int // com.worldline.devview.core/com_worldline_devview_core_ModuleDestinationActionPopup$stableprop_getter|com_worldline_devview_core_ModuleDestinationActionPopup$stableprop_getter(){}[0]
+final fun com.worldline.devview.core/com_worldline_devview_core_ModuleRegistry$stableprop_getter(): kotlin/Int // com.worldline.devview.core/com_worldline_devview_core_ModuleRegistry$stableprop_getter|com_worldline_devview_core_ModuleRegistry$stableprop_getter(){}[0]
+final fun com.worldline.devview.core/rememberModules(kotlin/Function1<com.worldline.devview.core/ModuleRegistry, kotlin/Unit>, androidx.compose.runtime/Composer?, kotlin/Int): kotlinx.collections.immutable/ImmutableList<com.worldline.devview.core/Module> // com.worldline.devview.core/rememberModules|rememberModules(kotlin.Function1<com.worldline.devview.core.ModuleRegistry,kotlin.Unit>;androidx.compose.runtime.Composer?;kotlin.Int){}[0]
+final fun com.worldline.devview.ui/DevViewEmptyState(androidx.compose.ui.graphics.vector/ImageVector, kotlin/String, kotlin/String, androidx.compose.ui/Modifier?, kotlin/Function2<androidx.compose.runtime/Composer, kotlin/Int, kotlin/Unit>?, androidx.compose.runtime/Composer?, kotlin/Int, kotlin/Int) // com.worldline.devview.ui/DevViewEmptyState|DevViewEmptyState(androidx.compose.ui.graphics.vector.ImageVector;kotlin.String;kotlin.String;androidx.compose.ui.Modifier?;kotlin.Function2<androidx.compose.runtime.Composer,kotlin.Int,kotlin.Unit>?;androidx.compose.runtime.Composer?;kotlin.Int;kotlin.Int){}[0]
+final fun com.worldline.devview.ui/DevViewFilterBar(kotlin/String, kotlin/Function1<kotlin/String, kotlin/Unit>, kotlin/String, kotlin/Int, kotlin/Boolean, kotlin/Function1<kotlin/Boolean, kotlin/Unit>, kotlin/Function0<kotlin/Unit>, androidx.compose.ui/Modifier?, androidx.compose.ui.unit/Dp, kotlin/Boolean, kotlin/Function2<androidx.compose.runtime/Composer, kotlin/Int, kotlin/Unit>, androidx.compose.runtime/Composer?, kotlin/Int, kotlin/Int, kotlin/Int) // com.worldline.devview.ui/DevViewFilterBar|DevViewFilterBar(kotlin.String;kotlin.Function1<kotlin.String,kotlin.Unit>;kotlin.String;kotlin.Int;kotlin.Boolean;kotlin.Function1<kotlin.Boolean,kotlin.Unit>;kotlin.Function0<kotlin.Unit>;androidx.compose.ui.Modifier?;androidx.compose.ui.unit.Dp;kotlin.Boolean;kotlin.Function2<androidx.compose.runtime.Composer,kotlin.Int,kotlin.Unit>;androidx.compose.runtime.Composer?;kotlin.Int;kotlin.Int;kotlin.Int){}[0]
+final fun com.worldline.devview.ui/DevViewGroupedDivider(androidx.compose.ui/Modifier?, androidx.compose.runtime/Composer?, kotlin/Int, kotlin/Int) // com.worldline.devview.ui/DevViewGroupedDivider|DevViewGroupedDivider(androidx.compose.ui.Modifier?;androidx.compose.runtime.Composer?;kotlin.Int;kotlin.Int){}[0]
+final fun com.worldline.devview.ui/DevViewSectionHeader(kotlin/String, androidx.compose.ui/Modifier?, androidx.compose.runtime/Composer?, kotlin/Int, kotlin/Int) // com.worldline.devview.ui/DevViewSectionHeader|DevViewSectionHeader(kotlin.String;androidx.compose.ui.Modifier?;androidx.compose.runtime.Composer?;kotlin.Int;kotlin.Int){}[0]
+final fun com.worldline.devview.ui/rememberCopyToClipboard(androidx.compose.runtime/Composer?, kotlin/Int): kotlin/Function1<kotlin/String, kotlin/Unit> // com.worldline.devview.ui/rememberCopyToClipboard|rememberCopyToClipboard(androidx.compose.runtime.Composer?;kotlin.Int){}[0]
+final fun com.worldline.devview/DevView(kotlin/Boolean, kotlin/Function0<kotlin/Unit>, kotlinx.collections.immutable/ImmutableList<com.worldline.devview.core/Module>, androidx.compose.ui/Modifier?, androidx.compose.runtime/Composer?, kotlin/Int, kotlin/Int) // com.worldline.devview/DevView|DevView(kotlin.Boolean;kotlin.Function0<kotlin.Unit>;kotlinx.collections.immutable.ImmutableList<com.worldline.devview.core.Module>;androidx.compose.ui.Modifier?;androidx.compose.runtime.Composer?;kotlin.Int;kotlin.Int){}[0]
+final fun com.worldline.devview/com_worldline_devview_Home$stableprop_getter(): kotlin/Int // com.worldline.devview/com_worldline_devview_Home$stableprop_getter|com_worldline_devview_Home$stableprop_getter(){}[0]
+final fun com.worldline.devview/com_worldline_devview_Res_array$stableprop_getter(): kotlin/Int // com.worldline.devview/com_worldline_devview_Res_array$stableprop_getter|com_worldline_devview_Res_array$stableprop_getter(){}[0]
+final fun com.worldline.devview/com_worldline_devview_Res_drawable$stableprop_getter(): kotlin/Int // com.worldline.devview/com_worldline_devview_Res_drawable$stableprop_getter|com_worldline_devview_Res_drawable$stableprop_getter(){}[0]
+final fun com.worldline.devview/com_worldline_devview_Res_font$stableprop_getter(): kotlin/Int // com.worldline.devview/com_worldline_devview_Res_font$stableprop_getter|com_worldline_devview_Res_font$stableprop_getter(){}[0]
+final fun com.worldline.devview/com_worldline_devview_Res_plurals$stableprop_getter(): kotlin/Int // com.worldline.devview/com_worldline_devview_Res_plurals$stableprop_getter|com_worldline_devview_Res_plurals$stableprop_getter(){}[0]
+final fun com.worldline.devview/com_worldline_devview_Res_string$stableprop_getter(): kotlin/Int // com.worldline.devview/com_worldline_devview_Res_string$stableprop_getter|com_worldline_devview_Res_string$stableprop_getter(){}[0]

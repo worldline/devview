@@ -55,43 +55,6 @@ package com.worldline.devview.networkmock {
 
 }
 
-package com.worldline.devview.networkmock.model {
-
-  @androidx.compose.runtime.Immutable public final class ApiSpecUiModel {
-    ctor public ApiSpecUiModel(String specId, String name, kotlinx.collections.immutable.PersistentList<com.worldline.devview.networkmock.model.OperationUiModel> operations);
-    method public String component1();
-    method public String component2();
-    method public kotlinx.collections.immutable.PersistentList<com.worldline.devview.networkmock.model.OperationUiModel> component3();
-    method public com.worldline.devview.networkmock.model.ApiSpecUiModel copy(optional String specId, optional String name, optional kotlinx.collections.immutable.PersistentList<com.worldline.devview.networkmock.model.OperationUiModel> operations);
-    method @InaccessibleFromKotlin public String getName();
-    method @InaccessibleFromKotlin public kotlinx.collections.immutable.PersistentList<com.worldline.devview.networkmock.model.OperationUiModel> getOperations();
-    method @InaccessibleFromKotlin public String getSpecId();
-    property public String name;
-    property public kotlinx.collections.immutable.PersistentList<com.worldline.devview.networkmock.model.OperationUiModel> operations;
-    property public String specId;
-    field public static final com.worldline.devview.networkmock.model.ApiSpecUiModel.Companion Companion;
-  }
-
-  public static final class ApiSpecUiModel.Companion {
-  }
-
-  @androidx.compose.runtime.Immutable public final class OperationUiModel {
-    ctor public OperationUiModel(com.worldline.devview.networkmock.core.model.OperationDescriptor descriptor, com.worldline.devview.networkmock.core.model.OperationMockState currentState);
-    method public com.worldline.devview.networkmock.core.model.OperationDescriptor component1();
-    method public com.worldline.devview.networkmock.core.model.OperationMockState component2();
-    method public com.worldline.devview.networkmock.model.OperationUiModel copy(optional com.worldline.devview.networkmock.core.model.OperationDescriptor descriptor, optional com.worldline.devview.networkmock.core.model.OperationMockState currentState);
-    method @InaccessibleFromKotlin public com.worldline.devview.networkmock.core.model.OperationMockState getCurrentState();
-    method @InaccessibleFromKotlin public com.worldline.devview.networkmock.core.model.OperationDescriptor getDescriptor();
-    property public com.worldline.devview.networkmock.core.model.OperationMockState currentState;
-    property public com.worldline.devview.networkmock.core.model.OperationDescriptor descriptor;
-    field public static final com.worldline.devview.networkmock.model.OperationUiModel.Companion Companion;
-  }
-
-  public static final class OperationUiModel.Companion {
-  }
-
-}
-
 package com.worldline.devview.networkmock.theme {
 
   public final class LocalMockColorSchemeKt {
@@ -144,70 +107,6 @@ package com.worldline.devview.networkmock.theme {
     method @KotlinOnly public com.worldline.devview.networkmock.theme.StatusColors copy(optional androidx.compose.ui.graphics.Color container, optional androidx.compose.ui.graphics.Color content);
     property public androidx.compose.ui.graphics.Color container;
     property public androidx.compose.ui.graphics.Color content;
-  }
-
-}
-
-package com.worldline.devview.networkmock.viewmodel {
-
-  @androidx.compose.runtime.Immutable public sealed exhaustive interface NetworkMockUiState {
-  }
-
-  @androidx.compose.runtime.Immutable public static final class NetworkMockUiState.Content implements com.worldline.devview.networkmock.viewmodel.NetworkMockUiState {
-    ctor public NetworkMockUiState.Content(boolean globalMockingEnabled, kotlinx.collections.immutable.PersistentList<com.worldline.devview.networkmock.model.ApiSpecUiModel> specs);
-    method public boolean component1();
-    method public kotlinx.collections.immutable.PersistentList<com.worldline.devview.networkmock.model.ApiSpecUiModel> component2();
-    method public com.worldline.devview.networkmock.viewmodel.NetworkMockUiState.Content copy(optional boolean globalMockingEnabled, optional kotlinx.collections.immutable.PersistentList<com.worldline.devview.networkmock.model.ApiSpecUiModel> specs);
-    method @InaccessibleFromKotlin public boolean getGlobalMockingEnabled();
-    method @InaccessibleFromKotlin public kotlinx.collections.immutable.PersistentList<com.worldline.devview.networkmock.model.ApiSpecUiModel> getSpecs();
-    property public boolean globalMockingEnabled;
-    property public kotlinx.collections.immutable.PersistentList<com.worldline.devview.networkmock.model.ApiSpecUiModel> specs;
-  }
-
-  @androidx.compose.runtime.Immutable public static final class NetworkMockUiState.Empty implements com.worldline.devview.networkmock.viewmodel.NetworkMockUiState {
-    field public static final com.worldline.devview.networkmock.viewmodel.NetworkMockUiState.Empty INSTANCE;
-  }
-
-  @androidx.compose.runtime.Immutable public static final class NetworkMockUiState.Error implements com.worldline.devview.networkmock.viewmodel.NetworkMockUiState {
-    ctor public NetworkMockUiState.Error(String message);
-    method public String component1();
-    method public com.worldline.devview.networkmock.viewmodel.NetworkMockUiState.Error copy(optional String message);
-    method @InaccessibleFromKotlin public String getMessage();
-    property public String message;
-  }
-
-  @androidx.compose.runtime.Immutable public static final class NetworkMockUiState.Loading implements com.worldline.devview.networkmock.viewmodel.NetworkMockUiState {
-    field public static final com.worldline.devview.networkmock.viewmodel.NetworkMockUiState.Loading INSTANCE;
-  }
-
-  @androidx.compose.runtime.Immutable public sealed exhaustive interface OperationSheetState {
-  }
-
-  @androidx.compose.runtime.Immutable public static final class OperationSheetState.Content implements com.worldline.devview.networkmock.viewmodel.OperationSheetState {
-    ctor public OperationSheetState.Content(com.worldline.devview.networkmock.model.OperationUiModel operationUiModel, kotlinx.collections.immutable.PersistentList<com.worldline.devview.networkmock.core.model.MockResponse> responses);
-    method public com.worldline.devview.networkmock.model.OperationUiModel component1();
-    method public kotlinx.collections.immutable.PersistentList<com.worldline.devview.networkmock.core.model.MockResponse> component2();
-    method public com.worldline.devview.networkmock.viewmodel.OperationSheetState.Content copy(optional com.worldline.devview.networkmock.model.OperationUiModel operationUiModel, optional kotlinx.collections.immutable.PersistentList<com.worldline.devview.networkmock.core.model.MockResponse> responses);
-    method @InaccessibleFromKotlin public com.worldline.devview.networkmock.model.OperationUiModel getOperationUiModel();
-    method @InaccessibleFromKotlin public kotlinx.collections.immutable.PersistentList<com.worldline.devview.networkmock.core.model.MockResponse> getResponses();
-    property public com.worldline.devview.networkmock.model.OperationUiModel operationUiModel;
-    property public kotlinx.collections.immutable.PersistentList<com.worldline.devview.networkmock.core.model.MockResponse> responses;
-  }
-
-  @androidx.compose.runtime.Immutable public static final class OperationSheetState.Error implements com.worldline.devview.networkmock.viewmodel.OperationSheetState {
-    ctor public OperationSheetState.Error(String message);
-    method public String component1();
-    method public com.worldline.devview.networkmock.viewmodel.OperationSheetState.Error copy(optional String message);
-    method @InaccessibleFromKotlin public String getMessage();
-    property public String message;
-  }
-
-  @androidx.compose.runtime.Immutable public static final class OperationSheetState.Hidden implements com.worldline.devview.networkmock.viewmodel.OperationSheetState {
-    field public static final com.worldline.devview.networkmock.viewmodel.OperationSheetState.Hidden INSTANCE;
-  }
-
-  @androidx.compose.runtime.Immutable public static final class OperationSheetState.Loading implements com.worldline.devview.networkmock.viewmodel.OperationSheetState {
-    field public static final com.worldline.devview.networkmock.viewmodel.OperationSheetState.Loading INSTANCE;
   }
 
 }

@@ -7,7 +7,9 @@ import io.kotest.matchers.collections.shouldContain
 import io.kotest.matchers.collections.shouldHaveSize
 import io.kotest.matchers.nulls.shouldNotBeNull
 import io.kotest.matchers.shouldBe
+import com.worldline.devview.utils.DevViewGate
 import kotlin.test.AfterTest
+import kotlin.test.BeforeTest
 import kotlin.test.Test
 import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.launch
@@ -16,8 +18,14 @@ import kotlinx.coroutines.test.runTest
 
 class ConsoleModuleTest {
 
+    @BeforeTest
+    fun enableDevView() {
+        DevViewGate.override(enabled = true)
+    }
+
     @AfterTest
     fun tearDown() {
+        DevViewGate.override(enabled = null)
         ConsoleLogger.clear()
     }
 
@@ -53,7 +61,7 @@ class ConsoleModuleTest {
             .actions
             .single()
 
-        val collector = launch { ConsoleLogger.collectInto() }
+        val collector = launch { ConsoleLogStore.collectInto() }
         ConsoleLogger.log(log =
             ConsoleLog(level = LogLevel.INFO, tag = "tag", message = "message", timestamp = 1_700_000_000_000)
         )

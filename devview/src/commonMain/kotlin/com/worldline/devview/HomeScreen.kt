@@ -22,10 +22,8 @@ import com.worldline.devview.core.Module
 import com.worldline.devview.core.Section
 import com.worldline.devview.core.displayName
 import com.worldline.devview.core.previewModule
-import com.worldline.devview.internal.HasTitle
 import com.worldline.devview.internal.components.ModuleItem
 import com.worldline.devview.ui.DevViewSectionHeader
-import kotlinx.serialization.Serializable
 import org.jetbrains.compose.resources.painterResource
 
 /**
@@ -160,31 +158,6 @@ internal fun HomeScreen(
             }
         }
     }
-}
-
-/**
- * Navigation destination representing the DevView home screen.
- *
- * This is the root destination of the DevView navigation graph. It displays
- * a list of all registered modules grouped by their sections.
- *
- * ## Navigation
- * - This is always the first item in the DevView backstack
- * - Navigating back from this screen closes DevView
- * - Tapping a module navigates to that module's first destination
- *
- * ## Serialization
- * This object is serializable to support navigation state persistence
- * across process death and configuration changes.
- *
- * @see com.worldline.devview.DevView
- * @see HomeScreen
- * @see Module
- */
-@Serializable
-public data object Home : HasTitle {
-    override val title: String
-        get() = "DevView"
 }
 
 @Preview(locale = "en")

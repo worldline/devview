@@ -18,8 +18,8 @@ val modules = rememberModules {
     }
     if (isNetworkMockEnabled) {
         module(NetworkMock(
-            resourceLoader = NetworkMockResourceLoader { path -> Res.readBytes(path) },
-            specPaths = listOf("files/networkmocks/specs/my-backend.json")
+            resourceLoader = NetworkMockResourceLoader.bundled(),
+            specPaths = listOf("specs/my-backend.json")
         ))
     }
 }

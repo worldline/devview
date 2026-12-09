@@ -37,11 +37,11 @@ import com.worldline.devview.featureflip.model.FeatureState
 import com.worldline.devview.featureflip.model.LocalFeatureHandler
 import com.worldline.devview.featureflip.model.rememberFeatureHandler
 import com.worldline.devview.networkmock.NetworkMock
+import com.worldline.devview.networkmock.core.NetworkMockResourceLoader
 import com.worldline.devview.sample.onetimeflags.OneTimeFlag
 import com.worldline.devview.sample.onetimeflags.OneTimeFlags
 import com.worldline.devview.timecapsule.TimeCapsule
 import com.worldline.devview.utils.rememberDataStore
-import devview_root.sample.network.generated.resources.Res
 import kotlin.time.Clock
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.launch
@@ -78,10 +78,10 @@ public fun DevViewApp() {
         module(module = TimeCapsule)
         module(
             module = NetworkMock(
-                resourceLoader = { path -> Res.readBytes(path = path) },
+                resourceLoader = NetworkMockResourceLoader.bundled(),
                 specPaths = listOf(
-                    "files/networkmocks/specs/jsonplaceholder.json",
-                    "files/networkmocks/specs/sample-api.json"
+                    "specs/jsonplaceholder.json",
+                    "specs/sample-api.json"
                 )
             )
         )

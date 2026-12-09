@@ -24,7 +24,7 @@ Register the modules you want to use:
 val modules = rememberModules {
     module(FeatureFlip)
     module(Analytics)
-    module(NetworkMock(resourceLoader = NetworkMockResourceLoader { path -> Res.readBytes(path) }))
+    module(NetworkMock(resourceLoader = NetworkMockResourceLoader.bundled(), specPaths = listOf("specs/my-backend.json")))
     // Add custom modules if needed
 }
 ```

@@ -1,3 +1,5 @@
+import org.jetbrains.kotlin.gradle.dsl.abi.ExperimentalAbiValidation
+
 plugins {
     alias(libs.plugins.convention.multiplatform.library)
     alias(libs.plugins.convention.compose.multiplatform)
@@ -10,8 +12,13 @@ plugins {
     alias(libs.plugins.poko)
 }
 
+@OptIn(ExperimentalAbiValidation::class)
 kotlin {
     addDefaultDevViewTargets()
+
+    abiValidation {
+        enabled.set(true)
+    }
 
     android {
         namespace = "com.worldline.devview.analytics"
@@ -19,6 +26,7 @@ kotlin {
 
     sourceSets {
         commonMain {
+            kotlin.srcDir("src/facadeMain/kotlin")
             dependencies {
                 api(projects.devview)
                 implementation(libs.kotlinx.collections.immutable)

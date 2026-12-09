@@ -1,0 +1,64 @@
+// Klib ABI Dump
+// Targets: [iosArm64, iosSimulatorArm64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <devview-root:devview-timecapsule>
+abstract interface <#A: kotlin/Any> com.worldline.devview.timecapsule/TimeCapsuleOwner { // com.worldline.devview.timecapsule/TimeCapsuleOwner|null[0]
+    abstract val state // com.worldline.devview.timecapsule/TimeCapsuleOwner.state|{}state[0]
+        abstract fun <get-state>(): kotlinx.coroutines.flow/StateFlow<#A> // com.worldline.devview.timecapsule/TimeCapsuleOwner.state.<get-state>|<get-state>(){}[0]
+
+    abstract fun restoreState(#A) // com.worldline.devview.timecapsule/TimeCapsuleOwner.restoreState|restoreState(1:0){}[0]
+}
+
+sealed interface com.worldline.devview.timecapsule/TimeCapsuleDestination : androidx.navigation3.runtime/NavKey { // com.worldline.devview.timecapsule/TimeCapsuleDestination|null[0]
+    final object Main : com.worldline.devview.timecapsule/TimeCapsuleDestination, kotlinx.serialization.internal/SerializerFactory { // com.worldline.devview.timecapsule/TimeCapsuleDestination.Main|null[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // com.worldline.devview.timecapsule/TimeCapsuleDestination.Main.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // com.worldline.devview.timecapsule/TimeCapsuleDestination.Main.hashCode|hashCode(){}[0]
+        final fun serializer(): kotlinx.serialization/KSerializer<com.worldline.devview.timecapsule/TimeCapsuleDestination.Main> // com.worldline.devview.timecapsule/TimeCapsuleDestination.Main.serializer|serializer(){}[0]
+        final fun serializer(kotlin/Array<out kotlinx.serialization/KSerializer<*>>...): kotlinx.serialization/KSerializer<*> // com.worldline.devview.timecapsule/TimeCapsuleDestination.Main.serializer|serializer(kotlin.Array<out|kotlinx.serialization.KSerializer<*>>...){}[0]
+        final fun toString(): kotlin/String // com.worldline.devview.timecapsule/TimeCapsuleDestination.Main.toString|toString(){}[0]
+    }
+}
+
+final object com.worldline.devview.timecapsule/TimeCapsule : com.worldline.devview.core/Module { // com.worldline.devview.timecapsule/TimeCapsule|null[0]
+    final const val DEFAULT_MAX_ENTRIES // com.worldline.devview.timecapsule/TimeCapsule.DEFAULT_MAX_ENTRIES|{}DEFAULT_MAX_ENTRIES[0]
+        final fun <get-DEFAULT_MAX_ENTRIES>(): kotlin/Int // com.worldline.devview.timecapsule/TimeCapsule.DEFAULT_MAX_ENTRIES.<get-DEFAULT_MAX_ENTRIES>|<get-DEFAULT_MAX_ENTRIES>(){}[0]
+
+    final val destinations // com.worldline.devview.timecapsule/TimeCapsule.destinations|{}destinations[0]
+        final fun <get-destinations>(): kotlinx.collections.immutable/PersistentMap<kotlin.reflect/KClass<out androidx.navigation3.runtime/NavKey>, com.worldline.devview.core/DestinationMetadata> // com.worldline.devview.timecapsule/TimeCapsule.destinations.<get-destinations>|<get-destinations>(){}[0]
+    final val entryDestination // com.worldline.devview.timecapsule/TimeCapsule.entryDestination|{}entryDestination[0]
+        final fun <get-entryDestination>(): androidx.navigation3.runtime/NavKey // com.worldline.devview.timecapsule/TimeCapsule.entryDestination.<get-entryDestination>|<get-entryDestination>(){}[0]
+    final val icon // com.worldline.devview.timecapsule/TimeCapsule.icon|{}icon[0]
+        final fun <get-icon>(): androidx.compose.ui.graphics.vector/ImageVector // com.worldline.devview.timecapsule/TimeCapsule.icon.<get-icon>|<get-icon>(){}[0]
+    final val moduleName // com.worldline.devview.timecapsule/TimeCapsule.moduleName|{}moduleName[0]
+        final fun <get-moduleName>(): kotlin/String // com.worldline.devview.timecapsule/TimeCapsule.moduleName.<get-moduleName>|<get-moduleName>(){}[0]
+    final val registerSerializers // com.worldline.devview.timecapsule/TimeCapsule.registerSerializers|{}registerSerializers[0]
+        final fun <get-registerSerializers>(): kotlin/Function1<kotlinx.serialization.modules/PolymorphicModuleBuilder<androidx.navigation3.runtime/NavKey>, kotlin/Unit> // com.worldline.devview.timecapsule/TimeCapsule.registerSerializers.<get-registerSerializers>|<get-registerSerializers>(){}[0]
+    final val section // com.worldline.devview.timecapsule/TimeCapsule.section|{}section[0]
+        final fun <get-section>(): com.worldline.devview.core/Section // com.worldline.devview.timecapsule/TimeCapsule.section.<get-section>|<get-section>(){}[0]
+    final val subtitle // com.worldline.devview.timecapsule/TimeCapsule.subtitle|{}subtitle[0]
+        final fun <get-subtitle>(): kotlin/String // com.worldline.devview.timecapsule/TimeCapsule.subtitle.<get-subtitle>|<get-subtitle>(){}[0]
+
+    final fun (androidx.navigation3.runtime/EntryProviderScope<androidx.navigation3.runtime/NavKey>).registerContent(kotlin/Function0<kotlin/Unit>, kotlin/Function1<androidx.navigation3.runtime/NavKey, kotlin/Unit>, androidx.compose.ui.unit/Dp) // com.worldline.devview.timecapsule/TimeCapsule.registerContent|registerContent@androidx.navigation3.runtime.EntryProviderScope<androidx.navigation3.runtime.NavKey>(kotlin.Function0<kotlin.Unit>;kotlin.Function1<androidx.navigation3.runtime.NavKey,kotlin.Unit>;androidx.compose.ui.unit.Dp){}[0]
+}
+
+final val com.worldline.devview.timecapsule/com_worldline_devview_timecapsule_TimeCapsule$stableprop // com.worldline.devview.timecapsule/com_worldline_devview_timecapsule_TimeCapsule$stableprop|#static{}com_worldline_devview_timecapsule_TimeCapsule$stableprop[0]
+final val com.worldline.devview.timecapsule/com_worldline_devview_timecapsule_TimeCapsuleDestination_Main$stableprop // com.worldline.devview.timecapsule/com_worldline_devview_timecapsule_TimeCapsuleDestination_Main$stableprop|#static{}com_worldline_devview_timecapsule_TimeCapsuleDestination_Main$stableprop[0]
+final val devview_root.devview_timecapsule.generated.resources/devview_root_devview_timecapsule_generated_resources_Res_array$stableprop // devview_root.devview_timecapsule.generated.resources/devview_root_devview_timecapsule_generated_resources_Res_array$stableprop|#static{}devview_root_devview_timecapsule_generated_resources_Res_array$stableprop[0]
+final val devview_root.devview_timecapsule.generated.resources/devview_root_devview_timecapsule_generated_resources_Res_drawable$stableprop // devview_root.devview_timecapsule.generated.resources/devview_root_devview_timecapsule_generated_resources_Res_drawable$stableprop|#static{}devview_root_devview_timecapsule_generated_resources_Res_drawable$stableprop[0]
+final val devview_root.devview_timecapsule.generated.resources/devview_root_devview_timecapsule_generated_resources_Res_font$stableprop // devview_root.devview_timecapsule.generated.resources/devview_root_devview_timecapsule_generated_resources_Res_font$stableprop|#static{}devview_root_devview_timecapsule_generated_resources_Res_font$stableprop[0]
+final val devview_root.devview_timecapsule.generated.resources/devview_root_devview_timecapsule_generated_resources_Res_plurals$stableprop // devview_root.devview_timecapsule.generated.resources/devview_root_devview_timecapsule_generated_resources_Res_plurals$stableprop|#static{}devview_root_devview_timecapsule_generated_resources_Res_plurals$stableprop[0]
+final val devview_root.devview_timecapsule.generated.resources/devview_root_devview_timecapsule_generated_resources_Res_string$stableprop // devview_root.devview_timecapsule.generated.resources/devview_root_devview_timecapsule_generated_resources_Res_string$stableprop|#static{}devview_root_devview_timecapsule_generated_resources_Res_string$stableprop[0]
+
+final fun <#A: kotlin/Any> com.worldline.devview.timecapsule/TimeCapsuleEffect(com.worldline.devview.timecapsule/TimeCapsuleOwner<#A>, kotlin.collections/List<kotlin.reflect/KProperty1<#A, androidx.compose.foundation.text.input/TextFieldState>>, kotlin/Function1<#A, kotlin/String>?, kotlin/String?, kotlin/Int, androidx.compose.runtime/Composer?, kotlin/Int, kotlin/Int) // com.worldline.devview.timecapsule/TimeCapsuleEffect|TimeCapsuleEffect(com.worldline.devview.timecapsule.TimeCapsuleOwner<0:0>;kotlin.collections.List<kotlin.reflect.KProperty1<0:0,androidx.compose.foundation.text.input.TextFieldState>>;kotlin.Function1<0:0,kotlin.String>?;kotlin.String?;kotlin.Int;androidx.compose.runtime.Composer?;kotlin.Int;kotlin.Int){0§<kotlin.Any>}[0]
+final fun <#A: kotlin/Any> com.worldline.devview.timecapsule/TimeCapsuleEffect(com.worldline.devview.timecapsule/TimeCapsuleOwner<#A>, kotlin/Function1<#A, kotlin/String>?, kotlin/String?, kotlin/Int, androidx.compose.runtime/Composer?, kotlin/Int, kotlin/Int) // com.worldline.devview.timecapsule/TimeCapsuleEffect|TimeCapsuleEffect(com.worldline.devview.timecapsule.TimeCapsuleOwner<0:0>;kotlin.Function1<0:0,kotlin.String>?;kotlin.String?;kotlin.Int;androidx.compose.runtime.Composer?;kotlin.Int;kotlin.Int){0§<kotlin.Any>}[0]
+final fun com.worldline.devview.timecapsule/com_worldline_devview_timecapsule_TimeCapsule$stableprop_getter(): kotlin/Int // com.worldline.devview.timecapsule/com_worldline_devview_timecapsule_TimeCapsule$stableprop_getter|com_worldline_devview_timecapsule_TimeCapsule$stableprop_getter(){}[0]
+final fun com.worldline.devview.timecapsule/com_worldline_devview_timecapsule_TimeCapsuleDestination_Main$stableprop_getter(): kotlin/Int // com.worldline.devview.timecapsule/com_worldline_devview_timecapsule_TimeCapsuleDestination_Main$stableprop_getter|com_worldline_devview_timecapsule_TimeCapsuleDestination_Main$stableprop_getter(){}[0]
+final fun devview_root.devview_timecapsule.generated.resources/devview_root_devview_timecapsule_generated_resources_Res_array$stableprop_getter(): kotlin/Int // devview_root.devview_timecapsule.generated.resources/devview_root_devview_timecapsule_generated_resources_Res_array$stableprop_getter|devview_root_devview_timecapsule_generated_resources_Res_array$stableprop_getter(){}[0]
+final fun devview_root.devview_timecapsule.generated.resources/devview_root_devview_timecapsule_generated_resources_Res_drawable$stableprop_getter(): kotlin/Int // devview_root.devview_timecapsule.generated.resources/devview_root_devview_timecapsule_generated_resources_Res_drawable$stableprop_getter|devview_root_devview_timecapsule_generated_resources_Res_drawable$stableprop_getter(){}[0]
+final fun devview_root.devview_timecapsule.generated.resources/devview_root_devview_timecapsule_generated_resources_Res_font$stableprop_getter(): kotlin/Int // devview_root.devview_timecapsule.generated.resources/devview_root_devview_timecapsule_generated_resources_Res_font$stableprop_getter|devview_root_devview_timecapsule_generated_resources_Res_font$stableprop_getter(){}[0]
+final fun devview_root.devview_timecapsule.generated.resources/devview_root_devview_timecapsule_generated_resources_Res_plurals$stableprop_getter(): kotlin/Int // devview_root.devview_timecapsule.generated.resources/devview_root_devview_timecapsule_generated_resources_Res_plurals$stableprop_getter|devview_root_devview_timecapsule_generated_resources_Res_plurals$stableprop_getter(){}[0]
+final fun devview_root.devview_timecapsule.generated.resources/devview_root_devview_timecapsule_generated_resources_Res_string$stableprop_getter(): kotlin/Int // devview_root.devview_timecapsule.generated.resources/devview_root_devview_timecapsule_generated_resources_Res_string$stableprop_getter|devview_root_devview_timecapsule_generated_resources_Res_string$stableprop_getter(){}[0]
