@@ -30,7 +30,10 @@ class NoopAbiParityTest :
             val full = noop.removeSuffix(NOOP_SUFFIX)
 
             test(name = "$noop api.txt matches $full") {
-                File(root, "$noop/api/api.txt").readText() shouldBe File(root, "$full/api/api.txt").readText()
+                File(
+                    root,
+                    "$noop/api/api.txt"
+                ).readText() shouldBe File(root, "$full/api/api.txt").readText()
             }
 
             test(name = "$noop klib dump matches $full") {

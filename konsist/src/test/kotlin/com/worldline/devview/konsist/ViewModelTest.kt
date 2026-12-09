@@ -31,8 +31,13 @@ class ViewModelTest :
                 .scopeFromProject()
                 .classes()
                 .withNameEndingWith("ViewModel")
-                .filterNot { it.packagee?.hasNameStartingWith("com.worldline.devview.sample") ?: false }
-                .assertTrue(additionalMessage = "Built-in ViewModels belong to module registration") { clazz ->
+                .filterNot {
+                    it.packagee?.hasNameStartingWith(
+                        "com.worldline.devview.sample"
+                    ) ?: false
+                }.assertTrue(
+                    additionalMessage = "Built-in ViewModels belong to module registration"
+                ) { clazz ->
                     clazz.hasInternalModifier
                 }
         }
