@@ -56,7 +56,9 @@ mavenPublishing {
         artifactId = "devview-gradle-plugin",
         version = version.toString()
     )
-    publishToMavenCentral()
+    // The root gradle.properties does not reach this included build, so its
+    // mavenCentralAutomaticPublishing=true must be repeated here or the deployment stays staged.
+    publishToMavenCentral(automaticRelease = true)
     signAllPublications()
     pom {
         name.set("DevView Gradle plugin")
