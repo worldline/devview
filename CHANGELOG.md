@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.3.1] - 2026-12-09
+
 The `0.3.0` tag was created, but its Maven Central publication failed. `0.3.1` includes the changes since `0.2.0`.
 
 ### Added
