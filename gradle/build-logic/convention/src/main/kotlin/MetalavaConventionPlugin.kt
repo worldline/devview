@@ -19,6 +19,11 @@ class MetalavaConventionPlugin : Plugin<Project> {
             version.set("1.0.0-alpha14")
         }
 
+        // Metalava declares api/api.txt as an output; Kotlin ABI checks scan the same directory.
+        tasks.named { it == "checkKotlinAbi" }.configureEach {
+            mustRunAfter(tasks.named { it.startsWith("metalavaCheckCompatibility") })
+        }
+
         tasks.named { it.startsWith("metalava") }.configureEach {
             dependsOn(tasks.named {
                 it.startsWith("generateResourceAccessors") ||
