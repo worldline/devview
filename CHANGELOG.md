@@ -8,19 +8,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
-- DevView: `DevViewGate` in `devview-utils`. DevView is closed unless the build is debuggable (Android `FLAG_DEBUGGABLE`, iOS debug binary), and `DevViewGate.override(enabled)` opens or closes it for builds such as internal QA releases. While it is closed, `DevView` renders nothing, `rememberModules` skips its block, the loggers drop their input, `NetworkMockPlugin` installs no interceptor and `TimeCapsuleEffect` records nothing.
-- DevView: `-noop` variants of every artifact (`devview-noop`, `devview-analytics-noop`, `devview-consolelogger-noop`, `devview-featureflip-noop`, `devview-timecapsule-noop`, `devview-networkmock-noop`, `devview-networkmock-ktor-noop`) with the same public API and no implementation, and the `com.worldline.devview` Gradle plugin that links them into the build types listed in `devview { noopFor("release") }` (Android) or the Xcode configurations (iOS). The sample release APK shrinks by 32% and the iOS release binary by 19%. See the [release builds guide](https://worldline.github.io/devview/guides/release-builds/).
-- NetworkMock: `NetworkMockResourceLoader.bundled()` reads specs from a platform folder named `devview-networkmock` (Android assets, iOS app bundle), so they can be packaged in debug builds only.
+- DevView: `DevViewGate` in `devview-utils`. DevView is closed unless the build is debuggable (Android `FLAG_DEBUGGABLE`, iOS debug binary), and `DevViewGate.override(enabled)` opens or closes it for builds such as internal QA releases. While it is closed, `DevView` renders nothing, `rememberModules` skips its block, the loggers drop their input, `NetworkMockPlugin` installs no interceptor and `TimeCapsuleEffect` records nothing. On Android, `devview-utils` registers an internal manifest `ContentProvider` (`<applicationId>.devview-context`) that captures the application context for the gate and the bundled loader. ([#169](https://github.com/worldline/devview/pull/169))
+- DevView: `-noop` variants of every artifact (`devview-noop`, `devview-analytics-noop`, `devview-consolelogger-noop`, `devview-featureflip-noop`, `devview-timecapsule-noop`, `devview-networkmock-noop`, `devview-networkmock-ktor-noop`) with the same public API and no implementation, and the `com.worldline.devview` Gradle plugin that links them into the build types listed in `devview { noopFor("release") }` (Android) or the Xcode configurations (iOS). In the sample, the release APK is about 30% smaller and the iOS release binary about 19% smaller. See the [release builds guide](https://worldline.github.io/devview/0.3.0/guides/release-builds/). ([#169](https://github.com/worldline/devview/pull/169))
+- NetworkMock: `NetworkMockResourceLoader.bundled()` reads specs from a platform folder named `devview-networkmock` (Android assets, iOS app bundle), so they can be packaged in debug builds only. ([#169](https://github.com/worldline/devview/pull/169))
 
 ### Changed
-- **Breaking — NetworkMock files:** ship specs and response files in a platform folder instead of Compose resources. Replace `NetworkMock(resourceLoader = { Res.readBytes(it) }, ...)` with `NetworkMock(resourceLoader = NetworkMockResourceLoader.bundled(), specPaths = listOf("specs/my-backend.json"))`, move `files/networkmocks/` to `devview-networkmock/` in the debug assets (Android) or app bundle (iOS), and make `externalValue`/`$ref` paths relative to that folder. Custom `NetworkMockResourceLoader` implementations keep working.
-- FeatureFlip: while DevView is closed, `rememberFeatureHandler` returns a handler that answers with the declared defaults and needs no `FeatureFlip` registration.
+- **Breaking — DevView is closed in non-debuggable builds:** it used to open in every build. Builds that must keep it, such as QA or TestFlight releases, call `DevViewGate.override(enabled = true)` before the first composition (for example in `Application.onCreate`) and keep the full artifacts instead of the `-noop` ones. ([#169](https://github.com/worldline/devview/pull/169))
+- **Breaking — NetworkMock files:** ship specs and response files in a platform folder instead of Compose resources. Replace `NetworkMock(resourceLoader = { Res.readBytes(it) }, ...)` with `NetworkMock(resourceLoader = NetworkMockResourceLoader.bundled(), specPaths = listOf("specs/my-backend.json"))`, move `files/networkmocks/` to `devview-networkmock/` in the debug assets (Android) or app bundle (iOS), and make `externalValue`/`$ref` paths relative to that folder. Custom `NetworkMockResourceLoader` implementations keep working. ([#169](https://github.com/worldline/devview/pull/169))
+- FeatureFlip: while DevView is closed, `rememberFeatureHandler` returns a handler that answers with the declared defaults and needs no `FeatureFlip` registration. ([#169](https://github.com/worldline/devview/pull/169))
 
 ### Fixed
-- FeatureFlip: a local feature with no stored override resolves to its declared `isEnabled` instead of `false`.
+- FeatureFlip: a local feature with no stored override resolves to its declared `isEnabled` instead of `false`. ([#169](https://github.com/worldline/devview/pull/169))
+- Android: `rememberDataStore` uses the application context, so the shared preferences DataStore no longer retains the Activity. ([#170](https://github.com/worldline/devview/pull/170))
 
 ### Removed
-- **Breaking — internal types:** `HighlightedAnalyticsLog`, `ApiSpecUiModel`, `OperationUiModel`, `NetworkMockUiState` and `OperationSheetState` are internal.
+- **Breaking — internal types:** `HighlightedAnalyticsLog`, `ApiSpecUiModel`, `OperationUiModel`, `NetworkMockUiState` and `OperationSheetState` are internal. ([#169](https://github.com/worldline/devview/pull/169))
 
 ## [0.2.0] - 2026-11-17
 
@@ -572,7 +574,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Added and expanded unit test coverage for all primary `devview-*` modules.
 - Added Konsist architecture enforcement tests and Kover coverage reporting across the module set.
 
-[Unreleased]: https://github.com/worldline/DevView/compare/0.2.0...HEAD
+[Unreleased]: https://github.com/worldline/DevView/compare/0.3.0...HEAD
+[0.3.0]: https://github.com/worldline/DevView/compare/0.2.0...0.3.0
 [0.2.0]: https://github.com/worldline/DevView/compare/0.1.5...0.2.0
 [0.2.0-alpha08]: https://github.com/worldline/DevView/compare/0.2.0-alpha07...0.2.0-alpha08
 [0.2.0-alpha07]: https://github.com/worldline/DevView/compare/0.2.0-alpha06...0.2.0-alpha07
