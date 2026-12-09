@@ -9,7 +9,7 @@ can't use the Gradle plugin.
 | Layer | What it does | Where |
 |---|---|---|
 | **Runtime gate** | `DevView`, `rememberModules`, loggers and the network mock plugin do nothing while the gate is closed | Every artifact |
-| **No-op artifacts** | Release builds link `-noop` variants of every DevView artifact, so the UI, the mock engine and the loggers are removed by R8 and the Kotlin/Native linker | `com.worldline.devview` Gradle plugin |
+| **No-op artifacts** | Release builds link `-noop` variants of seven DevView artifacts, so R8 and the Kotlin/Native linker can remove unused implementation code | `com.worldline.devview` Gradle plugin |
 | **Debug-only mock files** | OpenAPI specs and response files are packaged in debug builds only | Your app project |
 
 ## The runtime gate
@@ -32,8 +32,8 @@ While the gate is closed:
 | `Console` | Starts no native console capture |
 | `TimeCapsuleEffect` | Registers nothing and records no states |
 
-You can read or override the gate yourself. Call `override` once, early (for example in
-`Application.onCreate`), because the value is expected to stay constant for the life of the process:
+You can read or override the gate yourself. Call `override` once, before any DevView use, including
+Ktor client creation. For example, call it in `Application.onCreate` if the client is created later.
 
 ```kotlin
 DevViewGate.override(enabled = true)   // force on
@@ -43,7 +43,7 @@ val open = DevViewGate.isEnabled
 
 ## No-op artifacts and the Gradle plugin
 
-Each DevView artifact has a `-noop` twin with the **same public API**: `devview-noop`,
+Seven DevView artifacts have a `-noop` twin with the **same public API**: `devview-noop`,
 `devview-analytics-noop`, `devview-consolelogger-noop`, `devview-featureflip-noop`,
 `devview-timecapsule-noop`, `devview-networkmock-noop` and `devview-networkmock-ktor-noop`.
 Your code keeps compiling against the full artifacts. The plugin swaps in the no-op twins for the build

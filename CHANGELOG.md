@@ -7,16 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-## [0.3.0] - 2026-12-09
+The `0.3.0` tag was created, but its Maven Central publication failed. `0.3.1` includes the changes since `0.2.0`.
 
 ### Added
 - DevView: `DevViewGate` in `devview-utils`. DevView is closed unless the build is debuggable (Android `FLAG_DEBUGGABLE`, iOS debug binary), and `DevViewGate.override(enabled)` opens or closes it for builds such as internal QA releases. While it is closed, `DevView` renders nothing, `rememberModules` skips its block, the loggers drop their input, `NetworkMockPlugin` installs no interceptor and `TimeCapsuleEffect` records nothing. On Android, `devview-utils` registers an internal manifest `ContentProvider` (`<applicationId>.devview-context`) that captures the application context for the gate and the bundled loader. ([#169](https://github.com/worldline/devview/pull/169))
-- DevView: `-noop` variants of every artifact (`devview-noop`, `devview-analytics-noop`, `devview-consolelogger-noop`, `devview-featureflip-noop`, `devview-timecapsule-noop`, `devview-networkmock-noop`, `devview-networkmock-ktor-noop`) with the same public API and no implementation, and the `com.worldline.devview` Gradle plugin that links them into the build types listed in `devview { noopFor("release") }` (Android) or the Xcode configurations (iOS). In the sample, the release APK is about 30% smaller and the iOS release binary about 19% smaller. See the [release builds guide](https://worldline.github.io/devview/0.3.0/guides/release-builds/). ([#169](https://github.com/worldline/devview/pull/169))
-- NetworkMock: `NetworkMockResourceLoader.bundled()` reads specs from a platform folder named `devview-networkmock` (Android assets, iOS app bundle), so they can be packaged in debug builds only. ([#169](https://github.com/worldline/devview/pull/169))
+- DevView: seven `-noop` artifacts with the same public APIs as their full counterparts: `devview-noop`, `devview-analytics-noop`, `devview-consolelogger-noop`, `devview-featureflip-noop`, `devview-timecapsule-noop`, `devview-networkmock-noop` and `devview-networkmock-ktor-noop`. The `com.worldline.devview` Gradle plugin swaps them in for selected Android runtime classpaths or Xcode configurations, such as `devview { noopFor("release") }`. See the [release builds guide](https://worldline.github.io/devview/0.3.1/guides/release-builds/). ([#169](https://github.com/worldline/devview/pull/169), [#171](https://github.com/worldline/devview/pull/171))
+- NetworkMock: `NetworkMockResourceLoader.bundled()` loads OpenAPI specs and referenced files from `devview-networkmock/` in Android assets or the iOS app bundle. Use it to ship mock files only in debug builds. Move the files into that folder, then pass `NetworkMockResourceLoader.bundled()` as the `resourceLoader` to `NetworkMock`. Resolve relative `$ref` and `externalValue` paths from the document that contains them; paths starting with `/` resolve from the loader root. Existing custom loaders, including Compose resource loaders, still work. ([#169](https://github.com/worldline/devview/pull/169))
+- Sample: a custom module shows how to inspect and reset app-owned one-time flags and replay a sample rating prompt. The prompt stays visible and can be retried if saving the dismissal fails. ([#168](https://github.com/worldline/devview/pull/168), [#170](https://github.com/worldline/devview/pull/170))
 
 ### Changed
-- **Breaking — DevView is closed in non-debuggable builds:** it used to open in every build. Builds that must keep it, such as QA or TestFlight releases, call `DevViewGate.override(enabled = true)` before the first composition (for example in `Application.onCreate`) and keep the full artifacts instead of the `-noop` ones. ([#169](https://github.com/worldline/devview/pull/169))
-- **Breaking — NetworkMock files:** ship specs and response files in a platform folder instead of Compose resources. Replace `NetworkMock(resourceLoader = { Res.readBytes(it) }, ...)` with `NetworkMock(resourceLoader = NetworkMockResourceLoader.bundled(), specPaths = listOf("specs/my-backend.json"))`, move `files/networkmocks/` to `devview-networkmock/` in the debug assets (Android) or app bundle (iOS), and make `externalValue`/`$ref` paths relative to that folder. Custom `NetworkMockResourceLoader` implementations keep working. ([#169](https://github.com/worldline/devview/pull/169))
+- **Breaking — DevView is closed in non-debuggable builds:** it used to open in every build. Builds that must keep it, such as QA or TestFlight releases, call `DevViewGate.override(enabled = true)` before any DevView use, including Ktor client creation (for example in `Application.onCreate`) and keep the full artifacts instead of the `-noop` ones. ([#169](https://github.com/worldline/devview/pull/169))
 - FeatureFlip: while DevView is closed, `rememberFeatureHandler` returns a handler that answers with the declared defaults and needs no `FeatureFlip` registration. ([#169](https://github.com/worldline/devview/pull/169))
 
 ### Fixed
@@ -25,6 +25,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Removed
 - **Breaking — internal types:** `HighlightedAnalyticsLog`, `ApiSpecUiModel`, `OperationUiModel`, `NetworkMockUiState` and `OperationSheetState` are internal. ([#169](https://github.com/worldline/devview/pull/169))
+
+## [0.3.0] - 2026-12-09
+
+Tagged but not published to Maven Central. See [0.3.1] for the release notes.
 
 ## [0.2.0] - 2026-11-17
 
@@ -576,7 +580,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Added and expanded unit test coverage for all primary `devview-*` modules.
 - Added Konsist architecture enforcement tests and Kover coverage reporting across the module set.
 
-[Unreleased]: https://github.com/worldline/DevView/compare/0.3.0...HEAD
+[Unreleased]: https://github.com/worldline/DevView/compare/0.3.1...HEAD
+[0.3.1]: https://github.com/worldline/DevView/compare/0.2.0...0.3.1
 [0.3.0]: https://github.com/worldline/DevView/compare/0.2.0...0.3.0
 [0.2.0]: https://github.com/worldline/DevView/compare/0.1.5...0.2.0
 [0.2.0-alpha08]: https://github.com/worldline/DevView/compare/0.2.0-alpha07...0.2.0-alpha08
