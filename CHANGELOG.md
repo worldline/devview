@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-09
+
 ### Added
 - DevView: `DevViewGate` in `devview-utils`. DevView is closed unless the build is debuggable (Android `FLAG_DEBUGGABLE`, iOS debug binary), and `DevViewGate.override(enabled)` opens or closes it for builds such as internal QA releases. While it is closed, `DevView` renders nothing, `rememberModules` skips its block, the loggers drop their input, `NetworkMockPlugin` installs no interceptor and `TimeCapsuleEffect` records nothing. On Android, `devview-utils` registers an internal manifest `ContentProvider` (`<applicationId>.devview-context`) that captures the application context for the gate and the bundled loader. ([#169](https://github.com/worldline/devview/pull/169))
 - DevView: `-noop` variants of every artifact (`devview-noop`, `devview-analytics-noop`, `devview-consolelogger-noop`, `devview-featureflip-noop`, `devview-timecapsule-noop`, `devview-networkmock-noop`, `devview-networkmock-ktor-noop`) with the same public API and no implementation, and the `com.worldline.devview` Gradle plugin that links them into the build types listed in `devview { noopFor("release") }` (Android) or the Xcode configurations (iOS). In the sample, the release APK is about 30% smaller and the iOS release binary about 19% smaller. See the [release builds guide](https://worldline.github.io/devview/0.3.0/guides/release-builds/). ([#169](https://github.com/worldline/devview/pull/169))
