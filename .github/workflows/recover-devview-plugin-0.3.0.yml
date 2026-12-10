@@ -1,0 +1,57 @@
+name: Recover DevView Gradle plugin 0.3.0
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: recover-devview-plugin-0.3.0
+  cancel-in-progress: false
+
+jobs:
+  publish-plugin:
+    if: github.ref == 'refs/heads/main' && github.run_attempt == '1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: 47d757d06d3176ec19a678d333de7caedc5d24d9
+          persist-credentials: false
+
+      - name: Verify tag and missing coordinates
+        env:
+          RELEASE_SHA: 47d757d06d3176ec19a678d333de7caedc5d24d9
+        run: |
+          set -euo pipefail
+          tag=$(git ls-remote --exit-code origin refs/tags/0.3.0 | cut -f1)
+          test "$tag" = "$RELEASE_SHA"
+          grep -qx 'VERSION_NAME=0.3.0' gradle.properties
+          for artifact in devview-gradle-plugin com.worldline.devview.gradle.plugin; do
+            url="https://repo.maven.apache.org/maven2/com/worldline/devview/$artifact/0.3.0/$artifact-0.3.0.pom"
+            code=$(curl --silent --show-error --head --max-time 20 --output /dev/null --write-out '%{http_code}' "$url")
+            if [ "$code" != 404 ]; then
+              echo "Expected $artifact to be absent; Maven Central returned HTTP $code."
+              exit 1
+            fi
+          done
+
+      - name: Setup JDK
+        uses: actions/setup-java@v6
+        with:
+          distribution: zulu
+          java-version: 21
+
+      - uses: gradle/actions/setup-gradle@v6
+
+      - name: Publish only the Gradle plugin and marker
+        run: ./gradlew -p gradle/devview-plugin publishAllPublicationsToMavenCentralRepository -PmavenCentralDeploymentValidation=PUBLISHED --no-configuration-cache --no-scan
+        env:
+          ORG_GRADLE_PROJECT_mavenCentralUsername: ${{ secrets.MAVEN_CENTRAL_USERNAME }}
+          ORG_GRADLE_PROJECT_mavenCentralPassword: ${{ secrets.MAVEN_CENTRAL_PASSWORD }}
+          ORG_GRADLE_PROJECT_signingInMemoryKey: ${{ secrets.GPG_KEY }}
+          ORG_GRADLE_PROJECT_signingInMemoryKeyId: ${{ secrets.GPG_KEY_ID }}
+          ORG_GRADLE_PROJECT_signingInMemoryKeyPassword: ${{ secrets.GPG_KEY_PASSWORD }}
