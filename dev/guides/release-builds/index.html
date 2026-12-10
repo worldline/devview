@@ -2331,7 +2331,7 @@ can't use the Gradle plugin.</p>
 </tr>
 <tr>
 <td><strong>No-op artifacts</strong></td>
-<td>Release builds link <code>-noop</code> variants of every DevView artifact, so the UI, the mock engine and the loggers are removed by R8 and the Kotlin/Native linker</td>
+<td>Release builds link <code>-noop</code> variants of seven DevView artifacts, so R8 and the Kotlin/Native linker can remove unused implementation code</td>
 <td><code>com.worldline.devview</code> Gradle plugin</td>
 </tr>
 <tr>
@@ -2387,14 +2387,14 @@ can't use the Gradle plugin.</p>
 </tr>
 </tbody>
 </table>
-<p>You can read or override the gate yourself. Call <code>override</code> once, early (for example in
-<code>Application.onCreate</code>), because the value is expected to stay constant for the life of the process:</p>
+<p>You can read or override the gate yourself. Call <code>override</code> once, before any DevView use, including
+Ktor client creation. For example, call it in <code>Application.onCreate</code> if the client is created later.</p>
 <div class="language-kotlin highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">DevViewGate</span><span class="p">.</span><span class="na">override</span><span class="p">(</span><span class="n">enabled</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">)</span><span class="w">   </span><span class="c1">// force on</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="n">DevViewGate</span><span class="p">.</span><span class="na">override</span><span class="p">(</span><span class="n">enabled</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">)</span><span class="w">   </span><span class="c1">// back to auto-detection</span>
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="kd">val</span><span class="w"> </span><span class="nv">open</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">DevViewGate</span><span class="p">.</span><span class="na">isEnabled</span>
 </span></code></pre></div>
 <h2 id="no-op-artifacts-and-the-gradle-plugin">No-op artifacts and the Gradle plugin</h2>
-<p>Each DevView artifact has a <code>-noop</code> twin with the <strong>same public API</strong>: <code>devview-noop</code>,
+<p>Seven DevView artifacts have a <code>-noop</code> twin with the <strong>same public API</strong>: <code>devview-noop</code>,
 <code>devview-analytics-noop</code>, <code>devview-consolelogger-noop</code>, <code>devview-featureflip-noop</code>,
 <code>devview-timecapsule-noop</code>, <code>devview-networkmock-noop</code> and <code>devview-networkmock-ktor-noop</code>.
 Your code keeps compiling against the full artifacts. The plugin swaps in the no-op twins for the build

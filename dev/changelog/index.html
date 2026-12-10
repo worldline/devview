@@ -2072,7 +2072,18 @@
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Unreleased">
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#030-2026-12-10" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        0.3.0 - 2026-12-10
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="0.3.0 - 2026-12-10">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -2841,25 +2852,28 @@
 <p>All notable changes to this project will be documented in this file.</p>
 <p>The format is based on <a href="https://keepachangelog.com/en/1.1.0/">Keep a Changelog</a>,
 and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semantic Versioning</a>.</p>
-<h2 id="unreleased"><a href="https://github.com/worldline/DevView/compare/0.2.0...HEAD">Unreleased</a></h2>
+<h2 id="unreleased"><a href="https://github.com/worldline/DevView/compare/0.3.0...HEAD">Unreleased</a></h2>
+<h2 id="030-2026-12-10"><a href="https://github.com/worldline/DevView/compare/0.2.0...0.3.0">0.3.0</a> - 2026-12-10</h2>
 <h3 id="added">Added</h3>
 <ul>
-<li>DevView: <code>DevViewGate</code> in <code>devview-utils</code>. DevView is closed unless the build is debuggable (Android <code>FLAG_DEBUGGABLE</code>, iOS debug binary), and <code>DevViewGate.override(enabled)</code> opens or closes it for builds such as internal QA releases. While it is closed, <code>DevView</code> renders nothing, <code>rememberModules</code> skips its block, the loggers drop their input, <code>NetworkMockPlugin</code> installs no interceptor and <code>TimeCapsuleEffect</code> records nothing.</li>
-<li>DevView: <code>-noop</code> variants of every artifact (<code>devview-noop</code>, <code>devview-analytics-noop</code>, <code>devview-consolelogger-noop</code>, <code>devview-featureflip-noop</code>, <code>devview-timecapsule-noop</code>, <code>devview-networkmock-noop</code>, <code>devview-networkmock-ktor-noop</code>) with the same public API and no implementation, and the <code>com.worldline.devview</code> Gradle plugin that links them into the build types listed in <code>devview { noopFor("release") }</code> (Android) or the Xcode configurations (iOS). The sample release APK shrinks by 32% and the iOS release binary by 19%. See the <a href="https://worldline.github.io/devview/guides/release-builds/">release builds guide</a>.</li>
-<li>NetworkMock: <code>NetworkMockResourceLoader.bundled()</code> reads specs from a platform folder named <code>devview-networkmock</code> (Android assets, iOS app bundle), so they can be packaged in debug builds only.</li>
+<li>DevView: <code>DevViewGate</code> in <code>devview-utils</code>. DevView is closed unless the build is debuggable (Android <code>FLAG_DEBUGGABLE</code>, iOS debug binary), and <code>DevViewGate.override(enabled)</code> opens or closes it for builds such as internal QA releases. While it is closed, <code>DevView</code> renders nothing, <code>rememberModules</code> skips its block, the loggers drop their input, <code>NetworkMockPlugin</code> installs no interceptor and <code>TimeCapsuleEffect</code> records nothing. On Android, <code>devview-utils</code> registers an internal manifest <code>ContentProvider</code> (<code>&lt;applicationId&gt;.devview-context</code>) that captures the application context for the gate and the bundled loader. (<a href="https://github.com/worldline/devview/pull/169">#169</a>)</li>
+<li>DevView: seven <code>-noop</code> artifacts with the same public APIs as their full counterparts: <code>devview-noop</code>, <code>devview-analytics-noop</code>, <code>devview-consolelogger-noop</code>, <code>devview-featureflip-noop</code>, <code>devview-timecapsule-noop</code>, <code>devview-networkmock-noop</code> and <code>devview-networkmock-ktor-noop</code>. The <code>com.worldline.devview</code> Gradle plugin swaps them in for selected Android runtime classpaths or Xcode configurations, such as <code>devview { noopFor("release") }</code>. See the <a href="https://worldline.github.io/devview/0.3.0/guides/release-builds/">release builds guide</a>. (<a href="https://github.com/worldline/devview/pull/169">#169</a>, <a href="https://github.com/worldline/devview/pull/171">#171</a>)</li>
+<li>NetworkMock: <code>NetworkMockResourceLoader.bundled()</code> loads OpenAPI specs and referenced files from <code>devview-networkmock/</code> in Android assets or the iOS app bundle. Use it to ship mock files only in debug builds. Move the files into that folder, then pass <code>NetworkMockResourceLoader.bundled()</code> as the <code>resourceLoader</code> to <code>NetworkMock</code>. Resolve relative <code>$ref</code> and <code>externalValue</code> paths from the document that contains them; paths starting with <code>/</code> resolve from the loader root. Existing custom loaders, including Compose resource loaders, still work. (<a href="https://github.com/worldline/devview/pull/169">#169</a>)</li>
+<li>Sample: a custom module shows how to inspect and reset app-owned one-time flags and replay a sample rating prompt. The prompt stays visible and can be retried if saving the dismissal fails. (<a href="https://github.com/worldline/devview/pull/168">#168</a>, <a href="https://github.com/worldline/devview/pull/170">#170</a>)</li>
 </ul>
 <h3 id="changed">Changed</h3>
 <ul>
-<li><strong>Breaking — NetworkMock files:</strong> ship specs and response files in a platform folder instead of Compose resources. Replace <code>NetworkMock(resourceLoader = { Res.readBytes(it) }, ...)</code> with <code>NetworkMock(resourceLoader = NetworkMockResourceLoader.bundled(), specPaths = listOf("specs/my-backend.json"))</code>, move <code>files/networkmocks/</code> to <code>devview-networkmock/</code> in the debug assets (Android) or app bundle (iOS), and make <code>externalValue</code>/<code>$ref</code> paths relative to that folder. Custom <code>NetworkMockResourceLoader</code> implementations keep working.</li>
-<li>FeatureFlip: while DevView is closed, <code>rememberFeatureHandler</code> returns a handler that answers with the declared defaults and needs no <code>FeatureFlip</code> registration.</li>
+<li><strong>Breaking — DevView is closed in non-debuggable builds:</strong> it used to open in every build. Builds that must keep it, such as QA or TestFlight releases, call <code>DevViewGate.override(enabled = true)</code> before any DevView use, including Ktor client creation (for example in <code>Application.onCreate</code>) and keep the full artifacts instead of the <code>-noop</code> ones. (<a href="https://github.com/worldline/devview/pull/169">#169</a>)</li>
+<li>FeatureFlip: while DevView is closed, <code>rememberFeatureHandler</code> returns a handler that answers with the declared defaults and needs no <code>FeatureFlip</code> registration. (<a href="https://github.com/worldline/devview/pull/169">#169</a>)</li>
 </ul>
 <h3 id="fixed">Fixed</h3>
 <ul>
-<li>FeatureFlip: a local feature with no stored override resolves to its declared <code>isEnabled</code> instead of <code>false</code>.</li>
+<li>FeatureFlip: a local feature with no stored override resolves to its declared <code>isEnabled</code> instead of <code>false</code>. (<a href="https://github.com/worldline/devview/pull/169">#169</a>)</li>
+<li>Android: <code>rememberDataStore</code> uses the application context, so the shared preferences DataStore no longer retains the Activity. (<a href="https://github.com/worldline/devview/pull/170">#170</a>)</li>
 </ul>
 <h3 id="removed">Removed</h3>
 <ul>
-<li><strong>Breaking — internal types:</strong> <code>HighlightedAnalyticsLog</code>, <code>ApiSpecUiModel</code>, <code>OperationUiModel</code>, <code>NetworkMockUiState</code> and <code>OperationSheetState</code> are internal.</li>
+<li><strong>Breaking — internal types:</strong> <code>HighlightedAnalyticsLog</code>, <code>ApiSpecUiModel</code>, <code>OperationUiModel</code>, <code>NetworkMockUiState</code> and <code>OperationSheetState</code> are internal. (<a href="https://github.com/worldline/devview/pull/169">#169</a>)</li>
 </ul>
 <h2 id="020-2026-11-17"><a href="https://github.com/worldline/DevView/compare/0.1.5...0.2.0">0.2.0</a> - 2026-11-17</h2>
 <h3 id="added_1">Added</h3>
