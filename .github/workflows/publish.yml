@@ -98,7 +98,7 @@ jobs:
   publish:
     runs-on: macos-latest
     needs: [ build, detekt, konsist ]
-    timeout-minutes: 30
+    timeout-minutes: 60
 
     steps:
       - uses: actions/checkout@v7
@@ -114,8 +114,11 @@ jobs:
       - name: Set release version in gradle.properties
         run: sed -i '' "s/^VERSION_NAME=.*/VERSION_NAME=${{ github.ref_name }}/" gradle.properties
 
-      - name: Publish to Maven Central
-        run: ./gradlew publish --no-configuration-cache
+      - name: Publish libraries and Gradle plugin to Maven Central
+        shell: bash
+        run: |
+          ./gradlew publish --no-configuration-cache --no-scan
+          ./gradlew -p gradle/devview-plugin publishAllPublicationsToMavenCentralRepository --no-configuration-cache --no-scan
         env:
           ORG_GRADLE_PROJECT_mavenCentralUsername: ${{ secrets.MAVEN_CENTRAL_USERNAME }}
           ORG_GRADLE_PROJECT_mavenCentralPassword: ${{ secrets.MAVEN_CENTRAL_PASSWORD }}
