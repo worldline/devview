@@ -7,7 +7,7 @@ This guide walks through publishing DevView to Maven Central from scratch — no
 The publish pipeline is already wired:
 
 - **Trigger**: pushing a tag matching `[0-9]*` (e.g. `0.1.1`) fires `.github/workflows/publish.yml`
-- **What it does**: runs build + detekt + konsist checks, then calls `./gradlew publish` using the [Vanniktech Maven Publish plugin](https://github.com/vanniktech/gradle-maven-publish-plugin)
+- **What it does**: runs build, Detekt, and Konsist checks, then publishes the libraries with `./gradlew publish` and the Gradle plugin and its marker with `./gradlew -p gradle/devview-plugin publishAllPublicationsToMavenCentralRepository`. Both use the [Vanniktech Maven Publish plugin](https://github.com/vanniktech/gradle-maven-publish-plugin).
 - **Signing**: all artifacts are GPG-signed before upload (`RELEASE_SIGNING_ENABLED=true` in `gradle.properties`)
 - **Target**: the new [Maven Central Portal](https://central.sonatype.com) (`SONATYPE_HOST=CENTRAL_PORTAL`)
 
