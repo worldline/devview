@@ -2357,7 +2357,7 @@
 <p>The publish pipeline is already wired:</p>
 <ul>
 <li><strong>Trigger</strong>: pushing a tag matching <code>[0-9]*</code> (e.g. <code>0.1.1</code>) fires <code>.github/workflows/publish.yml</code></li>
-<li><strong>What it does</strong>: runs build + detekt + konsist checks, then calls <code>./gradlew publish</code> using the <a href="https://github.com/vanniktech/gradle-maven-publish-plugin">Vanniktech Maven Publish plugin</a></li>
+<li><strong>What it does</strong>: runs build, Detekt, and Konsist checks, then publishes the libraries with <code>./gradlew publish</code> and the Gradle plugin and its marker with <code>./gradlew -p gradle/devview-plugin publishAllPublicationsToMavenCentralRepository</code>. Both use the <a href="https://github.com/vanniktech/gradle-maven-publish-plugin">Vanniktech Maven Publish plugin</a>.</li>
 <li><strong>Signing</strong>: all artifacts are GPG-signed before upload (<code>RELEASE_SIGNING_ENABLED=true</code> in <code>gradle.properties</code>)</li>
 <li><strong>Target</strong>: the new <a href="https://central.sonatype.com">Maven Central Portal</a> (<code>SONATYPE_HOST=CENTRAL_PORTAL</code>)</li>
 </ul>
